@@ -1,0 +1,1306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses | Kesineni Naveen</title>
+<meta name="description" content="Explore technical training programmes offered by independent freelance IT trainer Kesineni Naveen.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#07111f;
+  --surface:#0d1c2f;
+  --card:#11243a;
+  --gold:#d9ad55;
+  --gold-light:#f0d28e;
+  --white:#f5f7fb;
+  --muted:#a6b3c4;
+  --border:rgba(217,173,85,.2);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.7;
+}
+
+a { text-decoration:none; color:inherit; }
+
+.container {
+  width:min(1160px,90%);
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+header {
+  background:rgba(7,17,31,.96);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(15px);
+}
+
+nav {
+  min-height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  color:var(--gold-light);
+  font-weight:800;
+}
+
+.logo span { color:white; }
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:23px;
+}
+
+.nav-links a {
+  color:var(--muted);
+  font-size:13px;
+  transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color:var(--gold-light);
+}
+
+.nav-cta {
+  border:1px solid var(--gold);
+  padding:9px 16px;
+  border-radius:4px;
+  color:var(--gold-light)!important;
+}
+
+.menu-btn {
+  display:none;
+  background:none;
+  color:var(--gold-light);
+  border:1px solid var(--border);
+  padding:8px 12px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  padding:100px 0 80px;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(217,173,85,.12),transparent 28%),
+    linear-gradient(135deg,#07111f,#0d2035);
+  border-bottom:1px solid var(--border);
+}
+
+.eyebrow {
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:18px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,6vw,70px);
+  line-height:1.15;
+  max-width:900px;
+  margin-bottom:22px;
+}
+
+.hero h1 span,
+.section-heading span {
+  color:var(--gold-light);
+}
+
+.hero p {
+  max-width:720px;
+  color:var(--muted);
+  font-size:17px;
+}
+
+.hero-tag {
+  display:inline-block;
+  margin-top:28px;
+  padding:9px 16px;
+  border:1px solid var(--border);
+  color:var(--gold-light);
+  background:rgba(217,173,85,.06);
+  border-radius:4px;
+  font-size:13px;
+}
+
+/* GENERAL */
+
+section { padding:80px 0; }
+
+.section-heading {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,4vw,42px);
+  margin-bottom:15px;
+}
+
+.section-subtitle {
+  color:var(--muted);
+  max-width:760px;
+  margin-bottom:38px;
+}
+
+/* COURSE OVERVIEW */
+
+.overview {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:65px;
+}
+
+.overview-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:7px;
+}
+
+.overview-card strong {
+  display:block;
+  color:var(--gold-light);
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  margin-bottom:5px;
+}
+
+.overview-card span {
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* COURSE CARDS */
+
+.course-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.course-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:27px;
+  transition:.3s;
+  display:flex;
+  flex-direction:column;
+}
+
+.course-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--gold);
+}
+
+.course-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:17px;
+}
+
+.course-number {
+  color:var(--gold);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.duration {
+  color:var(--gold-light);
+  font-size:12px;
+  padding:6px 11px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  white-space:nowrap;
+}
+
+.course-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  margin-bottom:11px;
+}
+
+.course-card .description {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+.course-card h4 {
+  font-size:13px;
+  color:var(--gold-light);
+  margin-bottom:10px;
+}
+
+.course-topics {
+  list-style:none;
+  margin-bottom:23px;
+}
+
+.course-topics li {
+  color:var(--muted);
+  font-size:13px;
+  padding:5px 0;
+}
+
+.course-topics li::before {
+  content:"✦";
+  color:var(--gold);
+  margin-right:9px;
+}
+
+.outcome {
+  margin-top:auto;
+  padding:14px;
+  background:rgba(217,173,85,.06);
+  border-left:2px solid var(--gold);
+  color:var(--muted);
+  font-size:13px;
+}
+
+.outcome strong {
+  color:var(--gold-light);
+}
+
+/* EXPLORE BUTTON */
+
+.explore-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:22px;
+  padding:12px 20px;
+  width:fit-content;
+  background:transparent;
+  border:1px solid var(--gold);
+  border-radius:4px;
+  color:var(--gold-light);
+  font-family:inherit;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.explore-btn:hover {
+  background:var(--gold);
+  color:#07111f;
+  transform:translateY(-2px);
+}
+
+.explore-btn span {
+  font-size:17px;
+}
+
+/* COURSE DETAILS MODAL */
+
+.course-modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:999;
+  background:rgba(0,0,0,.82);
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
+
+.course-modal.show {
+  display:flex;
+}
+
+.modal-content {
+  position:relative;
+  width:min(650px,100%);
+  max-height:85vh;
+  overflow-y:auto;
+  padding:35px;
+  background:#102239;
+  border:1px solid var(--gold);
+  border-radius:9px;
+}
+
+.modal-content h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--gold-light);
+  margin-bottom:15px;
+  padding-right:25px;
+}
+
+.modal-content p {
+  color:var(--muted);
+  margin-bottom:15px;
+}
+
+.modal-content ul {
+  padding-left:20px;
+  color:var(--muted);
+}
+
+.modal-content li {
+  padding:5px 0;
+}
+
+.modal-close {
+  position:absolute;
+  top:12px;
+  right:17px;
+  border:0;
+  background:none;
+  color:var(--gold-light);
+  font-size:28px;
+  cursor:pointer;
+}
+
+.modal-duration {
+  color:var(--gold-light);
+  margin-bottom:15px;
+  font-weight:700;
+}
+
+.modal-subheading {
+  color:var(--gold-light);
+  margin:20px 0 10px;
+  font-size:16px;
+}
+
+/* TRAINING STRUCTURE */
+
+.structure {
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.structure-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.structure-card {
+  padding:28px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+
+.structure-card h3 {
+  color:var(--gold-light);
+  margin-bottom:10px;
+}
+
+.structure-card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* CTA */
+
+.cta {
+  text-align:center;
+  padding:70px 0;
+}
+
+.cta h2 {
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  margin-bottom:12px;
+}
+
+.cta p {
+  color:var(--muted);
+  margin-bottom:25px;
+}
+
+.btn {
+  display:inline-block;
+  background:var(--gold);
+  color:#101827;
+  font-weight:800;
+  padding:13px 25px;
+  border-radius:4px;
+  transition:.3s;
+}
+
+.btn:hover {
+  background:var(--gold-light);
+  transform:translateY(-2px);
+}
+
+/* FOOTER */
+
+footer {
+  padding:25px 0;
+  text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer span { color:var(--gold-light); }
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .nav-links { gap:12px; }
+  .nav-links a { font-size:12px; }
+}
+
+@media(max-width:760px) {
+  .menu-btn { display:block; }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:78px;
+    left:0;
+    right:0;
+    background:#091626;
+    padding:22px 5%;
+    flex-direction:column;
+    align-items:flex-start;
+    border-bottom:1px solid var(--border);
+  }
+
+  .nav-links.open { display:flex; }
+
+  .course-grid,
+  .overview,
+  .structure-grid {
+    grid-template-columns:1fr;
+  }
+
+  .hero { padding:75px 0; }
+  section { padding:60px 0; }
+}
+
+@media(max-width:480px) {
+  .modal-content {
+    padding:27px 20px;
+  }
+
+  .course-card {
+    padding:22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="index.html" class="logo">KN<span>.</span></a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="courses.html" class="active">Courses</a>
+        <a href="training-methods.html">Training Methods</a>
+        <a href="services.html">Services</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html" class="nav-cta">Contact Me</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Technical Training Programmes</div>
+
+    <h1>
+      Learn Technology.
+      <span>Build Practical Skills.</span>
+    </h1>
+
+    <p>
+      Structured technical training programmes designed to help
+      students understand technology, gain hands-on experience
+      and develop practical problem-solving abilities.
+    </p>
+
+    <div class="hero-tag">
+      College Training | Technical Workshops | Skill Development
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+
+<section>
+  <div class="container">
+
+    <div class="eyebrow">Explore programmes</div>
+
+    <h2 class="section-heading">
+      Technical <span>Training Courses</span>
+    </h2>
+
+    <p class="section-subtitle">
+      These programmes cover major technology domains.
+      Course duration and syllabus can be adjusted according
+      to institutional requirements and student learning levels.
+    </p>
+
+    <div class="overview">
+
+      <div class="overview-card">
+        <strong>10</strong>
+        <span>Technical Training Programmes</span>
+      </div>
+
+      <div class="overview-card">
+        <strong>30:70</strong>
+        <span>Suggested Theory-to-Practical Learning Approach</span>
+      </div>
+
+      <div class="overview-card">
+        <strong>Project</strong>
+        <span>Application-Oriented Learning</span>
+      </div>
+
+    </div>
+
+    <div class="course-grid">
+
+      <!-- 01 COMPUTER NETWORKING -->
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-number">COURSE 01</span>
+          <span class="duration">45 Hours</span>
+        </div>
+
+        <h3>Computer Networking</h3>
+
+        <p class="description">
+          Understand how computer networks operate, communicate
+          and connect devices across different environments.
+        </p>
+
+        <h4>Key Learning Areas</h4>
+        <ul class="course-topics">
+          <li>Networking fundamentals and architectures</li>
+          <li>OSI and TCP/IP models</li>
+          <li>IP addressing and subnetting</li>
+          <li>Routers, switches and network devices</li>
+          <li>DNS, DHCP and network protocols</li>
+          <li>Network troubleshooting using practical tools</li>
+        </ul>
+
+        <div class="outcome">
+          <strong>Learning Outcome:</strong>
+          Understand network communication and perform
+          basic network configuration and troubleshooting.
+        </div>
+
+        <button class="explore-btn" onclick="exploreCourse(0)">
+          Explore Course <span>→</span>
+        </button>
+      </article>
+
+      <!-- 02 CYBERSECURITY -->
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-number">COURSE 02</span>
+          <span class="duration">60 Hours</span>
+        </div>
+
+        <h3>Cybersecurity</h3>
+
+        <p class="description">
+          Explore cybersecurity principles, common threats,
+          security practices and defensive techniques.
+        </p>
+
+        <h4>Key Learning Areas</h4>
+        <ul class="course-topics">
+          <li>Cybersecurity fundamentals</li>
+          <li>Common cyber threats and vulnerabilities</li>
+          <li>Malware and phishing awareness</li>
+          <li>Network and system security</li>
+          <li>Security monitoring fundamentals</li>
+          <li>Incident response and security best practices</li>
+        </ul>
+
+        <div class="outcome">
+          <strong>Learning Outcome:</strong>
+          Understand common security risks and apply
+          foundational cybersecurity practices.
+        </div>
+
+        <button class="explore-btn" onclick="exploreCourse(1)">
+          Explore Course <span>→</span>
+        </button>
+      </article>
+
+      <!-- 03 ETHICAL HACKING -->
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-number">COURSE 03</span>
+          <span class="duration">60 Hours</span>
+        </div>
+
+        <h3>Ethical Hacking</h3>
+
+        <p class="description">
+          Learn authorised security testing concepts and
+          understand how organisations identify security weaknesses.
+        </p>
+
+        <h4>Key Learning Areas</h4>
+        <ul class="course-topics">
+          <li>Ethical hacking fundamentals</li>
+          <li>Linux and Kali Linux environment</li>
+          <li>Information gathering concepts</li>
+          <li>Network scanning in authorised labs</li>
+          <li>Vulnerability assessment fundamentals</li>
+          <li>Security reporting and remediation</li>
+        </ul>
+
+        <div class="outcome">
+          <strong>Learning Outcome:</strong>
+          Understand the security testing process through
+          controlled, authorised practical lab exercises.
+        </div>
+
+        <button class="explore-btn" onclick="exploreCourse(2)">
+          Explore Course <span>→</span>
+        </button>
+      </article>
+
+      <!-- 04 PYTHON -->
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-number">COURSE 04</span>
+          <span class="duration">45 Hours</span>
+        </div>
+
+        <h3>Python Programming</h3>
+
+        <p class="description">
+          Build programming foundations and develop the
+          ability to create useful applications using Python.
+        </p>
+
+        <h4>Key Learning Areas</h4>
+        <ul class="course-topics">
+          <li>Python installation and environment</li>
+          <li>Variables, data types and operators</li>
+          <li>Conditional statements and loops</li>
+          <li>Functions and modules</li>
+          <li>Lists, tuples, sets and dictionaries</li>
+          <li>Object-oriented programming and projects</li>
+        </ul>
+
+        <div class="outcome">
+          <strong>Learning Outcome:</strong>
+          Write Python programmes and develop small
+          practical applications independently.
+        </div>
+
+        <button class="explore-btn" onclick="exploreCourse(3)">
+          Explore Course <span>→</span>
+        </button>
+      </article>
+
+      <!-- 05 SQL -->
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-number">COURSE 05</span>
+          <span class="duration">30 Hours</span>
+        </div>
+
+        <h3>SQL & Database Management</h3>
+
+        <p class="description">
+          Learn how databases store, organise, retrieve
+          and manage structured information.
+        </p>
+
+        <h4>Key Learning Areas</h4>
+        <ul class="course-topics">
+          <li>Database fundamentals and RDBMS</li>
+          <li>Tables, keys and relationships</li>
+          <li>DDL, DML, DCL and TCL commands</li>
+          <li>SELECT queries and filtering</li>
+          <li>Joins, subqueries and aggregate functions</li>
+          <li>Database design and practical exercises</li>
+        </ul>
+
+        <div class="outcome">
+          <strong>Learning Outcome:</strong>
+          Create database structures and write SQL
+          queries to manage and retrieve information.
+        </div>
+
+        <button class="explore-btn" onclick="exploreCourse(4)">
+          Explore Course <span>→</span>
+        </button>
+      </article>
+
+      <!-- 06 DATA ANALYTICS -->
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-number">COURSE 06</span>
+          <span class="duration">60 Hours</span>
+        </div>
+
+        <h3>Data Analytics</h3>
+
+        <p class="description">
+          Develop analytical skills to clean, explore,
+          interpret and communicate data-driven insights.
+        </p>
+
+        <h4>Key Learning Areas</h4>
+        <ul class="course-topics">
+          <li>Data analytics fundamentals</li>
+          <li>Advanced Excel for analysis</li>
+          <li>Python with NumPy and Pandas</li>
+          <li>Data cleaning and transformation</li>
+          <li>Exploratory data analysis</li>
+          <li>Data visualisation and projects</li>
+        </ul>
+
+        <div class="outcome">
+          <strong>Learning Outcome:</strong>
+          Analyse datasets and communicate meaningful
+          findings using practical analytical techniques.
+        </div>
+
+        <button class="explore-btn" onclick="exploreCourse(5)">
+          Explore Course <span>→</span>
+        </button>
+      </article>
+
+      <!-- 07 POWER BI -->
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-number">COURSE 07</span>
+          <span class="duration">45 Hours</span>
+        </div>
+
+        <h3>Power BI & Business Intelligence</h3>
+
+        <p class="description">
+          Transform raw data into meaningful dashboards,
+          business reports and interactive visualisations.
+        </p>
+
+        <h4>Key Learning Areas</h4>
+        <ul class="course-topics">
+          <li>Power BI Desktop fundamentals</li>
+          <li>Data import and Power Query</li>
+          <li>Data modelling and relationships</li>
+          <li>DAX calculations and measures</li>
+          <li>Interactive dashboards and visuals</li>
+          <li>Business reporting and projects</li>
+        </ul>
+
+        <div class="outcome">
+          <strong>Learning Outcome:</strong>
+          Build interactive Power BI dashboards and
+          present business information effectively.
+        </div>
+
+        <button class="explore-btn" onclick="exploreCourse(6)">
+          Explore Course <span>→</span>
+        </button>
+      </article>
+
+      <!-- 08 SOFTWARE TESTING -->
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-number">COURSE 08</span>
+          <span class="duration">45 Hours</span>
+        </div>
+
+        <h3>Software Testing & Quality Assurance</h3>
+
+        <p class="description">
+          Understand software quality processes and learn
+          how applications are tested systematically.
+        </p>
+
+        <h4>Key Learning Areas</h4>
+        <ul class="course-topics">
+          <li>Software development life cycle</li>
+          <li>Software testing life cycle</li>
+          <li>Manual testing fundamentals</li>
+          <li>Test scenarios and test cases</li>
+          <li>Defect reporting and tracking</li>
+          <li>Functional and regression testing</li>
+        </ul>
+
+        <div class="outcome">
+          <strong>Learning Outcome:</strong>
+          Prepare test cases, execute tests and document
+          software defects using structured QA practices.
+        </div>
+
+        <button class="explore-btn" onclick="exploreCourse(7)">
+          Explore Course <span>→</span>
+        </button>
+      </article>
+
+      <!-- 09 FULL STACK -->
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-number">COURSE 09</span>
+          <span class="duration">90 Hours</span>
+        </div>
+
+        <h3>Full Stack Web Development</h3>
+
+        <p class="description">
+          Learn to develop complete web applications by
+          combining frontend and backend technologies.
+        </p>
+
+        <h4>Key Learning Areas</h4>
+        <ul class="course-topics">
+          <li>HTML5 and CSS3</li>
+          <li>JavaScript fundamentals</li>
+          <li>Responsive web design</li>
+          <li>Python with Flask or FastAPI</li>
+          <li>Database integration using SQL</li>
+          <li>Application development and deployment basics</li>
+        </ul>
+
+        <div class="outcome">
+          <strong>Learning Outcome:</strong>
+          Build a functional full-stack web application
+          using frontend, backend and database technologies.
+        </div>
+
+        <button class="explore-btn" onclick="exploreCourse(8)">
+          Explore Course <span>→</span>
+        </button>
+      </article>
+
+      <!-- 10 AI AND ML -->
+
+      <article class="course-card">
+        <div class="course-top">
+          <span class="course-number">COURSE 10</span>
+          <span class="duration">60 Hours</span>
+        </div>
+
+        <h3>Artificial Intelligence & Machine Learning</h3>
+
+        <p class="description">
+          Explore AI and machine learning concepts and
+          understand how intelligent systems use data.
+        </p>
+
+        <h4>Key Learning Areas</h4>
+        <ul class="course-topics">
+          <li>Artificial intelligence fundamentals</li>
+          <li>Machine learning concepts</li>
+          <li>Python for machine learning</li>
+          <li>Data preparation and feature concepts</li>
+          <li>Supervised and unsupervised learning</li>
+          <li>Model evaluation and practical projects</li>
+        </ul>
+
+        <div class="outcome">
+          <strong>Learning Outcome:</strong>
+          Understand core machine learning workflows
+          and build introductory predictive models.
+        </div>
+
+        <button class="explore-btn" onclick="exploreCourse(9)">
+          Explore Course <span>→</span>
+        </button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING STRUCTURE -->
+
+<section class="structure">
+  <div class="container">
+
+    <div class="eyebrow">Programme delivery</div>
+
+    <h2 class="section-heading">
+      Designed for <span>Practical Learning</span>
+    </h2>
+
+    <p class="section-subtitle">
+      A suggested training structure that can be adapted
+      to the course, student level and institutional timetable.
+    </p>
+
+    <div class="structure-grid">
+
+      <div class="structure-card">
+        <h3>Concept-Based Sessions</h3>
+        <p>
+          Build strong foundations through structured explanations,
+          demonstrations and guided discussions.
+        </p>
+      </div>
+
+      <div class="structure-card">
+        <h3>Hands-on Practical Sessions</h3>
+        <p>
+          Apply concepts through coding exercises, software tools,
+          guided labs and technical assignments.
+        </p>
+      </div>
+
+      <div class="structure-card">
+        <h3>Mini Projects</h3>
+        <p>
+          Encourage learners to combine multiple concepts
+          and develop practical solutions.
+        </p>
+      </div>
+
+      <div class="structure-card">
+        <h3>Assessment & Feedback</h3>
+        <p>
+          Evaluate learning through assignments, technical
+          assessments, project demonstrations and feedback.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+  <div class="container">
+    <h2>Looking for a Technical Training Programme?</h2>
+
+    <p>
+      Let's discuss your college requirements, student level,
+      course syllabus and training schedule.
+    </p>
+
+    <a href="contact.html" class="btn">Discuss a Course</a>
+  </div>
+</section>
+
+<!-- COURSE DETAILS POPUP -->
+
+<div class="course-modal" id="courseModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="modalTitle">
+
+  <div class="modal-content">
+
+    <button class="modal-close" id="closeModal"
+            aria-label="Close course details">×</button>
+
+    <div class="eyebrow">Course Details</div>
+
+    <h2 id="modalTitle"></h2>
+
+    <div class="modal-duration" id="modalDuration"></div>
+
+    <p id="modalDescription"></p>
+
+    <h3 class="modal-subheading">Course Curriculum</h3>
+
+    <ul id="modalTopics"></ul>
+
+    <h3 class="modal-subheading">Learning Outcome</h3>
+
+    <p id="modalOutcome"></p>
+
+    <a href="contact.html" class="btn" style="margin-top:15px">
+      Enquire About This Course
+    </a>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> Kesineni Naveen.
+    Independent Freelance IT Trainer & Technical Educator.
+    All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+
+/* COURSE DETAILS DATA */
+
+const courseDetails = [
+  {
+    title:"Computer Networking",
+    duration:"45 Hours",
+    description:"Understand network communication, infrastructure and troubleshooting.",
+    topics:[
+      "Networking fundamentals and architectures",
+      "OSI and TCP/IP models",
+      "IP addressing and subnetting",
+      "Routers, switches and network devices",
+      "DNS, DHCP and network protocols",
+      "Network troubleshooting"
+    ],
+    outcome:"Understand network communication and perform basic network configuration and troubleshooting."
+  },
+  {
+    title:"Cybersecurity",
+    duration:"60 Hours",
+    description:"Learn security principles, common threats and defensive techniques.",
+    topics:[
+      "Cybersecurity fundamentals",
+      "Cyber threats and vulnerabilities",
+      "Malware and phishing awareness",
+      "Network and system security",
+      "Security monitoring fundamentals",
+      "Incident response"
+    ],
+    outcome:"Understand common security risks and apply foundational cybersecurity practices."
+  },
+  {
+    title:"Ethical Hacking",
+    duration:"60 Hours",
+    description:"Explore authorised security testing and vulnerability assessment.",
+    topics:[
+      "Ethical hacking fundamentals",
+      "Linux and Kali Linux",
+      "Information gathering",
+      "Network scanning in authorised labs",
+      "Vulnerability assessment",
+      "Security reporting and remediation"
+    ],
+    outcome:"Understand the security testing process through controlled and authorised practical exercises."
+  },
+  {
+    title:"Python Programming",
+    duration:"45 Hours",
+    description:"Build programming foundations and develop practical Python applications.",
+    topics:[
+      "Python installation and environment",
+      "Variables and data types",
+      "Conditional statements and loops",
+      "Functions and modules",
+      "Lists, tuples, sets and dictionaries",
+      "Object-oriented programming"
+    ],
+    outcome:"Write Python programmes and develop small practical applications independently."
+  },
+  {
+    title:"SQL & Database Management",
+    duration:"30 Hours",
+    description:"Learn to create, manage and retrieve information from relational databases.",
+    topics:[
+      "Database fundamentals and RDBMS",
+      "Tables, keys and relationships",
+      "DDL, DML, DCL and TCL",
+      "SELECT queries and filtering",
+      "Joins, subqueries and aggregate functions",
+      "Database design and practical exercises"
+    ],
+    outcome:"Create database structures and write SQL queries to manage and retrieve information."
+  },
+  {
+    title:"Data Analytics",
+    duration:"60 Hours",
+    description:"Develop skills to clean, explore and interpret datasets.",
+    topics:[
+      "Data analytics fundamentals",
+      "Advanced Excel",
+      "Python with NumPy and Pandas",
+      "Data cleaning and transformation",
+      "Exploratory data analysis",
+      "Data visualisation and projects"
+    ],
+    outcome:"Analyse datasets and communicate meaningful data-driven findings."
+  },
+  {
+    title:"Power BI & Business Intelligence",
+    duration:"45 Hours",
+    description:"Transform raw data into interactive reports and dashboards.",
+    topics:[
+      "Power BI Desktop fundamentals",
+      "Data import and Power Query",
+      "Data modelling and relationships",
+      "DAX calculations and measures",
+      "Interactive dashboards and visuals",
+      "Business reporting and projects"
+    ],
+    outcome:"Build interactive dashboards and present business information effectively."
+  },
+  {
+    title:"Software Testing & Quality Assurance",
+    duration:"45 Hours",
+    description:"Understand software quality processes and systematic testing.",
+    topics:[
+      "Software development life cycle",
+      "Software testing life cycle",
+      "Manual testing fundamentals",
+      "Test scenarios and test cases",
+      "Defect reporting and tracking",
+      "Functional and regression testing"
+    ],
+    outcome:"Prepare test cases, execute tests and document software defects."
+  },
+  {
+    title:"Full Stack Web Development",
+    duration:"90 Hours",
+    description:"Develop complete web applications using frontend and backend technologies.",
+    topics:[
+      "HTML5 and CSS3",
+      "JavaScript fundamentals",
+      "Responsive web design",
+      "Python Flask or FastAPI",
+      "Database integration using SQL",
+      "Application development and deployment basics"
+    ],
+    outcome:"Build a functional full-stack web application using frontend, backend and database technologies."
+  },
+  {
+    title:"Artificial Intelligence & Machine Learning",
+    duration:"60 Hours",
+    description:"Explore intelligent systems, machine learning workflows and applications.",
+    topics:[
+      "Artificial intelligence fundamentals",
+      "Machine learning concepts",
+      "Python for machine learning",
+      "Data preparation and feature concepts",
+      "Supervised and unsupervised learning",
+      "Model evaluation and practical projects"
+    ],
+    outcome:"Understand machine learning workflows and build introductory predictive models."
+  }
+];
+
+/* OPEN COURSE DETAILS */
+
+const courseModal = document.getElementById("courseModal");
+
+function exploreCourse(index) {
+
+  const course = courseDetails[index];
+
+  if (!course) return;
+
+  document.getElementById("modalTitle").textContent = course.title;
+  document.getElementById("modalDuration").textContent = course.duration;
+  document.getElementById("modalDescription").textContent = course.description;
+  document.getElementById("modalOutcome").textContent = course.outcome;
+
+  const topicList = document.getElementById("modalTopics");
+  topicList.replaceChildren();
+
+  course.topics.forEach(topic => {
+    const li = document.createElement("li");
+    li.textContent = topic;
+    topicList.appendChild(li);
+  });
+
+  courseModal.classList.add("show");
+  document.body.style.overflow = "hidden";
+
+  document.getElementById("closeModal").focus();
+}
+
+/* CLOSE COURSE DETAILS */
+
+function closeCourse() {
+  courseModal.classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("closeModal").addEventListener("click", closeCourse);
+
+courseModal.addEventListener("click", function(event) {
+  if (event.target === courseModal) {
+    closeCourse();
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeCourse();
+  }
+});
+
+/* FOOTER YEAR */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
