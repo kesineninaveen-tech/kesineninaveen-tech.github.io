@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kesineni Naveen - Independent Freelance IT Trainer and Technical Educator. Python, Networking, Cybersecurity, Data Analytics and Software QA.">
+<title>Kesineni Naveen | IT Trainer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+ --bg:#080f1c;
+ --panel:#101c30;
+ --gold:#e9bd68;
+ --white:#f6f7fa;
+ --muted:#a6b2c4;
+ --border:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--white);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
+.gold{color:var(--gold)}
+section{padding:85px 0}
+h1,h2,h3{font-family:'Outfit',sans-serif}
+.tag{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:700;text-transform:uppercase}
+.btn{display:inline-block;padding:13px 23px;border-radius:5px;font-size:13px;font-weight:700;transition:.3s}
+.btn-gold{background:var(--gold);color:#111a28}
+.btn-gold:hover{transform:translateY(-3px);background:#ffdb99}
+.btn-outline{border:1px solid #69778a;color:white}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+header{height:76px;position:sticky;top:0;z-index:100;background:rgba(8,15,28,.95);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Outfit';font-size:27px;font-weight:800}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:24px;align-items:center}
+.navlinks a{font-size:12px;color:#c2ccda}
+.navlinks a:hover{color:var(--gold)}
+.navlinks .nav-contact{border:1px solid var(--gold);padding:9px 16px;color:var(--gold);border-radius:4px}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+
+/* Hero */
+.hero{min-height:660px;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 45%,#19345155,transparent 42%),#080f1c}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:65px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;border:1px solid #e9bd6845;padding:7px 14px;border-radius:30px;color:var(--gold);font-size:11px;margin-bottom:25px}
+.status i{width:7px;height:7px;background:#64d69a;border-radius:50%}
+.hero h1{font-size:clamp(45px,6vw,76px);line-height:1.08;letter-spacing:-2px;margin:18px 0}
+.hero h2{font-size:20px;color:var(--gold);font-weight:500}
+.hero p{color:var(--muted);font-size:15px;max-width:600px;margin:20px 0 28px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.photo{height:450px;max-width:370px;width:100%;margin:auto;border:1px solid #e9bd6866;border-radius:190px 190px 12px 12px;background:linear-gradient(145deg,#1b3553,#101c30);position:relative;overflow:hidden;display:grid;place-items:center}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo-fallback{position:absolute;text-align:center}
+.photo-fallback strong{display:block;font-family:'Outfit';font-size:110px;color:var(--gold)}
+.photo-fallback span{font-size:12px;color:var(--muted)}
+.photo-label{position:absolute;bottom:16px;left:5%;width:90%;text-align:center;padding:11px;background:#08111eea;border:1px solid var(--border);font-size:11px;color:var(--gold)}
+
+/* Expertise */
+.expertise{background:var(--panel);border-block:1px solid var(--border);padding:22px 0}
+.expertise-list{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.expertise-list span{padding:9px 16px;border:1px solid var(--border);border-radius:4px;font-size:12px;color:#d0d9e5}
+.expertise-list b{color:var(--gold);margin-right:7px}
+
+/* Common */
+.heading{font-size:clamp(30px,4vw,43px);line-height:1.2;margin:13px 0}
+.sub{color:var(--muted);font-size:14px;max-width:650px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-box{background:linear-gradient(145deg,#172c48,#101c30);padding:38px;border:1px solid var(--border);border-radius:10px}
+.about-box h3{font-size:27px;margin-bottom:15px}
+.about-box p{font-size:14px;color:var(--muted)}
+.about-copy p{color:var(--muted);font-size:14px;margin:16px 0}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.mini-grid div{padding:13px;background:#ffffff09;border:1px solid var(--border);font-size:12px}
+.mini-grid b{display:block;color:var(--gold)}
+
+/* Courses */
+.courses{background:#0c1728}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:35px}
+.course{background:var(--panel);border:1px solid var(--border);padding:24px;border-radius:7px;transition:.3s}
+.course:hover{transform:translateY(-5px);border-color:#e9bd6870}
+.course small{color:var(--gold);letter-spacing:1.5px;font-size:10px}
+.course h3{font-size:19px;margin:12px 0 8px}
+.course p{font-size:12px;color:var(--muted)}
+.course a{display:inline-block;color:var(--gold);font-size:11px;font-weight:700;margin-top:15px}
+
+/* Method */
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:35px}
+.method{padding:25px;background:var(--panel);border:1px solid var(--border);border-radius:7px}
+.method strong{font-family:'Outfit';font-size:28px;color:var(--gold)}
+.method h3{font-size:16px;margin:10px 0}
+.method p{font-size:12px;color:var(--muted)}
+
+/* Collaboration */
+.cta{background:linear-gradient(115deg,#172f4c,#101c30);padding:55px 30px;text-align:center;border:1px solid #e9bd6840;border-radius:10px}
+.cta h2{font-size:clamp(27px,4vw,40px);margin:12px 0}
+.cta p{max-width:650px;margin:0 auto 25px;color:var(--muted);font-size:14px}
+.contact-details{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-top:24px;font-size:13px;color:#dce4ed}
+footer{background:#050a12;border-top:1px solid var(--border);padding:28px 0}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p{font-size:11px;color:var(--muted)}
+footer a{font-size:12px;color:var(--gold)}
+
+/* Responsive */
+@media(max-width:850px){
+ .navlinks{gap:12px}.navlinks a{font-size:11px}
+ .hero-grid{gap:30px}
+ .course-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+ header{height:68px}
+ .menu{display:block}
+ .navlinks{display:none;position:absolute;top:68px;left:0;width:100%;background:#0b1728;padding:20px 5%;flex-direction:column;align-items:stretch}
+ .navlinks.open{display:flex}
+ .navlinks a{padding:6px;font-size:14px}
+ section{padding:60px 0}
+ .hero{padding:70px 0}
+ .hero-grid,.grid2{grid-template-columns:1fr}
+ .hero h1{font-size:49px}
+ .photo{height:390px;max-width:320px}
+ .course-grid,.method-grid{grid-template-columns:1fr}
+ .footer{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <nav class="container">
+  <a href="index.html" class="logo">KN<span>.</span></a>
+  <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
+  <div class="navlinks" id="navlinks">
+   <a href="index.html">Home</a>
+   <a href="about.html">About Me</a>
+   <a href="courses.html">Courses</a>
+   <a href="training-methods.html">Training Methods</a>
+   <a href="services.html">Services</a>
+   <a href="careers.html">Careers</a>
+   <a href="contact.html" class="nav-contact">Contact Me</a>
+  </div>
+ </nav>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="container hero-grid">
+  <div>
+   <div class="status"><i></i> INDEPENDENT FREELANCE IT TRAINER</div>
+   <div class="tag">WELCOME TO MY PORTFOLIO</div>
+   <h1>Technology.<br><span class="gold">Knowledge.</span><br>Possibilities.</h1>
+   <h2>I'm Kesineni Naveen</h2>
+   <p>
+    Independent Freelance IT Trainer and Technical Educator
+    helping students develop practical technical skills through
+    structured learning, hands-on training and real-world projects.
+   </p>
+   <div class="hero-actions">
+    <a href="courses.html" class="btn btn-gold">Explore My Courses →</a>
+    <a href="contact.html" class="btn btn-outline">Collaborate With Me</a>
+   </div>
+  </div>
+
+  <div class="photo">
+   <img src="images/naveen.jpg" alt="Kesineni Naveen"
+        onerror="this.remove();">
+   <div class="photo-fallback">
+    <strong>KN</strong>
+    <span>YOUR PROFESSIONAL PHOTO</span>
+   </div>
+   <div class="photo-label">KESINENI NAVEEN | IT TRAINER</div>
+  </div>
+ </div>
+</section>
+
+<div class="expertise">
+ <div class="container expertise-list">
+  <span><b>✦</b> Python</span>
+  <span><b>✦</b> SQL</span>
+  <span><b>✦</b> Power BI</span>
+  <span><b>✦</b> Data Analytics</span>
+  <span><b>✦</b> Networking</span>
+  <span><b>✦</b> Cybersecurity</span>
+  <span><b>✦</b> Ethical Hacking</span>
+  <span><b>✦</b> Software QA</span>
+ </div>
+</div>
+
+<section>
+ <div class="container grid2">
+  <div class="about-box">
+   <div class="tag">MY PROFESSIONAL APPROACH</div>
+   <h3>From Technical Concepts to <span class="gold">Practical Skills.</span></h3>
+   <p>My focus is to make technical learning meaningful, understandable and applicable.</p>
+   <div class="mini-grid">
+    <div>01 <b>Strong Fundamentals</b></div>
+    <div>02 <b>Practical Learning</b></div>
+    <div>03 <b>Project Development</b></div>
+    <div>04 <b>Career Preparation</b></div>
+   </div>
+  </div>
+  <div class="about-copy">
+   <div class="tag">ABOUT ME</div>
+   <h2 class="heading">Teaching Technology With <span class="gold">Purpose.</span></h2>
+   <p>I am Kesineni Naveen, an independent freelance IT trainer with a passion for technical education and practical skill development.</p>
+   <p>My training areas include programming, databases, analytics, networking, cybersecurity, ethical hacking and software quality assurance.</p>
+   <p>I believe that effective technical education should combine clear explanations, consistent practice and project development.</p>
+   <a href="about.html" class="btn btn-outline">Know More About Me →</a>
+  </div>
+ </div>
+</section>
+
+<section class="courses">
+ <div class="container">
+  <div class="tag">MY TRAINING SPECIALIZATIONS</div>
+  <h2 class="heading">Professional <span class="gold">IT Courses</span></h2>
+  <p class="sub">Ten technical training programmes focused on practical knowledge and skill development.</p>
+
+  <div class="course-grid">
+   <article class="course"><small>01 / NETWORKING</small><h3>Computer Networking</h3><p>OSI, TCP/IP, subnetting, routing, switching and troubleshooting.</p><a href="courses.html">EXPLORE COURSE →</a></article>
+   <article class="course"><small>02 / SECURITY</small><h3>Cybersecurity</h3><p>Security fundamentals, vulnerabilities, cryptography and SIEM.</p><a href="courses.html">EXPLORE COURSE →</a></article>
+   <article class="course"><small>03 / SECURITY</small><h3>Ethical Hacking</h3><p>Kali Linux, vulnerability assessment and authorized penetration testing.</p><a href="courses.html">EXPLORE COURSE →</a></article>
+   <article class="course"><small>04 / PROGRAMMING</small><h3>Python Programming</h3><p>Python fundamentals, OOP, functions and application development.</p><a href="courses.html">EXPLORE COURSE →</a></article>
+   <article class="course"><small>05 / DATABASE</small><h3>SQL & Databases</h3><p>SQL queries, joins, subqueries and database management.</p><a href="courses.html">EXPLORE COURSE →</a></article>
+   <article class="course"><small>06 / ANALYTICS</small><h3>Data Analytics</h3><p>Excel, Python, Pandas, NumPy and data visualization.</p><a href="courses.html">EXPLORE COURSE →</a></article>
+   <article class="course"><small>07 / BI</small><h3>Power BI</h3><p>Power Query, DAX, data modelling and dashboards.</p><a href="courses.html">EXPLORE COURSE →</a></article>
+   <article class="course"><small>08 / QUALITY</small><h3>Software Testing & QA</h3><p>Manual testing, test cases, API testing and Selenium.</p><a href="courses.html">EXPLORE COURSE →</a></article>
+   <article class="course"><small>09 / DEVELOPMENT</small><h3>Full Stack Development</h3><p>HTML, CSS, JavaScript, Python, Flask and databases.</p><a href="courses.html">EXPLORE COURSE →</a></article>
+   <article class="course"><small>10 / AI</small><h3>AI & Machine Learning</h3><p>AI concepts, machine learning and model development.</p><a href="courses.html">EXPLORE COURSE →</a></article>
+  </div>
+  <div style="text-align:center;margin-top:30px">
+   <a href="courses.html" class="btn btn-gold">View All Course Details →</a>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="tag">MY TEACHING APPROACH</div>
+  <h2 class="heading">How I Deliver <span class="gold">Technical Training</span></h2>
+  <p class="sub">A structured process that connects knowledge with practical implementation.</p>
+  <div class="method-grid">
+   <div class="method"><strong>01</strong><h3>Concept Learning</h3><p>Clear explanations and strong technical fundamentals.</p></div>
+   <div class="method"><strong>02</strong><h3>Live Demonstrations</h3><p>Real-time demonstrations of software and tools.</p></div>
+   <div class="method"><strong>03</strong><h3>Hands-on Practice</h3><p>Individual exercises and practical lab sessions.</p></div>
+   <div class="method"><strong>04</strong><h3>Project Development</h3><p>Practical projects based on real-world problems.</p></div>
+   <div class="method"><strong>05</strong><h3>Assessment</h3><p>Assignments, tests and project evaluations.</p></div>
+   <div class="method"><strong>06</strong><h3>Career Guidance</h3><p>Interview preparation and technical presentation practice.</p></div>
+  </div>
+  <div style="margin-top:25px"><a href="training-methods.html" class="btn btn-outline">Explore Training Methods →</a></div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="cta">
+   <div class="tag">COLLEGE & ORGANISATION COLLABORATIONS</div>
+   <h2>Let's Develop the <span class="gold">Next Generation</span> of IT Talent.</h2>
+   <p>Available for college training programmes, technical workshops, hands-on sessions, project mentoring and customised freelance IT training assignments.</p>
+   <a href="contact.html" class="btn btn-gold">Discuss a Training Opportunity →</a>
+   <div class="contact-details">
+    <a href="tel:+916303076905">☎ 6303076905</a>
+    <a href="mailto:kesineninaveen1908@gmail.com">✉ kesineninaveen1908@gmail.com</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container footer">
+  <div><a href="index.html" class="logo">KN<span>.</span></a><p>Kesineni Naveen | Independent Freelance IT Trainer</p></div>
+  <p>© <span id="year"></span> Kesineni Naveen. All rights reserved.</p>
+  <a href="contact.html">Get in Touch →</a>
+ </div>
+</footer>
+
+<script>
+const menu = document.getElementById('menu');
+const nav = document.getElementById('navlinks');
+
+menu.addEventListener('click',()=>{
+ nav.classList.toggle('open');
+ menu.textContent=nav.classList.contains('open')?'✕':'☰';
+});
+
+nav.querySelectorAll('a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menu.textContent='☰';
+ });
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
