@@ -1,0 +1,1199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Master Microsoft Power BI with practical training in Power Query, data modelling, DAX, interactive reports, dashboards and Power BI Service.">
+<title>Microsoft Power BI | KN Tech</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#06172e;
+  --navy2:#0a2341;
+  --navy3:#102b4b;
+  --gold:#dcb765;
+  --gold2:#f2d58f;
+  --white:#f7f8fb;
+  --muted:#bac7d8;
+  --line:rgba(220,183,101,.28);
+  --cyan:#5dc9e8;
+  --panel:rgba(255,255,255,.045);
+  --shadow:0 18px 50px rgba(0,0,0,.24);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+section{padding:75px 0}
+.section-heading{margin-bottom:30px}
+.eyebrow{
+  color:var(--gold);
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+}
+h1,h2,h3{line-height:1.2}
+h1,h2{font-family:'Playfair Display',serif}
+h2{font-size:clamp(2rem,4vw,2.8rem);margin:10px 0}
+.section-heading p{color:var(--muted);max-width:760px}
+p{color:var(--muted)}
+.gold{color:var(--gold)}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(6,23,46,.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  min-height:76px;display:flex;
+  justify-content:space-between;align-items:center;
+  gap:20px;
+}
+.logo{font-size:1.45rem;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.logo small{
+  display:block;color:var(--muted);
+  font-size:.58rem;letter-spacing:2px;
+  font-weight:600;
+}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{
+  color:var(--muted);font-size:.87rem;
+  font-weight:600;transition:.25s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{
+  display:none;background:transparent;color:var(--gold);
+  border:1px solid var(--line);padding:8px 12px;
+  border-radius:8px;cursor:pointer;font-size:1.2rem;
+}
+.hero{
+  position:relative;overflow:hidden;
+  padding:85px 0 75px;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(220,183,101,.13),transparent 28%),
+    radial-gradient(circle at 10% 90%,rgba(93,201,232,.09),transparent 30%),
+    linear-gradient(135deg,#06172e,#0b2545);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.3fr .7fr;
+  gap:45px;align-items:center;
+}
+.breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:22px}
+.breadcrumb a{color:var(--gold)}
+.hero h1{
+  font-size:clamp(2.6rem,6vw,4.5rem);
+  margin:15px 0 20px;max-width:760px;
+}
+.hero h1 span{color:var(--gold)}
+.hero-copy{font-size:1.05rem;max-width:680px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 22px;border-radius:8px;
+  font-weight:800;font-size:.9rem;transition:.25s;
+}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:rgba(220,183,101,.1)}
+.hero-panel{
+  padding:28px;border:1px solid var(--line);
+  border-radius:20px;background:rgba(255,255,255,.045);
+  box-shadow:var(--shadow);
+}
+.power-icon{
+  width:90px;height:90px;border-radius:22px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#f4cf63,#d59c2b);
+  color:#17243b;font-size:2.7rem;font-weight:900;
+  margin-bottom:20px;
+}
+.hero-panel h3{font-size:1.35rem;margin-bottom:10px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.stat{
+  padding:15px;background:rgba(0,0,0,.18);
+  border:1px solid var(--line);border-radius:12px;
+}
+.stat strong{display:block;color:var(--gold);font-size:1.3rem}
+.stat span{font-size:.75rem;color:var(--muted)}
+.info-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+  margin-top:28px;
+}
+.info-card{
+  padding:20px;border:1px solid var(--line);
+  background:var(--panel);border-radius:14px;
+}
+.info-card strong{display:block;color:var(--gold);font-size:1rem}
+.info-card span{font-size:.82rem;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:25px;
+}
+.panel h3{margin-bottom:12px;font-size:1.2rem}
+.check-list{list-style:none;margin-top:15px}
+.check-list li{padding:7px 0;color:var(--muted)}
+.check-list li::before{content:"✓";color:var(--gold);font-weight:900;margin-right:10px}
+.roadmap{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin-top:25px;
+}
+.roadmap-card{
+  padding:18px;border:1px solid var(--line);
+  background:var(--panel);border-radius:13px;
+}
+.roadmap-card b{color:var(--gold);font-size:.8rem}
+.roadmap-card h3{font-size:1rem;margin:9px 0}
+.roadmap-card p{font-size:.82rem}
+.module-list{display:grid;gap:12px;margin-top:25px}
+details.module,details.qa{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;
+}
+details summary{
+  list-style:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;padding:18px 20px;font-weight:700;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{
+  content:"+";font-size:1.4rem;color:var(--gold);
+}
+details[open] summary::after{content:"−"}
+.module-number{color:var(--gold);margin-right:10px}
+.module-content{padding:0 20px 20px;color:var(--muted)}
+.module-content ul{padding-left:22px;margin-top:8px}
+.module-content li{padding:3px 0}
+.code-example{
+  margin:14px 0;padding:17px;
+  background:#031020;border:1px solid rgba(93,201,232,.2);
+  border-radius:10px;overflow-x:auto;
+}
+.code-example pre{
+  white-space:pre; color:#bce8f6;
+  font-family:Consolas,monospace;font-size:.83rem;
+  line-height:1.7;
+}
+.note{
+  border-left:3px solid var(--gold);
+  background:rgba(220,183,101,.07);
+  padding:13px 16px;border-radius:0 8px 8px 0;
+  margin:15px 0;color:var(--muted);font-size:.88rem;
+}
+.project-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+  margin-top:25px;
+}
+.project{
+  border:1px solid var(--line);background:var(--panel);
+  border-radius:15px;padding:22px;
+}
+.project .number{color:var(--gold);font-size:.8rem;font-weight:800}
+.project h3{font-size:1.08rem;margin:10px 0}
+.project p{font-size:.88rem}
+.project small{display:block;color:var(--cyan);margin-top:12px}
+.outcome-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
+  margin-top:25px;
+}
+.outcome{
+  padding:17px;border:1px solid var(--line);
+  border-radius:12px;background:var(--panel);
+  color:var(--muted);font-size:.9rem;
+}
+.outcome span{color:var(--gold);font-weight:900;margin-right:8px}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font-size:.83rem}
+td{color:var(--muted);font-size:.88rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.table-wrap table{margin:0;min-width:600px}
+.qa-list{display:grid;gap:10px;margin-top:22px}
+.qa summary{font-size:.92rem}
+.qa-answer{padding:0 20px 18px;color:var(--muted);font-size:.9rem}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.case{
+  padding:22px;border:1px solid var(--line);
+  background:var(--panel);border-radius:14px;
+}
+.case h3{color:var(--gold);margin-bottom:10px;font-size:1.05rem}
+.case p{font-size:.88rem}
+.cta{
+  background:linear-gradient(120deg,#102b4b,#0a203c);
+  border:1px solid var(--line);border-radius:20px;
+  padding:45px;text-align:center;
+}
+.cta h2{margin-bottom:12px}
+.cta p{max-width:680px;margin:0 auto 25px}
+footer{
+  background:#031020;border-top:1px solid var(--line);
+  padding:55px 0 20px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:30px;margin-bottom:35px;
+}
+.footer-grid h3{font-size:1rem;color:var(--gold);margin-bottom:14px}
+.footer-grid p,.footer-grid a{font-size:.84rem;color:var(--muted)}
+.footer-grid a{display:block;margin:7px 0}
+.footer-grid a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid var(--line);padding-top:18px;
+  display:flex;justify-content:space-between;gap:15px;
+  flex-wrap:wrap;color:var(--muted);font-size:.8rem;
+}
+.back-top{
+  position:fixed;right:20px;bottom:20px;
+  width:43px;height:43px;border:0;border-radius:50%;
+  background:var(--gold);color:var(--navy);
+  font-size:1.2rem;font-weight:900;cursor:pointer;
+  display:none;z-index:50;
+}
+.back-top.show{display:block}
+@media(max-width:950px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-panel{max-width:550px}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .roadmap{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:76px;left:0;right:0;
+    padding:20px 5%;background:var(--navy2);
+    border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:16px;
+  }
+  .nav-links.open{display:flex}
+  .two-col{grid-template-columns:1fr}
+  .project-grid,.case-grid{grid-template-columns:1fr 1fr}
+  .outcome-grid{grid-template-columns:1fr 1fr}
+  section{padding:55px 0}
+}
+@media(max-width:520px){
+  .hero{padding:55px 0}
+  .hero h1{font-size:2.5rem}
+  .info-grid,.roadmap,.project-grid,.case-grid,.outcome-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .cta{padding:30px 20px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">KN<span> TECH</span>
+      <small>IT TRAINING & CAREER DEVELOPMENT</small>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="course.html" class="active">Course</a>
+      <a href="services.html">Services</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="breadcrumb">
+        <a href="course.html">Courses</a> / Microsoft Power BI
+      </div>
+      <div class="eyebrow">Course 05 · Data Analytics & Business Intelligence</div>
+      <h1>Microsoft <span>Power BI</span> Training</h1>
+      <p class="hero-copy">
+        Transform raw data into meaningful business insights. Learn data importing,
+        Power Query, data modelling, DAX calculations, interactive visualisations,
+        professional dashboards and Power BI Service through practical projects.
+      </p>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-primary">Enquire About This Course →</a>
+        <a href="#syllabus" class="btn btn-outline">Explore Full Syllabus</a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="power-icon">BI</div>
+      <h3>Become a Power BI Professional</h3>
+      <p>Learn the complete reporting workflow, from raw data to business-ready dashboards.</p>
+      <div class="hero-stats">
+        <div class="stat"><strong>16</strong><span>Learning Modules</span></div>
+        <div class="stat"><strong>6+</strong><span>Practical Projects</span></div>
+        <div class="stat"><strong>DAX</strong><span>Calculation Skills</span></div>
+        <div class="stat"><strong>100%</strong><span>Practical Focus</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Course Overview</div>
+      <h2>Understand Power BI from <span class="gold">Zero to Advanced</span></h2>
+      <p>
+        Power BI is a business intelligence platform used to connect data,
+        transform information, create data models and communicate insights
+        through interactive reports and dashboards.
+      </p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card"><strong>Course Level</strong><span>Beginner to Advanced</span></div>
+      <div class="info-card"><strong>Learning Mode</strong><span>Practical & Project Based</span></div>
+      <div class="info-card"><strong>Primary Tool</strong><span>Microsoft Power BI</span></div>
+      <div class="info-card"><strong>Core Skills</strong><span>Power Query, DAX, Modelling</span></div>
+    </div>
+
+    <div class="two-col" style="margin-top:30px">
+      <div class="panel">
+        <h3>Who Should Learn This Course?</h3>
+        <ul class="check-list">
+          <li>Freshers and college students</li>
+          <li>Data Analyst aspirants</li>
+          <li>Excel and SQL learners</li>
+          <li>Business and finance professionals</li>
+          <li>Reporting and MIS executives</li>
+          <li>Professionals upgrading analytics skills</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Prerequisites</h3>
+        <ul class="check-list">
+          <li>Basic computer knowledge</li>
+          <li>Basic understanding of Excel</li>
+          <li>Basic data and table concepts</li>
+          <li>Interest in business analytics</li>
+          <li>SQL knowledge is helpful but not compulsory</li>
+          <li>No previous Power BI experience required</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Learning Journey</div>
+      <h2>Your Power BI <span class="gold">Learning Roadmap</span></h2>
+      <p>Follow a structured journey from understanding the tool to building and publishing professional reports.</p>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-card"><b>PHASE 01</b><h3>Power BI Foundations</h3><p>Interface, data sources, importing and report workflow.</p></div>
+      <div class="roadmap-card"><b>PHASE 02</b><h3>Power Query & Modelling</h3><p>Cleaning, transforming, relationships and star schema.</p></div>
+      <div class="roadmap-card"><b>PHASE 03</b><h3>DAX & Visualisation</h3><p>Measures, calculations, time intelligence and visuals.</p></div>
+      <div class="roadmap-card"><b>PHASE 04</b><h3>Service & Projects</h3><p>Publishing, sharing, security, optimisation and capstone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="syllabus">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Complete Curriculum</div>
+      <h2>Detailed Power BI <span class="gold">Syllabus</span></h2>
+      <p>Open each module to explore the topics, concepts and practical skills covered.</p>
+    </div>
+
+    <div class="module-list">
+
+      <details class="module" open>
+        <summary><span><span class="module-number">01.</span>Introduction to Power BI & Business Intelligence</span></summary>
+        <div class="module-content">
+          <p>Understand why organisations use business intelligence and how Power BI converts data into insights.</p>
+          <ul>
+            <li>What is Business Intelligence (BI)?</li>
+            <li>What is Microsoft Power BI?</li>
+            <li>Why businesses use Power BI</li>
+            <li>Power BI Desktop, Power BI Service and Power BI Mobile</li>
+            <li>Power BI Report Server overview</li>
+            <li>Power BI workflow: Connect → Transform → Model → Visualise → Share</li>
+            <li>Difference between report, dashboard and dataset/semantic model</li>
+            <li>Power BI compared with Excel and other BI tools</li>
+          </ul>
+          <div class="note">Remember: Power BI Desktop is primarily used to build reports. Power BI Service is used to publish, share and collaborate online.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">02.</span>Power BI Installation & Interface</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Power BI Desktop installation and updates</li>
+            <li>Understanding the Power BI workspace</li>
+            <li>Report View, Table View and Model View</li>
+            <li>Ribbon tabs and common commands</li>
+            <li>Visualisations, Data and Filters panes</li>
+            <li>Canvas, pages and report navigation</li>
+            <li>Fields, columns, measures and hierarchies</li>
+            <li>Saving and managing PBIX files</li>
+            <li>Importing and exporting report files</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">03.</span>Connecting to Data Sources</span></summary>
+        <div class="module-content">
+          <p>Learn how to connect Power BI to different business data sources.</p>
+          <ul>
+            <li>Excel workbooks and CSV files</li>
+            <li>Text files and folders</li>
+            <li>SQL Server and relational databases</li>
+            <li>MySQL and other supported connectors</li>
+            <li>Web data and APIs overview</li>
+            <li>SharePoint and cloud data sources</li>
+            <li>Import, DirectQuery and Dual storage modes</li>
+            <li>Introduction to Direct Lake in Microsoft Fabric</li>
+            <li>Data source credentials and connection settings</li>
+          </ul>
+          <div class="note">Direct Lake availability and behaviour depend on Microsoft Fabric capacity, licensing and supported configuration.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">04.</span>Power Query Editor & Data Transformation</span></summary>
+        <div class="module-content">
+          <p>Power Query is used to extract, clean and transform data before loading it into the model.</p>
+          <ul>
+            <li>Opening Power Query Editor</li>
+            <li>Understanding queries and applied steps</li>
+            <li>Changing data types</li>
+            <li>Removing duplicates and errors</li>
+            <li>Replacing and filling values</li>
+            <li>Split Column and Merge Columns</li>
+            <li>Extracting text, numbers and dates</li>
+            <li>Conditional and custom columns</li>
+            <li>Group By and Pivot / Unpivot</li>
+            <li>Append Queries and Merge Queries</li>
+            <li>Parameters and query dependencies</li>
+            <li>Introduction to M language</li>
+            <li>Close & Apply</li>
+          </ul>
+          <div class="code-example"><pre>// Example M transformation
+= Table.RemoveDuplicates(
+    Source,
+    {"CustomerID"}
+)
+
+// Change a column type
+= Table.TransformColumnTypes(
+    Source,
+    {{"SalesAmount", type number}}
+)</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">05.</span>Data Modelling & Relationships</span></summary>
+        <div class="module-content">
+          <p>Learn to organise multiple tables into an efficient and reliable analytical model.</p>
+          <ul>
+            <li>What is data modelling?</li>
+            <li>Fact tables and dimension tables</li>
+            <li>Star schema and snowflake schema</li>
+            <li>Primary keys and foreign keys</li>
+            <li>One-to-one relationships</li>
+            <li>One-to-many and many-to-many relationships</li>
+            <li>Single and both-direction cross-filtering</li>
+            <li>Active and inactive relationships</li>
+            <li>Role-playing dimensions</li>
+            <li>Creating a proper Date table</li>
+            <li>Hiding technical columns</li>
+            <li>Model organisation and naming conventions</li>
+          </ul>
+          <div class="code-example"><pre>Recommended Star Schema
+
+          Date
+           |
+Customer -- Sales -- Product
+           |
+         Region
+
+Sales = Fact Table
+Date, Customer, Product, Region
+      = Dimension Tables</pre></div>
+          <div class="note">A good data model reduces confusion, improves DAX calculations and supports better report performance.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">06.</span>DAX Fundamentals</span></summary>
+        <div class="module-content">
+          <p>DAX stands for Data Analysis Expressions. It is the formula language used to create calculations in Power BI.</p>
+          <ul>
+            <li>Introduction to DAX</li>
+            <li>DAX syntax and expressions</li>
+            <li>Tables, columns and measures</li>
+            <li>Calculated columns versus measures</li>
+            <li>Row context and filter context</li>
+            <li>Implicit and explicit measures</li>
+            <li>Creating and formatting measures</li>
+            <li>Understanding evaluation context</li>
+            <li>Variables using VAR and RETURN</li>
+          </ul>
+          <div class="code-example"><pre>Total Sales =
+SUM(Sales[SalesAmount])
+
+Total Orders =
+DISTINCTCOUNT(Sales[OrderID])
+
+Average Order Value =
+DIVIDE([Total Sales], [Total Orders], 0)</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">07.</span>DAX Aggregation & Iterator Functions</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>SUM() and AVERAGE()</li>
+            <li>MIN() and MAX()</li>
+            <li>COUNT(), COUNTA() and COUNTROWS()</li>
+            <li>DISTINCTCOUNT()</li>
+            <li>SUMX() and AVERAGEX()</li>
+            <li>MINX() and MAXX()</li>
+            <li>COUNTX()</li>
+            <li>Understanding row-by-row iterator calculations</li>
+            <li>Choosing the correct aggregation function</li>
+          </ul>
+          <div class="code-example"><pre>Total Quantity =
+SUM(Sales[Quantity])
+
+Average Price =
+AVERAGE(Sales[UnitPrice])
+
+Sales Value Using SUMX =
+SUMX(
+    Sales,
+    Sales[Quantity] * Sales[UnitPrice]
+)
+
+Unique Customers =
+DISTINCTCOUNT(Sales[CustomerID])</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">08.</span>Advanced DAX & Filter Functions</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>CALCULATE() and CALCULATETABLE()</li>
+            <li>FILTER() and ALL()</li>
+            <li>ALLEXCEPT() and ALLSELECTED()</li>
+            <li>REMOVEFILTERS() and KEEPFILTERS()</li>
+            <li>RELATED() and RELATEDTABLE()</li>
+            <li>LOOKUPVALUE()</li>
+            <li>IF() and SWITCH()</li>
+            <li>DIVIDE() and SELECTEDVALUE()</li>
+            <li>ISBLANK() and COALESCE()</li>
+            <li>Variables using VAR and RETURN</li>
+            <li>Understanding context transition</li>
+            <li>Dynamic measures and conditional calculations</li>
+          </ul>
+          <div class="code-example"><pre>West Region Sales =
+CALCULATE(
+    [Total Sales],
+    Sales[Region] = "West"
+)
+
+Sales All Regions =
+CALCULATE(
+    [Total Sales],
+    REMOVEFILTERS(Sales[Region])
+)
+
+Sales Category =
+SWITCH(
+    TRUE(),
+    [Total Sales] >= 100000, "High",
+    [Total Sales] >= 50000, "Medium",
+    "Low"
+)</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">09.</span>Date & Time Intelligence in DAX</span></summary>
+        <div class="module-content">
+          <p>Learn to analyse business performance across days, months, quarters and years.</p>
+          <ul>
+            <li>Creating and marking a Date table</li>
+            <li>Calendar() and CALENDARAUTO()</li>
+            <li>YEAR(), MONTH(), DAY() and FORMAT()</li>
+            <li>DATESYTD() and TOTALYTD()</li>
+            <li>DATESMTD() and TOTALMTD()</li>
+            <li>DATESQTD() and TOTALQTD()</li>
+            <li>SAMEPERIODLASTYEAR()</li>
+            <li>DATEADD() and PARALLELPERIOD()</li>
+            <li>PREVIOUSMONTH() and PREVIOUSYEAR()</li>
+            <li>Year-to-Date and Month-to-Date</li>
+            <li>Year-over-Year and Month-over-Month comparisons</li>
+            <li>Running totals and period comparisons</li>
+          </ul>
+          <div class="code-example"><pre>Sales YTD =
+TOTALYTD(
+    [Total Sales],
+    'Date'[Date]
+)
+
+Previous Year Sales =
+CALCULATE(
+    [Total Sales],
+    SAMEPERIODLASTYEAR('Date'[Date])
+)
+
+YoY Growth % =
+DIVIDE(
+    [Total Sales] - [Previous Year Sales],
+    [Previous Year Sales],
+    0
+)</pre></div>
+          <div class="note">Time-intelligence calculations require a suitable date table and correct date relationships. The date column should have a continuous date range.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">10.</span>Ranking, Percentages & Business Calculations</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>RANKX() and ranking logic</li>
+            <li>Top N and Bottom N analysis</li>
+            <li>Percentage of grand total</li>
+            <li>Percentage of category total</li>
+            <li>Running totals</li>
+            <li>Dynamic titles</li>
+            <li>Conditional business classifications</li>
+            <li>Profit margin and growth calculations</li>
+            <li>Target versus actual calculations</li>
+            <li>Variance and variance percentage</li>
+          </ul>
+          <div class="code-example"><pre>Product Rank =
+RANKX(
+    ALL(Product[ProductName]),
+    [Total Sales],
+    ,
+    DESC,
+    DENSE
+)
+
+Profit =
+[Total Sales] - [Total Cost]
+
+Profit Margin % =
+DIVIDE([Profit], [Total Sales], 0)</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">11.</span>Power BI Visualisations & Insert Tab</span></summary>
+        <div class="module-content">
+          <p>Learn to choose the right visual for the question you want to answer.</p>
+          <ul>
+            <li>Table and Matrix visuals</li>
+            <li>Clustered and stacked bar charts</li>
+            <li>Column and line charts</li>
+            <li>Area and combo charts</li>
+            <li>Pie and donut charts</li>
+            <li>Scatter and waterfall charts</li>
+            <li>Treemap and funnel charts</li>
+            <li>Card and multi-row card</li>
+            <li>KPI and Gauge visuals</li>
+            <li>Map and filled map visuals where supported</li>
+            <li>Slicers and buttons</li>
+            <li>Text boxes, shapes and images</li>
+            <li>Custom visuals from AppSource</li>
+            <li>Formatting and conditional formatting</li>
+          </ul>
+          <div class="note">A visual should answer a business question. For example, use a line chart to show a trend over time and a bar chart to compare categories.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">12.</span>Report Design & Interactive Features</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Report page layout and canvas settings</li>
+            <li>Choosing themes and colour combinations</li>
+            <li>Visual interactions and edit interactions</li>
+            <li>Drill down and drill up</li>
+            <li>Drillthrough pages</li>
+            <li>Report page tooltips</li>
+            <li>Bookmarks and bookmark navigation</li>
+            <li>Buttons and page navigation</li>
+            <li>Sync slicers across pages</li>
+            <li>Hierarchies and field parameters</li>
+            <li>Mobile report layouts</li>
+            <li>Accessibility and readable design</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">13.</span>Filters, Slicers & Data Exploration</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Visual-level filters</li>
+            <li>Page-level filters</li>
+            <li>Report-level filters</li>
+            <li>Basic and advanced filtering</li>
+            <li>Top N filtering</li>
+            <li>Relative date filtering</li>
+            <li>Include and exclude data points</li>
+            <li>Single-select and multi-select slicers</li>
+            <li>Dropdown, list and date slicers</li>
+            <li>Cross-filtering and highlighting</li>
+            <li>Understanding filter propagation</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">14.</span>Power BI Service & Publishing</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Introduction to Power BI Service</li>
+            <li>Publishing reports from Desktop</li>
+            <li>Workspaces and workspace management</li>
+            <li>Reports, dashboards and semantic models</li>
+            <li>Creating and managing dashboards</li>
+            <li>Power BI apps</li>
+            <li>Sharing reports and collaboration</li>
+            <li>Scheduled refresh and refresh history</li>
+            <li>On-premises data gateway concepts</li>
+            <li>Subscriptions and alerts where supported</li>
+            <li>Exporting and sharing reports</li>
+            <li>Understanding Power BI licensing</li>
+          </ul>
+          <div class="note">Sharing, collaboration, refresh frequency and other service features depend on the user's licence, tenant settings and workspace capacity.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">15.</span>Security & Access Management</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Power BI workspace roles</li>
+            <li>Row-Level Security (RLS)</li>
+            <li>Static and dynamic RLS</li>
+            <li>USERPRINCIPALNAME() and USERNAME()</li>
+            <li>Testing roles in Power BI Desktop</li>
+            <li>Managing user access in Power BI Service</li>
+            <li>Object-Level Security overview</li>
+            <li>Data sensitivity labels</li>
+            <li>Secure report sharing practices</li>
+          </ul>
+          <div class="code-example"><pre>// Example dynamic RLS filter
+[Email] = USERPRINCIPALNAME()</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">16.</span>Performance Optimisation & Deployment</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Understanding report performance</li>
+            <li>Reducing unnecessary columns and rows</li>
+            <li>Optimising data types and model size</li>
+            <li>Star schema performance practices</li>
+            <li>Optimising DAX measures</li>
+            <li>Performance Analyzer</li>
+            <li>DAX Studio introduction</li>
+            <li>Incremental refresh concepts</li>
+            <li>Deployment pipelines overview</li>
+            <li>Testing and validating report output</li>
+            <li>Documentation and handover</li>
+            <li>Final project presentation</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Practical Training</div>
+      <h2>Power BI <span class="gold">Projects</span></h2>
+      <p>Build real-world reports and dashboards using practical business datasets.</p>
+    </div>
+    <div class="project-grid">
+      <div class="project">
+        <div class="number">PROJECT 01</div>
+        <h3>Sales Performance Dashboard</h3>
+        <p>Analyse revenue, orders, profit, product performance, regions and monthly trends.</p>
+        <small>Skills: DAX · Time Intelligence · Charts</small>
+      </div>
+      <div class="project">
+        <div class="number">PROJECT 02</div>
+        <h3>HR Analytics Dashboard</h3>
+        <p>Study employee headcount, attrition, department performance and hiring trends.</p>
+        <small>Skills: Data Modelling · KPIs · Filters</small>
+      </div>
+      <div class="project">
+        <div class="number">PROJECT 03</div>
+        <h3>Financial Dashboard</h3>
+        <p>Track income, expenses, budgets, profit margins and financial variances.</p>
+        <small>Skills: DAX · Variance · Matrix</small>
+      </div>
+      <div class="project">
+        <div class="number">PROJECT 04</div>
+        <h3>Student Performance Dashboard</h3>
+        <p>Analyse attendance, marks, pass percentage and course-wise student performance.</p>
+        <small>Skills: Power Query · Measures</small>
+      </div>
+      <div class="project">
+        <div class="number">PROJECT 05</div>
+        <h3>E-commerce Analytics</h3>
+        <p>Understand customer behaviour, orders, returns, categories and product sales.</p>
+        <small>Skills: Relationships · Drillthrough</small>
+      </div>
+      <div class="project">
+        <div class="number">PROJECT 06</div>
+        <h3>Executive Business Dashboard</h3>
+        <p>Create a management-level overview with KPIs, targets and performance trends.</p>
+        <small>Skills: Advanced DAX · Bookmarks · UX</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Learning Outcomes</div>
+      <h2>What Will You <span class="gold">Be Able to Do?</span></h2>
+    </div>
+    <div class="outcome-grid">
+      <div class="outcome"><span>✓</span>Connect Power BI to different data sources.</div>
+      <div class="outcome"><span>✓</span>Clean and transform data using Power Query.</div>
+      <div class="outcome"><span>✓</span>Build efficient relational data models.</div>
+      <div class="outcome"><span>✓</span>Write DAX measures and calculations.</div>
+      <div class="outcome"><span>✓</span>Perform time-intelligence analysis.</div>
+      <div class="outcome"><span>✓</span>Build interactive reports and dashboards.</div>
+      <div class="outcome"><span>✓</span>Publish and share reports using Power BI Service.</div>
+      <div class="outcome"><span>✓</span>Apply security and access controls.</div>
+      <div class="outcome"><span>✓</span>Optimise and present business reports.</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Career Opportunities</div>
+      <h2>Career Paths After <span class="gold">Power BI</span></h2>
+      <p>Power BI is a valuable skill across analytics, reporting and business intelligence roles.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Job Role</th><th>Typical Responsibilities</th><th>Useful Additional Skills</th></tr></thead>
+        <tbody>
+          <tr><td>Power BI Developer</td><td>Build reports, models and dashboards.</td><td>DAX, SQL, Power Query</td></tr>
+          <tr><td>Data Analyst</td><td>Analyse data and communicate insights.</td><td>Excel, SQL, Statistics</td></tr>
+          <tr><td>BI Analyst</td><td>Support business reporting and decisions.</td><td>Data Modelling, DAX</td></tr>
+          <tr><td>MIS Analyst</td><td>Prepare recurring reports and KPI tracking.</td><td>Excel, SQL, Power BI</td></tr>
+          <tr><td>Reporting Analyst</td><td>Develop and maintain management reports.</td><td>Power Query, SQL</td></tr>
+          <tr><td>BI Consultant</td><td>Design business intelligence solutions.</td><td>Power BI Service, Architecture</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Career outcomes depend on practical experience, communication, SQL knowledge, analytical ability and project quality. Learning Power BI alone does not guarantee a job.</div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Interview Preparation</div>
+      <h2>Top 25 Power BI <span class="gold">Interview Questions</span></h2>
+      <p>Practise these important questions to strengthen your technical understanding.</p>
+    </div>
+
+    <div class="qa-list">
+
+      <details class="qa">
+        <summary>1. What is Power BI?</summary>
+        <div class="qa-answer">Power BI is Microsoft's business intelligence platform. It connects to data sources, transforms data, creates data models and produces interactive reports and dashboards for analysis and decision-making.</div>
+      </details>
+
+      <details class="qa">
+        <summary>2. What are the main components of Power BI?</summary>
+        <div class="qa-answer">Important components include Power BI Desktop, Power BI Service, Power BI Mobile and Power BI Report Server. Each supports different report development, sharing or deployment needs.</div>
+      </details>
+
+      <details class="qa">
+        <summary>3. What is the difference between Power BI Desktop and Power BI Service?</summary>
+        <div class="qa-answer">Desktop is primarily used to connect data, transform it, build models and design reports. Service is the online platform used to publish, share and collaborate on reports and semantic models.</div>
+      </details>
+
+      <details class="qa">
+        <summary>4. What is Power Query?</summary>
+        <div class="qa-answer">Power Query is the data connection and transformation technology used to extract, clean and prepare data before loading it into the Power BI model.</div>
+      </details>
+
+      <details class="qa">
+        <summary>5. What is DAX?</summary>
+        <div class="qa-answer">DAX means Data Analysis Expressions. It is a formula language used to create measures, calculated columns and calculated tables in Power BI.</div>
+      </details>
+
+      <details class="qa">
+        <summary>6. What is the difference between a measure and a calculated column?</summary>
+        <div class="qa-answer">A calculated column is evaluated row by row and stored in the model. A measure is evaluated when a visual or query requests it, according to the current filter context.</div>
+      </details>
+
+      <details class="qa">
+        <summary>7. What is the difference between a calculated column and a custom column?</summary>
+        <div class="qa-answer">A calculated column is created using DAX in the data model. A custom column is created in Power Query using the M language during data transformation.</div>
+      </details>
+
+      <details class="qa">
+        <summary>8. What is filter context?</summary>
+        <div class="qa-answer">Filter context is the set of filters applied to a DAX calculation by slicers, visual selections, report filters, relationships or DAX expressions.</div>
+      </details>
+
+      <details class="qa">
+        <summary>9. What is row context?</summary>
+        <div class="qa-answer">Row context refers to the current row being evaluated. It commonly appears in calculated columns and iterator functions such as SUMX.</div>
+      </details>
+
+      <details class="qa">
+        <summary>10. What is CALCULATE()?</summary>
+        <div class="qa-answer">CALCULATE evaluates an expression in a modified filter context. It is one of the most important DAX functions for conditional business calculations.</div>
+      </details>
+
+      <details class="qa">
+        <summary>11. What is the difference between SUM and SUMX?</summary>
+        <div class="qa-answer">SUM adds the values of one numeric column. SUMX evaluates an expression for each row of a table and then adds the resulting values.</div>
+      </details>
+
+      <details class="qa">
+        <summary>12. What is a star schema?</summary>
+        <div class="qa-answer">A star schema is a data modelling design in which a central fact table connects to dimension tables such as Date, Product and Customer.</div>
+      </details>
+
+      <details class="qa">
+        <summary>13. What are relationships in Power BI?</summary>
+        <div class="qa-answer">Relationships connect tables using related columns. They allow filters and calculations to work across tables in a data model.</div>
+      </details>
+
+      <details class="qa">
+        <summary>14. What is the difference between Import and DirectQuery?</summary>
+        <div class="qa-answer">Import loads data into the Power BI model. DirectQuery sends queries to the underlying source when data is requested, subject to connector and source limitations.</div>
+      </details>
+
+      <details class="qa">
+        <summary>15. What is a Date table?</summary>
+        <div class="qa-answer">A Date table is a dedicated table containing continuous date values and useful calendar attributes. It supports consistent time-based analysis and time-intelligence calculations.</div>
+      </details>
+
+      <details class="qa">
+        <summary>16. What is the difference between a report and a dashboard?</summary>
+        <div class="qa-answer">A report can contain multiple pages and interactive visuals. A dashboard in Power BI Service is a single-page canvas that can display pinned tiles from reports and other supported sources.</div>
+      </details>
+
+      <details class="qa">
+        <summary>17. What is a slicer?</summary>
+        <div class="qa-answer">A slicer is an on-report visual that allows users to filter data interactively by selecting values such as year, region or product category.</div>
+      </details>
+
+      <details class="qa">
+        <summary>18. What is drillthrough?</summary>
+        <div class="qa-answer">Drillthrough allows a user to navigate from a summary visual to a detail page filtered for the selected data point or entity.</div>
+      </details>
+
+      <details class="qa">
+        <summary>19. What are bookmarks?</summary>
+        <div class="qa-answer">Bookmarks capture a report view, including supported display and filter states. They can be used for navigation, storytelling and interactive report experiences.</div>
+      </details>
+
+      <details class="qa">
+        <summary>20. What is Row-Level Security?</summary>
+        <div class="qa-answer">RLS restricts the rows of data visible to users based on defined roles and filters. It is commonly used to show different regional or departmental data to different users.</div>
+      </details>
+
+      <details class="qa">
+        <summary>21. What is a gateway in Power BI?</summary>
+        <div class="qa-answer">A data gateway provides a secure connection between supported on-premises data sources and Power BI Service for operations such as data refresh and supported query scenarios.</div>
+      </details>
+
+      <details class="qa">
+        <summary>22. What is the difference between Merge and Append in Power Query?</summary>
+        <div class="qa-answer">Merge combines tables horizontally using matching columns, similar to a database join. Append combines rows from multiple tables into one table.</div>
+      </details>
+
+      <details class="qa">
+        <summary>23. What is the difference between ALL and ALLSELECTED?</summary>
+        <div class="qa-answer">ALL removes filters from specified tables or columns. ALLSELECTED generally retains external or selected filters while removing relevant visual-level row or column filters, depending on the expression and context.</div>
+      </details>
+
+      <details class="qa">
+        <summary>24. How can you improve Power BI report performance?</summary>
+        <div class="qa-answer">Use an efficient star schema, remove unnecessary columns, reduce data volume, choose appropriate data types, optimise DAX measures, limit excessive visuals and investigate slow queries with performance tools.</div>
+      </details>
+
+      <details class="qa">
+        <summary>25. What is the difference between Power Query and DAX?</summary>
+        <div class="qa-answer">Power Query prepares and transforms data before loading it into the model. DAX performs analytical calculations in the data model, often dynamically responding to filters and visual context.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Business Understanding</div>
+      <h2>Real-World <span class="gold">Case Studies</span></h2>
+      <p>Learn how Power BI can solve common reporting and business analysis problems.</p>
+    </div>
+    <div class="case-grid">
+      <div class="case">
+        <h3>Case Study 01: Retail Business</h3>
+        <p><b>Problem:</b> Management cannot easily identify declining sales regions.</p>
+        <p><b>Solution:</b> Create a sales dashboard with region filters, monthly trends, product rankings and year-over-year comparisons.</p>
+        <p><b>Business Value:</b> Helps management identify areas that need attention.</p>
+      </div>
+      <div class="case">
+        <h3>Case Study 02: Human Resources</h3>
+        <p><b>Problem:</b> HR teams need a clear view of employee turnover.</p>
+        <p><b>Solution:</b> Build an HR dashboard with employee counts, attrition rates, department comparisons and hiring trends.</p>
+        <p><b>Business Value:</b> Supports workforce planning and HR analysis.</p>
+      </div>
+      <div class="case">
+        <h3>Case Study 03: Education Institute</h3>
+        <p><b>Problem:</b> Management needs to monitor student results and attendance.</p>
+        <p><b>Solution:</b> Build a student analytics report with course, class, attendance and examination performance.</p>
+        <p><b>Business Value:</b> Helps identify performance gaps and improve reporting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <div class="eyebrow">Final Practical Assignment</div>
+      <h2>Build Your Own <span class="gold">Business Intelligence Solution</span></h2>
+      <p>
+        Create a complete end-to-end Power BI project. Import raw data,
+        clean it using Power Query, build a star schema, develop DAX measures,
+        design interactive reports, validate the results and publish the report
+        where your environment and licence support it.
+      </p>
+      <a href="contact.html" class="btn btn-primary">Start Learning Power BI →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html">KN<span> TECH</span>
+          <small>IT TRAINING & CAREER DEVELOPMENT</small>
+        </a>
+        <p style="margin-top:17px">
+          Practical technology training designed to develop skills,
+          confidence and career opportunities.
+        </p>
+        <p class="gold" style="margin-top:15px;font-weight:800;letter-spacing:2px">
+          LEARN. BUILD. SHARE.
+        </p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="course.html">All Courses</a>
+        <a href="services.html">Services</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <h3>Learning Areas</h3>
+        <a href="python-programming.html">Python Programming</a>
+        <a href="sql-database-development.html">SQL Development</a>
+        <a href="advanced-excel.html">Advanced Excel</a>
+        <a href="power-bi.html">Power BI</a>
+        <a href="python-data-analytics.html">Python Data Analytics</a>
+      </div>
+      <div>
+        <h3>Get in Touch</h3>
+        <p>Interested in learning Power BI?</p>
+        <p style="margin-top:10px">Connect with KN Tech for course details and training enquiries.</p>
+        <a class="gold" href="contact.html" style="margin-top:15px;font-weight:800">Send an Enquiry →</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+      <a href="course.html">← Back to All Courses</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+  backTop.classList.toggle("show", window.scrollY > 400);
+});
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

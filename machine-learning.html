@@ -1,0 +1,1151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Machine Learning with Python, Scikit-learn, supervised learning, unsupervised learning, model evaluation and real-world projects.">
+<title>Machine Learning Course | KN Tech</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#06172e;
+  --navy2:#0a2341;
+  --navy3:#102b4b;
+  --gold:#dcb765;
+  --gold2:#f2d58f;
+  --white:#f7f8fb;
+  --muted:#bac7d8;
+  --line:rgba(220,183,101,.28);
+  --cyan:#5dc9e8;
+  --panel:rgba(255,255,255,.045);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+.section{padding:85px 0}
+.section-label{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.2;margin-bottom:16px}
+.section-intro{color:var(--muted);max-width:760px;margin-bottom:35px}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+header{position:sticky;top:0;z-index:1000;background:rgba(6,23,46,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.navbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.05rem}
+.logo-mark{width:43px;height:43px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:1.2rem;border-radius:12px}
+.logo small{display:block;color:var(--muted);font-size:.65rem;letter-spacing:1px}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:.86rem;color:var(--muted);transition:.25s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-cta{padding:10px 17px;border:1px solid var(--gold);color:var(--gold)!important;border-radius:7px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--white);padding:8px 12px;border-radius:6px;cursor:pointer;font-size:1.2rem}
+.hero{position:relative;overflow:hidden;padding:90px 0 80px;background:radial-gradient(circle at 80% 20%,rgba(93,201,232,.12),transparent 28%),radial-gradient(circle at 15% 80%,rgba(220,183,101,.12),transparent 30%),linear-gradient(130deg,#06172e,#0a2341 65%,#102b4b);border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:45px 45px;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.breadcrumb{color:var(--muted);font-size:.82rem;margin-bottom:25px}
+.breadcrumb a{color:var(--gold)}
+.course-tag{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:30px;color:var(--gold2);font-size:.75rem;font-weight:700;letter-spacing:1px;margin-bottom:20px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5rem);line-height:1.08;margin-bottom:22px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:750px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:7px;font-weight:700;transition:.25s;border:1px solid var(--gold)}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{color:var(--gold);background:transparent}
+.btn-outline:hover{background:rgba(220,183,101,.1)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:35px;margin-top:45px;padding-top:25px;border-top:1px solid var(--line)}
+.stat strong{display:block;color:var(--gold);font-size:1.45rem}
+.stat span{font-size:.8rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:24px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card-icon{font-size:1.65rem;margin-bottom:13px}
+.card h3{font-size:1.05rem;margin-bottom:9px}
+.card p{color:var(--muted);font-size:.88rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+.highlight-box{padding:27px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,rgba(220,183,101,.09),rgba(93,201,232,.04))}
+.highlight-box h3{color:var(--gold);margin-bottom:13px}
+.check-list{list-style:none;display:grid;gap:11px}
+.check-list li{color:var(--muted);padding-left:25px;position:relative}
+.check-list li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.roadmap-item{border:1px solid var(--line);border-radius:10px;padding:19px;background:var(--panel)}
+.roadmap-item span{font-size:.72rem;color:var(--gold);font-weight:800;letter-spacing:1px}
+.roadmap-item h3{font-size:.98rem;margin:7px 0}
+.roadmap-item p{font-size:.8rem;color:var(--muted)}
+.module{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:rgba(255,255,255,.035);overflow:hidden}
+.module summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;justify-content:space-between;gap:15px;align-items:center;font-weight:700}
+.module summary::-webkit-details-marker{display:none}
+.module summary:after{content:"+";color:var(--gold);font-size:1.4rem}
+.module[open] summary:after{content:"−"}
+.module summary:hover{color:var(--gold)}
+.module-content{padding:0 22px 22px;color:var(--muted);font-size:.9rem}
+.module-content ul{padding-left:20px;margin:10px 0}
+.module-content li{margin:5px 0}
+.module-content h4{color:var(--gold);margin-top:13px}
+.code-example{background:#020c19;border:1px solid rgba(93,201,232,.2);border-radius:9px;padding:17px;margin-top:12px;overflow-x:auto}
+.code-example pre{color:#b9e9f5;font-family:Consolas,monospace;font-size:.82rem;white-space:pre}
+.project-card{display:flex;flex-direction:column;min-height:220px}
+.project-card .level{color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:1px;margin-bottom:9px}
+.project-card p{margin-bottom:14px}
+.project-card ul{padding-left:18px;color:var(--muted);font-size:.83rem}
+.project-card li{margin:4px 0}
+.outcome-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.outcome{display:flex;gap:12px;align-items:flex-start;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.outcome span{color:var(--gold);font-size:1.1rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:15px;text-align:left;border-bottom:1px solid var(--line);font-size:.87rem}
+th{background:rgba(220,183,101,.1);color:var(--gold)}
+td{color:var(--muted)}
+tr:last-child td{border-bottom:none}
+.faq details{border:1px solid var(--line);border-radius:9px;margin-bottom:10px;background:var(--panel)}
+.faq summary{cursor:pointer;padding:16px 18px;font-weight:700}
+.faq summary:hover{color:var(--gold)}
+.faq details p{padding:0 18px 17px;color:var(--muted);font-size:.88rem}
+.cta{padding:55px 30px;text-align:center;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 50% 0%,rgba(220,183,101,.14),transparent 60%),var(--navy2)}
+.cta h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);margin-bottom:13px}
+.cta p{color:var(--muted);max-width:650px;margin:0 auto 25px}
+footer{background:#030e1e;border-top:1px solid var(--line);padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+.footer-brand p{color:var(--muted);font-size:.86rem;margin-top:15px;max-width:290px}
+.footer-col h4{color:var(--gold);margin-bottom:14px}
+.footer-col a{display:block;color:var(--muted);font-size:.84rem;margin:8px 0}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:.78rem}
+.back-top{position:fixed;right:22px;bottom:22px;z-index:100;width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;background:var(--navy2);color:var(--gold);cursor:pointer;display:none;font-size:1.2rem}
+.back-top.show{display:block}
+@media(max-width:950px){
+.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--navy2);padding:22px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+.nav-links.open{display:flex}.menu-btn{display:block}
+.grid{grid-template-columns:repeat(2,1fr)}
+.roadmap{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+.section{padding:60px 0}.hero{padding:65px 0}
+.grid,.two-col,.outcome-list{grid-template-columns:1fr}
+.roadmap{grid-template-columns:1fr 1fr}
+.hero-stats{gap:20px}.footer-grid{grid-template-columns:1fr 1fr}
+.card{padding:20px}
+}
+@media(max-width:420px){
+.roadmap,.footer-grid{grid-template-columns:1fr}
+.hero h1{font-size:2.65rem}
+.hero-actions .btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">KN</span>
+      <span>KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="course.html" class="active">Courses</a>
+      <a href="services.html">Services</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <a href="course.html">Courses</a> / Machine Learning
+      </div>
+
+      <span class="course-tag">COURSE 10 · AI & DATA SCIENCE</span>
+
+      <h1>Teach Machines to <span>Learn.</span></h1>
+
+      <p>
+        Discover how computers learn patterns from data and use those patterns
+        to make predictions. Master machine learning concepts, Python,
+        Scikit-learn, model evaluation, feature engineering and practical
+        intelligent solutions through hands-on projects.
+      </p>
+
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-primary">Enquire About This Course →</a>
+        <a href="#syllabus" class="btn btn-outline">Explore Complete Syllabus</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><strong>16</strong><span>Learning Modules</span></div>
+        <div class="stat"><strong>6+</strong><span>Practical Projects</span></div>
+        <div class="stat"><strong>25</strong><span>Interview Questions</span></div>
+        <div class="stat"><strong>Python</strong><span>Hands-on Learning</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">01 · COURSE OVERVIEW</div>
+    <h2 class="section-title">What is <span class="gold">Machine Learning?</span></h2>
+    <p class="section-intro">
+      Machine Learning is a branch of Artificial Intelligence that enables
+      computer systems to learn patterns from data and use those patterns
+      to make predictions or decisions without requiring every rule to be
+      explicitly programmed.
+    </p>
+
+    <div class="two-col">
+      <div>
+        <h3 style="margin-bottom:15px">Understand it with a simple example</h3>
+        <p class="muted" style="margin-bottom:15px">
+          Imagine you have thousands of house records. Each record contains
+          the house area, number of bedrooms, location and selling price.
+        </p>
+        <p class="muted" style="margin-bottom:15px">
+          Instead of writing a separate rule for every possible house,
+          you provide historical examples to a machine learning algorithm.
+          The algorithm identifies relationships between the house features
+          and their prices.
+        </p>
+        <p class="muted">
+          After training, the model can estimate the price of a new house
+          based on its available features.
+        </p>
+      </div>
+
+      <div class="highlight-box">
+        <h3>Important Machine Learning Categories</h3>
+        <ul class="check-list">
+          <li><strong>Supervised Learning:</strong> Learns from labelled examples.</li>
+          <li><strong>Unsupervised Learning:</strong> Discovers patterns without labelled target values.</li>
+          <li><strong>Semi-Supervised Learning:</strong> Uses a combination of labelled and unlabelled data.</li>
+          <li><strong>Reinforcement Learning:</strong> Learns behaviour through actions, feedback and rewards.</li>
+          <li><strong>Deep Learning:</strong> Uses multi-layer neural networks to learn complex representations.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO SHOULD LEARN -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">02 · WHO SHOULD LEARN</div>
+    <h2 class="section-title">Who Can Learn <span class="gold">Machine Learning?</span></h2>
+    <p class="section-intro">This course is designed for learners who want to move from analysing data to building predictive systems.</p>
+
+    <div class="grid">
+      <div class="card"><div class="card-icon">🎓</div><h3>Students & Freshers</h3><p>Develop programming, mathematics and modelling foundations for AI-related careers.</p></div>
+      <div class="card"><div class="card-icon">📊</div><h3>Data Analysts</h3><p>Extend analytical skills by learning predictive models and model evaluation.</p></div>
+      <div class="card"><div class="card-icon">🐍</div><h3>Python Developers</h3><p>Use Python to create data-driven applications and prediction systems.</p></div>
+      <div class="card"><div class="card-icon">🔬</div><h3>Researchers</h3><p>Explore computational methods for discovering patterns in research datasets.</p></div>
+      <div class="card"><div class="card-icon">🏢</div><h3>Working Professionals</h3><p>Understand how machine learning can support business and operational decisions.</p></div>
+      <div class="card"><div class="card-icon">🚀</div><h3>Career Switchers</h3><p>Build practical projects that demonstrate developing machine learning capabilities.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREREQUISITES -->
+<section class="section">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="section-label">03 · PREREQUISITES</div>
+        <h2 class="section-title">What Should You <span class="gold">Know First?</span></h2>
+        <p class="section-intro">A strong foundation makes machine learning easier to understand and practise.</p>
+        <ul class="check-list">
+          <li>Basic Python programming.</li>
+          <li>Variables, loops, functions and data structures.</li>
+          <li>NumPy and Pandas fundamentals.</li>
+          <li>Basic mathematics and algebra.</li>
+          <li>Mean, median and standard deviation.</li>
+          <li>Basic probability and statistics.</li>
+          <li>Logical and analytical thinking.</li>
+        </ul>
+      </div>
+
+      <div class="highlight-box">
+        <h3>Recommended Python Libraries</h3>
+        <ul class="check-list">
+          <li>NumPy – numerical operations.</li>
+          <li>Pandas – data manipulation.</li>
+          <li>Matplotlib – data visualisation.</li>
+          <li>Seaborn – statistical visualisation.</li>
+          <li>Scikit-learn – machine learning algorithms.</li>
+          <li>Joblib – model persistence.</li>
+          <li>Streamlit – interactive applications.</li>
+          <li>TensorFlow or PyTorch – deep learning extensions.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">04 · LEARNING ROADMAP</div>
+    <h2 class="section-title">Your Machine Learning <span class="gold">Journey</span></h2>
+    <p class="section-intro">Learn the concepts in a structured sequence, from mathematics to practical model development.</p>
+
+    <div class="roadmap">
+      <div class="roadmap-item"><span>PHASE 01</span><h3>Foundations</h3><p>Python, mathematics, statistics and ML fundamentals.</p></div>
+      <div class="roadmap-item"><span>PHASE 02</span><h3>Algorithms</h3><p>Regression, classification and clustering.</p></div>
+      <div class="roadmap-item"><span>PHASE 03</span><h3>Model Development</h3><p>Preprocessing, feature engineering and evaluation.</p></div>
+      <div class="roadmap-item"><span>PHASE 04</span><h3>Real Applications</h3><p>Ensemble learning, pipelines, deployment and projects.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SYLLABUS -->
+<section class="section" id="syllabus">
+  <div class="container">
+    <div class="section-label">05 · COMPLETE CURRICULUM</div>
+    <h2 class="section-title">Detailed Machine Learning <span class="gold">Syllabus</span></h2>
+    <p class="section-intro">Open each module to explore its concepts, algorithms and practical exercises.</p>
+
+    <details class="module">
+      <summary>Module 01 – Introduction to Machine Learning</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Definition and objectives of Machine Learning.</li>
+          <li>History and evolution of machine learning.</li>
+          <li>Artificial Intelligence vs Machine Learning vs Deep Learning.</li>
+          <li>Traditional programming vs machine learning.</li>
+          <li>Real-world applications and industry use cases.</li>
+          <li>Types of machine learning.</li>
+          <li>Features, labels and target variables.</li>
+          <li>Training, validation and testing concepts.</li>
+          <li>Machine learning lifecycle.</li>
+          <li>Ethical concerns, bias and responsible AI.</li>
+        </ul>
+        <h4>Practical Activity</h4>
+        <p>Identify five business problems and classify each as regression, classification, clustering or another suitable approach.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 02 – Mathematics and Statistics for ML</summary>
+      <div class="module-content">
+        <h4>Mathematical Foundations</h4>
+        <ul>
+          <li>Variables, equations and algebra.</li>
+          <li>Linear equations and functions.</li>
+          <li>Vectors and matrices.</li>
+          <li>Matrix operations and dot products.</li>
+          <li>Basic derivatives and gradients.</li>
+          <li>Introduction to optimisation.</li>
+        </ul>
+        <h4>Statistical Foundations</h4>
+        <ul>
+          <li>Mean, median and mode.</li>
+          <li>Variance and standard deviation.</li>
+          <li>Probability and conditional probability.</li>
+          <li>Probability distributions.</li>
+          <li>Correlation and covariance.</li>
+          <li>Sampling and statistical inference.</li>
+        </ul>
+        <h4>Practical Activity</h4>
+        <p>Calculate statistical measures and explore relationships between variables using Python.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 03 – Python Environment and ML Libraries</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Python environment setup.</li>
+          <li>Jupyter Notebook and Google Colab.</li>
+          <li>NumPy arrays and numerical calculations.</li>
+          <li>Pandas DataFrames.</li>
+          <li>Data visualisation with Matplotlib and Seaborn.</li>
+          <li>Scikit-learn installation and structure.</li>
+          <li>Estimators, transformers and pipelines.</li>
+          <li>Dataset loading and inspection.</li>
+          <li>Reproducible random states.</li>
+        </ul>
+        <div class="code-example"><pre>import numpy as np
+import pandas as pd
+import sklearn
+
+print("NumPy:", np.__version__)
+print("Pandas:", pd.__version__)
+print("Scikit-learn:", sklearn.__version__)
+
+from sklearn.datasets import load_iris
+
+data = load_iris(as_frame=True)
+df = data.frame
+
+print(df.head())</pre></div>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 04 – Data Preprocessing and Feature Engineering</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Understanding the dataset and target variable.</li>
+          <li>Handling missing values.</li>
+          <li>Removing duplicate records.</li>
+          <li>Correcting inconsistent data types.</li>
+          <li>Outlier detection and treatment.</li>
+          <li>Label encoding and one-hot encoding.</li>
+          <li>Ordinal encoding.</li>
+          <li>StandardScaler and MinMaxScaler.</li>
+          <li>Feature creation and transformation.</li>
+          <li>Feature selection basics.</li>
+          <li>Train-test split.</li>
+          <li>Preventing data leakage.</li>
+        </ul>
+        <div class="code-example"><pre>from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+X = df.drop(columns=["target"])
+y = df["target"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+scaler = StandardScaler()
+
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)</pre></div>
+        <p>Important: Fit preprocessing transformations on training data only, then apply the fitted transformation to validation and test data.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 05 – Supervised Learning and Linear Regression</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Introduction to supervised learning.</li>
+          <li>Regression problem definition.</li>
+          <li>Simple linear regression.</li>
+          <li>Multiple linear regression.</li>
+          <li>Independent and dependent variables.</li>
+          <li>Regression equation.</li>
+          <li>Cost function and residuals.</li>
+          <li>Ordinary Least Squares.</li>
+          <li>Assumptions of linear regression.</li>
+          <li>Interpreting coefficients.</li>
+          <li>Polynomial regression introduction.</li>
+        </ul>
+        <div class="code-example"><pre>from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+
+print("Coefficients:", model.coef_)
+print("Intercept:", model.intercept_)</pre></div>
+        <h4>Practical Project</h4>
+        <p>Predict house prices using area, number of bedrooms and other suitable property features.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 06 – Logistic Regression and Classification</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Introduction to classification.</li>
+          <li>Binary and multiclass classification.</li>
+          <li>Logistic regression.</li>
+          <li>Sigmoid function.</li>
+          <li>Probability and decision thresholds.</li>
+          <li>Log loss and classification objective.</li>
+          <li>Multiclass classification strategies.</li>
+          <li>Decision boundaries.</li>
+          <li>Interpreting classification output.</li>
+        </ul>
+        <div class="code-example"><pre>from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression(max_iter=1000)
+
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+
+probabilities = model.predict_proba(X_test)
+
+print(predictions[:5])
+print(probabilities[:5])</pre></div>
+        <h4>Practical Project</h4>
+        <p>Build a model to classify whether a customer is likely to leave a service.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 07 – Decision Trees and Random Forest</summary>
+      <div class="module-content">
+        <h4>Decision Tree Concepts</h4>
+        <ul>
+          <li>Tree structure and decision rules.</li>
+          <li>Root nodes, internal nodes and leaf nodes.</li>
+          <li>Gini impurity.</li>
+          <li>Entropy and information gain.</li>
+          <li>Tree splitting criteria.</li>
+          <li>Maximum depth and pruning concepts.</li>
+          <li>Regression and classification trees.</li>
+        </ul>
+        <h4>Random Forest Concepts</h4>
+        <ul>
+          <li>Ensemble learning introduction.</li>
+          <li>Bagging and bootstrap samples.</li>
+          <li>Multiple decision trees.</li>
+          <li>Random feature selection.</li>
+          <li>Voting and averaging.</li>
+          <li>Feature importance.</li>
+          <li>Random Forest hyperparameters.</li>
+        </ul>
+        <div class="code-example"><pre>from sklearn.ensemble import RandomForestClassifier
+
+model = RandomForestClassifier(
+    n_estimators=100,
+    max_depth=5,
+    random_state=42
+)
+
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)</pre></div>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 08 – K-Nearest Neighbours and Naive Bayes</summary>
+      <div class="module-content">
+        <h4>KNN Concepts</h4>
+        <ul>
+          <li>Introduction to K-Nearest Neighbours.</li>
+          <li>Distance-based learning.</li>
+          <li>Euclidean and Manhattan distance.</li>
+          <li>Choosing the K value.</li>
+          <li>Effect of feature scaling.</li>
+          <li>Advantages and limitations of KNN.</li>
+        </ul>
+        <h4>Naive Bayes Concepts</h4>
+        <ul>
+          <li>Bayes' theorem.</li>
+          <li>Conditional independence assumption.</li>
+          <li>Gaussian Naive Bayes.</li>
+          <li>Multinomial Naive Bayes.</li>
+          <li>Bernoulli Naive Bayes.</li>
+          <li>Text classification applications.</li>
+        </ul>
+        <h4>Practical Project</h4>
+        <p>Classify messages into spam and non-spam categories using a suitable text representation and Naive Bayes model.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 09 – Support Vector Machines (SVM)</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Introduction to Support Vector Machines.</li>
+          <li>Hyperplanes and decision boundaries.</li>
+          <li>Support vectors.</li>
+          <li>Maximum margin classification.</li>
+          <li>Linear SVM.</li>
+          <li>Soft margin and regularisation parameter C.</li>
+          <li>Kernel trick.</li>
+          <li>Linear, polynomial and RBF kernels.</li>
+          <li>Feature scaling for SVM.</li>
+          <li>Model parameter selection.</li>
+        </ul>
+        <div class="code-example"><pre>from sklearn.svm import SVC
+
+model = SVC(
+    kernel="rbf",
+    C=1.0,
+    gamma="scale"
+)
+
+model.fit(X_train_scaled, y_train)
+
+predictions = model.predict(X_test_scaled)</pre></div>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 10 – Unsupervised Learning and Clustering</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Introduction to unsupervised learning.</li>
+          <li>Clustering vs classification.</li>
+          <li>K-Means clustering.</li>
+          <li>Centroids and cluster assignment.</li>
+          <li>Choosing K using the elbow method.</li>
+          <li>Silhouette score.</li>
+          <li>Hierarchical clustering.</li>
+          <li>Agglomerative clustering.</li>
+          <li>DBSCAN introduction.</li>
+          <li>Noise and density-based clusters.</li>
+          <li>Cluster interpretation.</li>
+        </ul>
+        <div class="code-example"><pre>from sklearn.cluster import KMeans
+
+model = KMeans(
+    n_clusters=3,
+    random_state=42,
+    n_init=10
+)
+
+labels = model.fit_predict(X_scaled)
+
+print(labels)</pre></div>
+        <h4>Practical Project</h4>
+        <p>Segment customers based on spending and purchasing behaviour.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 11 – Dimensionality Reduction and PCA</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Understanding high-dimensional data.</li>
+          <li>Curse of dimensionality.</li>
+          <li>Feature selection vs dimensionality reduction.</li>
+          <li>Principal Component Analysis.</li>
+          <li>Principal components.</li>
+          <li>Explained variance ratio.</li>
+          <li>Data standardisation before PCA.</li>
+          <li>Reducing features for visualisation.</li>
+          <li>Introduction to t-SNE and UMAP concepts.</li>
+        </ul>
+        <div class="code-example"><pre>from sklearn.decomposition import PCA
+
+pca = PCA(n_components=2)
+
+X_reduced = pca.fit_transform(X_scaled)
+
+print("Explained variance:")
+print(pca.explained_variance_ratio_)</pre></div>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 12 – Model Evaluation and Performance Metrics</summary>
+      <div class="module-content">
+        <h4>Regression Metrics</h4>
+        <ul>
+          <li>Mean Absolute Error (MAE).</li>
+          <li>Mean Squared Error (MSE).</li>
+          <li>Root Mean Squared Error (RMSE).</li>
+          <li>R-squared and adjusted R-squared concepts.</li>
+        </ul>
+        <h4>Classification Metrics</h4>
+        <ul>
+          <li>Confusion matrix.</li>
+          <li>Accuracy.</li>
+          <li>Precision.</li>
+          <li>Recall and sensitivity.</li>
+          <li>Specificity.</li>
+          <li>F1-score.</li>
+          <li>ROC curve and AUC.</li>
+          <li>Precision-recall curve.</li>
+          <li>Class imbalance.</li>
+          <li>Threshold selection.</li>
+        </ul>
+        <div class="code-example"><pre>from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    confusion_matrix
+)
+
+print("Accuracy:", accuracy_score(y_test, predictions))
+print("Precision:", precision_score(
+    y_test, predictions, average="weighted"
+))
+print("Recall:", recall_score(
+    y_test, predictions, average="weighted"
+))
+print("F1:", f1_score(
+    y_test, predictions, average="weighted"
+))
+print(confusion_matrix(y_test, predictions))</pre></div>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 13 – Ensemble Learning and Boosting</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Introduction to ensemble learning.</li>
+          <li>Bagging vs boosting.</li>
+          <li>Voting classifiers.</li>
+          <li>Stacking introduction.</li>
+          <li>AdaBoost.</li>
+          <li>Gradient Boosting.</li>
+          <li>Histogram-based gradient boosting.</li>
+          <li>XGBoost concepts.</li>
+          <li>LightGBM concepts.</li>
+          <li>CatBoost concepts.</li>
+          <li>Bias-variance trade-off.</li>
+          <li>Model complexity and generalisation.</li>
+        </ul>
+        <p>Note: XGBoost, LightGBM and CatBoost are external libraries with their own installation and configuration requirements.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 14 – Hyperparameter Tuning and ML Pipelines</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Model parameters vs hyperparameters.</li>
+          <li>Manual parameter selection.</li>
+          <li>GridSearchCV.</li>
+          <li>RandomizedSearchCV.</li>
+          <li>Cross-validation.</li>
+          <li>Pipeline creation.</li>
+          <li>ColumnTransformer.</li>
+          <li>Combining preprocessing and modelling.</li>
+          <li>Preventing leakage during validation.</li>
+          <li>Model selection and reproducibility.</li>
+        </ul>
+        <div class="code-example"><pre>from sklearn.model_selection import GridSearchCV
+from sklearn.ensemble import RandomForestClassifier
+
+model = RandomForestClassifier(random_state=42)
+
+params = {
+    "n_estimators": [50, 100, 150],
+    "max_depth": [3, 5, 10]
+}
+
+search = GridSearchCV(
+    model,
+    params,
+    cv=5,
+    scoring="accuracy"
+)
+
+search.fit(X_train, y_train)
+
+print(search.best_params_)
+print(search.best_score_)</pre></div>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 15 – Model Deployment and MLOps Foundations</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Saving and loading machine learning models.</li>
+          <li>Pickle and Joblib.</li>
+          <li>Creating prediction applications.</li>
+          <li>Streamlit application development.</li>
+          <li>Flask and FastAPI introduction.</li>
+          <li>Creating REST prediction endpoints.</li>
+          <li>Input validation and error handling.</li>
+          <li>Model versioning.</li>
+          <li>Reproducible environments.</li>
+          <li>Model monitoring and data drift.</li>
+          <li>Model performance degradation.</li>
+          <li>Security and responsible deployment.</li>
+        </ul>
+        <div class="code-example"><pre>import joblib
+
+joblib.dump(model, "trained_model.pkl")
+
+loaded_model = joblib.load("trained_model.pkl")
+
+new_prediction = loaded_model.predict(new_data)
+
+print(new_prediction)</pre></div>
+        <p>Only load model files from trusted sources. Persisted Python objects can execute unsafe code when loaded.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 16 – End-to-End Machine Learning Project</summary>
+      <div class="module-content">
+        <h4>Complete Project Workflow</h4>
+        <ul>
+          <li>Understand the business problem.</li>
+          <li>Identify the machine learning task.</li>
+          <li>Collect and inspect the dataset.</li>
+          <li>Perform data cleaning and EDA.</li>
+          <li>Prepare features and target variables.</li>
+          <li>Split data into training and test sets.</li>
+          <li>Build baseline models.</li>
+          <li>Compare suitable algorithms.</li>
+          <li>Evaluate performance using appropriate metrics.</li>
+          <li>Tune model hyperparameters.</li>
+          <li>Interpret results and limitations.</li>
+          <li>Save and deploy the selected model.</li>
+          <li>Prepare documentation and project presentation.</li>
+        </ul>
+        <h4>Final Deliverable</h4>
+        <p>A complete machine learning project containing preprocessing, model development, evaluation, a working demonstration and technical documentation.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">06 · HANDS-ON EXPERIENCE</div>
+    <h2 class="section-title">Build Practical <span class="gold">ML Projects</span></h2>
+    <p class="section-intro">Apply machine learning algorithms to problems inspired by real business requirements.</p>
+
+    <div class="grid">
+      <div class="card project-card">
+        <span class="level">PROJECT 01 · BEGINNER</span>
+        <h3>Student Marks Prediction</h3>
+        <p>Estimate student scores based on relevant study and performance features.</p>
+        <ul><li>Linear regression</li><li>Data preparation</li><li>Regression metrics</li></ul>
+      </div>
+
+      <div class="card project-card">
+        <span class="level">PROJECT 02 · INTERMEDIATE</span>
+        <h3>Email Spam Detection</h3>
+        <p>Classify messages as spam or non-spam.</p>
+        <ul><li>Text preprocessing</li><li>TF-IDF features</li><li>Naive Bayes classification</li></ul>
+      </div>
+
+      <div class="card project-card">
+        <span class="level">PROJECT 03 · INTERMEDIATE</span>
+        <h3>Customer Segmentation</h3>
+        <p>Identify customer groups based on spending behaviour.</p>
+        <ul><li>Feature scaling</li><li>K-Means clustering</li><li>Cluster interpretation</li></ul>
+      </div>
+
+      <div class="card project-card">
+        <span class="level">PROJECT 04 · ADVANCED</span>
+        <h3>Credit Risk Classification</h3>
+        <p>Estimate the likelihood of a customer belonging to a defined credit-risk category.</p>
+        <ul><li>Classification algorithms</li><li>Class imbalance</li><li>Precision and recall</li></ul>
+      </div>
+
+      <div class="card project-card">
+        <span class="level">PROJECT 05 · ADVANCED</span>
+        <h3>Customer Churn Prediction</h3>
+        <p>Predict which customers may stop using a service.</p>
+        <ul><li>Random Forest</li><li>Feature importance</li><li>Model evaluation</li></ul>
+      </div>
+
+      <div class="card project-card">
+        <span class="level">PROJECT 06 · CAPSTONE</span>
+        <h3>End-to-End ML Prediction System</h3>
+        <p>Build a complete prediction application using a trained model.</p>
+        <ul><li>Data pipeline</li><li>Model training and evaluation</li><li>Streamlit or API deployment</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">07 · LEARNING OUTCOMES</div>
+    <h2 class="section-title">What Will You <span class="gold">Be Able to Do?</span></h2>
+    <p class="section-intro">After completing the modules and projects, you should be able to demonstrate these practical skills.</p>
+
+    <div class="outcome-list">
+      <div class="outcome"><span>✓</span><div><strong>Understand ML Fundamentals</strong><p class="muted">Explain learning types, algorithms and the model development lifecycle.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Prepare Data</strong><p class="muted">Clean datasets, engineer features and create appropriate training data.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Build Regression Models</strong><p class="muted">Develop models for numerical predictions and evaluate their errors.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Build Classification Models</strong><p class="muted">Predict categories and assess model performance using relevant metrics.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Perform Clustering</strong><p class="muted">Discover groups and patterns in unlabelled datasets.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Evaluate Models</strong><p class="muted">Use validation, cross-validation and suitable evaluation metrics.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Tune Algorithms</strong><p class="muted">Apply hyperparameter search and build reusable pipelines.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Develop ML Applications</strong><p class="muted">Save models and create basic prediction applications.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">08 · CAREER OPPORTUNITIES</div>
+    <h2 class="section-title">Explore Machine Learning <span class="gold">Career Paths</span></h2>
+    <p class="section-intro">These roles have different technical expectations. Advanced positions typically require additional experience and deeper specialisation.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Job Role</th><th>Typical Responsibilities</th><th>Important Skills</th></tr></thead>
+        <tbody>
+          <tr><td>Junior ML Engineer</td><td>Support model development and integration.</td><td>Python, Scikit-learn, SQL</td></tr>
+          <tr><td>Machine Learning Engineer</td><td>Develop, optimise and deploy ML systems.</td><td>Python, ML, APIs, MLOps</td></tr>
+          <tr><td>Data Scientist</td><td>Analyse data and develop predictive solutions.</td><td>Statistics, Python, ML</td></tr>
+          <tr><td>AI Engineer</td><td>Develop applications using AI techniques.</td><td>Python, ML, APIs, AI tools</td></tr>
+          <tr><td>Computer Vision Engineer</td><td>Develop systems that process image and video data.</td><td>Python, Deep Learning, CV</td></tr>
+          <tr><td>NLP Engineer</td><td>Develop systems that process and understand text.</td><td>Python, NLP, Transformers</td></tr>
+          <tr><td>MLOps Engineer</td><td>Support model deployment and production operations.</td><td>Python, Docker, CI/CD, Cloud</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:.8rem;margin-top:12px">
+      Completing this course does not guarantee employment. Career readiness also depends on practical projects, mathematics, software engineering, communication and relevant experience.
+    </p>
+  </div>
+</section>
+
+<!-- INTERVIEW QUESTIONS -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">09 · INTERVIEW PREPARATION</div>
+    <h2 class="section-title">25 Machine Learning <span class="gold">Interview Questions</span></h2>
+    <p class="section-intro">Review these questions and practise explaining each answer with a simple example.</p>
+
+    <div class="faq">
+      <details><summary>1. What is Machine Learning?</summary><p>Machine Learning is a branch of AI where algorithms learn patterns from data and use those patterns to make predictions or decisions.</p></details>
+      <details><summary>2. What are the main types of Machine Learning?</summary><p>The main categories are supervised learning, unsupervised learning and reinforcement learning. Semi-supervised learning is another important approach.</p></details>
+      <details><summary>3. What is supervised learning?</summary><p>Supervised learning trains a model using labelled data, where each training example contains input features and a known target outcome.</p></details>
+      <details><summary>4. What is unsupervised learning?</summary><p>Unsupervised learning discovers patterns or structures in data without using labelled target values. Clustering is a common example.</p></details>
+      <details><summary>5. What is the difference between classification and regression?</summary><p>Classification predicts a category, such as spam or not spam. Regression predicts a numerical value, such as price or temperature.</p></details>
+      <details><summary>6. What is a feature?</summary><p>A feature is an input variable used by a model to learn patterns and make predictions.</p></details>
+      <details><summary>7. What is a target variable?</summary><p>The target variable is the outcome a supervised learning model attempts to predict.</p></details>
+      <details><summary>8. What is overfitting?</summary><p>Overfitting occurs when a model learns the training data too closely, including noise, and performs poorly on unseen data.</p></details>
+      <details><summary>9. What is underfitting?</summary><p>Underfitting occurs when a model is too simple to capture the important patterns in the dataset.</p></details>
+      <details><summary>10. What is the bias-variance trade-off?</summary><p>It describes the balance between errors caused by overly simple assumptions and errors caused by sensitivity to training data.</p></details>
+      <details><summary>11. What is linear regression?</summary><p>Linear regression models a linear relationship between input variables and a continuous target variable.</p></details>
+      <details><summary>12. What is logistic regression?</summary><p>Logistic regression is a classification algorithm that estimates class probabilities using a logistic function or related formulation.</p></details>
+      <details><summary>13. What is a decision tree?</summary><p>A decision tree makes predictions through a sequence of feature-based splits that lead to a prediction at a leaf node.</p></details>
+      <details><summary>14. What is Random Forest?</summary><p>Random Forest is an ensemble method that combines predictions from multiple decision trees trained using randomised samples and feature selection.</p></details>
+      <details><summary>15. What is KNN?</summary><p>K-Nearest Neighbours predicts an outcome using the labels or values of nearby training observations according to a distance measure.</p></details>
+      <details><summary>16. What is SVM?</summary><p>Support Vector Machine is an algorithm that finds a decision boundary with a large margin between classes. Kernels can model nonlinear boundaries.</p></details>
+      <details><summary>17. What is K-Means clustering?</summary><p>K-Means partitions observations into a selected number of clusters by assigning points to nearby centroids and updating those centroids iteratively.</p></details>
+      <details><summary>18. What is PCA?</summary><p>Principal Component Analysis transforms data into a smaller number of components that capture as much variance as possible.</p></details>
+      <details><summary>19. Why is feature scaling important?</summary><p>Some algorithms use distances or optimisation processes that are sensitive to feature scales. Scaling helps place features on comparable ranges.</p></details>
+      <details><summary>20. What is cross-validation?</summary><p>Cross-validation evaluates a model across multiple training and validation splits to provide a more reliable estimate of performance.</p></details>
+      <details><summary>21. What is a confusion matrix?</summary><p>A confusion matrix compares predicted and actual classes, showing true positives, true negatives, false positives and false negatives for binary classification.</p></details>
+      <details><summary>22. What is the difference between precision and recall?</summary><p>Precision measures the proportion of predicted positives that are correct. Recall measures the proportion of actual positives identified by the model.</p></details>
+      <details><summary>23. What is hyperparameter tuning?</summary><p>Hyperparameter tuning searches for model configuration values that improve performance on validation data.</p></details>
+      <details><summary>24. What is data leakage?</summary><p>Data leakage occurs when information that would not be available at prediction time influences model training or evaluation.</p></details>
+      <details><summary>25. How do you select the best machine learning model?</summary><p>Compare suitable models using validation data, relevant metrics, complexity, interpretability, computational cost and the actual business requirements.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">10 · BUSINESS CASE STUDIES</div>
+    <h2 class="section-title">Solve Real-World <span class="gold">Problems</span></h2>
+    <p class="section-intro">Use the following scenarios to practise selecting algorithms, defining metrics and explaining model results.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🏦</div>
+        <h3>Case Study 01 – Loan Default Prediction</h3>
+        <p><strong>Problem:</strong> A financial organisation wants to estimate whether a loan applicant may default.</p>
+        <p style="margin-top:12px"><strong>Approach:</strong> Prepare historical applicant data, select relevant features, build classification models and evaluate precision, recall and class imbalance.</p>
+        <p style="margin-top:12px"><strong>Expected Output:</strong> A validated risk classification model with clear limitations and human review safeguards.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🛍️</div>
+        <h3>Case Study 02 – Customer Segmentation</h3>
+        <p><strong>Problem:</strong> An online retailer wants to understand different customer purchasing patterns.</p>
+        <p style="margin-top:12px"><strong>Approach:</strong> Prepare customer spending features, scale data, apply clustering and interpret each segment.</p>
+        <p style="margin-top:12px"><strong>Expected Output:</strong> Customer groups and practical marketing recommendations.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🏥</div>
+        <h3>Case Study 03 – Patient Readmission Risk</h3>
+        <p><strong>Problem:</strong> A healthcare organisation wants to study factors associated with patient readmission.</p>
+        <p style="margin-top:12px"><strong>Approach:</strong> Use appropriately governed data, prepare features, compare classification models and evaluate errors carefully.</p>
+        <p style="margin-top:12px"><strong>Expected Output:</strong> A research-oriented model with privacy safeguards and clinical oversight, not an automated medical decision.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPSTONE -->
+<section class="section">
+  <div class="container">
+    <div class="highlight-box">
+      <div class="section-label">11 · FINAL CAPSTONE PROJECT</div>
+      <h2 class="section-title">Develop Your Own <span class="gold">ML Prediction System</span></h2>
+      <p class="muted" style="margin-bottom:20px">
+        Build a complete machine learning application that demonstrates
+        your ability to understand data, develop a model and create a
+        practical prediction experience.
+      </p>
+
+      <h3 style="margin-bottom:12px">Suggested Project: Customer Churn Prediction System</h3>
+      <ul class="check-list">
+        <li>Understand the business problem and define churn.</li>
+        <li>Collect or select a suitable customer dataset.</li>
+        <li>Inspect columns, data types and target distribution.</li>
+        <li>Clean missing values and duplicate records.</li>
+        <li>Perform exploratory data analysis.</li>
+        <li>Encode categorical features and scale suitable numerical features.</li>
+        <li>Split data into training and test datasets.</li>
+        <li>Train Logistic Regression and Random Forest models.</li>
+        <li>Evaluate precision, recall, F1-score and confusion matrix.</li>
+        <li>Compare models and select a suitable candidate.</li>
+        <li>Save the trained model and preprocessing pipeline.</li>
+        <li>Create a simple Streamlit prediction interface.</li>
+        <li>Document model limitations and business recommendations.</li>
+      </ul>
+
+      <div class="code-example" style="margin-top:22px">
+        <pre>machine-learning-project/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── notebooks/
+│   ├── 01_data_understanding.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   ├── 03_eda.ipynb
+│   ├── 04_model_training.ipynb
+│   └── 05_model_evaluation.ipynb
+│
+├── models/
+│   └── churn_pipeline.joblib
+│
+├── app.py
+├── requirements.txt
+├── README.md
+└── project_report.pdf</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <div class="section-label">START YOUR LEARNING JOURNEY</div>
+      <h2>Build Intelligent Solutions with <span class="gold">Machine Learning.</span></h2>
+      <p>
+        Develop practical machine learning skills through Python programming,
+        algorithm implementation, real-world projects and structured interview preparation.
+      </p>
+      <a href="contact.html" class="btn btn-primary">Discuss Your Learning Goals →</a>
+      <a href="course.html" class="btn btn-outline" style="margin-left:8px">Explore Other Courses</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">KN</span>
+          <span>KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></span>
+        </a>
+        <p>
+          Building practical technology skills through structured learning,
+          real-world projects and career-focused training.
+        </p>
+        <p class="gold" style="font-weight:800;letter-spacing:2px;margin-top:16px">
+          LEARN. BUILD. SHARE.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="course.html">All Courses</a>
+        <a href="services.html">Services</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Learning Areas</h4>
+        <a href="python-programming.html">Python Programming</a>
+        <a href="sql-database-development.html">SQL Development</a>
+        <a href="power-bi.html">Power BI</a>
+        <a href="data-science.html">Data Science</a>
+        <a href="generative-ai.html">Generative AI</a>
+        <a href="pyspark.html">PySpark & Big Data</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="contact.html">Training Enquiry</a>
+        <a href="contact.html">Online Training</a>
+        <a href="contact.html">Project Guidance</a>
+        <a href="contact.html">Career Support</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+      <span>Designed for Learning. Built for Growth.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+  backTop.classList.toggle("show", window.scrollY > 450);
+});
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

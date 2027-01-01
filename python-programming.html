@@ -1,0 +1,1122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Python Programming from fundamentals to practical projects with KN Tech IT Training.">
+<title>Python Programming Course | KN Tech</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#06172e;
+  --navy2:#0a2341;
+  --navy3:#102b4b;
+  --gold:#dcb765;
+  --gold2:#f2d58f;
+  --white:#f7f8fb;
+  --muted:#bac7d8;
+  --line:rgba(220,183,101,.25);
+  --cyan:#5dc9e8;
+  --card:rgba(255,255,255,.045);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--navy);
+  color:var(--white);
+  line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1180px,92%);margin:auto}
+section{padding:85px 0}
+.section-tag{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+.section-title{
+  font:700 clamp(30px,4vw,43px) 'Playfair Display',serif;
+  margin-bottom:15px;
+  line-height:1.2;
+}
+.section-desc{color:var(--muted);max-width:720px}
+.gold{color:var(--gold)}
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  padding:13px 22px;
+  border-radius:8px;
+  font-weight:800;
+  border:1px solid var(--gold);
+  transition:.25s;
+}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-3px)}
+.btn-outline{color:var(--gold)}
+.btn-outline:hover{background:var(--gold);color:var(--navy)}
+/* NAVIGATION */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(6,23,46,.95);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{font-size:25px;font-weight:900;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:13px;color:var(--muted);font-weight:700}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{
+  display:none;background:none;border:1px solid var(--line);
+  color:var(--gold);padding:8px 12px;border-radius:6px;
+  font-size:20px;cursor:pointer;
+}
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  padding:100px 0 85px;
+  background:
+    radial-gradient(circle at 85% 25%,rgba(93,201,232,.12),transparent 30%),
+    radial-gradient(circle at 10% 90%,rgba(220,183,101,.12),transparent 35%),
+    linear-gradient(135deg,#06172e,#0b2848);
+}
+.hero:after{
+  content:"PYTHON";
+  position:absolute;right:-35px;bottom:-80px;
+  font-size:clamp(100px,20vw,260px);
+  font-weight:900;color:rgba(255,255,255,.025);
+  pointer-events:none;
+}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:30px}
+.breadcrumb a{color:var(--gold)}
+.hero-grid{
+  display:grid;grid-template-columns:1.3fr .7fr;
+  gap:50px;align-items:center;position:relative;z-index:2;
+}
+.course-number{
+  display:inline-block;color:var(--gold);
+  border:1px solid var(--line);padding:7px 13px;
+  border-radius:30px;font-size:11px;font-weight:800;
+  letter-spacing:1.5px;margin-bottom:20px;
+}
+.hero h1{
+  font:800 clamp(42px,6vw,68px)/1.12 'Playfair Display',serif;
+  margin-bottom:22px;
+}
+.hero h1 span{color:var(--gold)}
+.hero-text{color:var(--muted);font-size:16px;max-width:650px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-card{
+  background:rgba(255,255,255,.055);
+  border:1px solid var(--line);
+  border-radius:20px;padding:30px;
+  box-shadow:0 20px 60px rgba(0,0,0,.2);
+}
+.python-icon{
+  width:90px;height:90px;border-radius:20px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#ffd76a,#4a9bd5);
+  color:#071a32;font-size:43px;font-weight:900;
+  margin-bottom:22px;
+}
+.hero-card h3{font-size:22px;margin-bottom:12px}
+.hero-card p{color:var(--muted);font-size:14px}
+.quick-info{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:15px;margin-top:25px;
+}
+.info-item{border-top:1px solid var(--line);padding-top:12px}
+.info-item strong{display:block;color:var(--gold);font-size:17px}
+.info-item span{font-size:11px;color:var(--muted)}
+/* OVERVIEW */
+.overview-grid{
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:35px;margin-top:35px;
+}
+.content-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:15px;padding:28px;
+}
+.content-card h3{font-size:20px;margin-bottom:15px}
+.content-card p{color:var(--muted);font-size:14px;margin-bottom:12px}
+.check-list{list-style:none;margin-top:17px}
+.check-list li{color:var(--muted);font-size:14px;margin:10px 0}
+.check-list li:before{content:"✓";color:var(--gold);font-weight:900;margin-right:10px}
+.audience-list{display:grid;gap:12px}
+.audience-item{
+  padding:14px;background:rgba(255,255,255,.035);
+  border-radius:8px;border-left:3px solid var(--gold);
+  font-size:13px;color:var(--muted)
+}
+/* ROADMAP */
+.roadmap{
+  margin-top:35px;display:grid;
+  grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.roadmap-card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:23px;
+}
+.roadmap-card .num{font-size:30px;color:var(--gold);font-weight:900}
+.roadmap-card h3{font-size:17px;margin:8px 0}
+.roadmap-card p{font-size:13px;color:var(--muted)}
+/* SYLLABUS */
+.syllabus{margin-top:35px;display:grid;gap:13px}
+.module{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:11px;overflow:hidden;
+}
+.module summary{
+  cursor:pointer;list-style:none;padding:20px 22px;
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+  font-weight:800;
+}
+.module summary::-webkit-details-marker{display:none}
+.module summary:after{content:"＋";color:var(--gold);font-size:22px}
+.module[open] summary:after{content:"−"}
+.module-title{display:flex;align-items:center;gap:13px}
+.module-number{color:var(--gold);font-size:12px}
+.module-body{padding:0 25px 23px;color:var(--muted);font-size:14px}
+.module-body ul{padding-left:20px;margin:12px 0}
+.module-body li{margin:6px 0}
+.module-body h4{color:var(--gold);margin-top:15px}
+/* CODE */
+.code-box{
+  background:#030c18;border:1px solid rgba(93,201,232,.2);
+  border-radius:12px;overflow:hidden;margin-top:25px;
+}
+.code-head{
+  padding:10px 16px;background:#0c2038;
+  color:var(--muted);font-size:12px;
+}
+pre{padding:20px;overflow-x:auto;color:#b9e4ff;font-size:13px;line-height:1.8}
+.code-note{padding:0 20px 20px;color:var(--muted);font-size:13px}
+/* PROJECTS */
+.project-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;margin-top:35px;
+}
+.project-card{
+  border:1px solid var(--line);background:var(--card);
+  padding:24px;border-radius:13px;
+}
+.project-card .project-icon{font-size:27px;margin-bottom:14px}
+.project-card h3{font-size:17px;margin-bottom:9px}
+.project-card p{font-size:13px;color:var(--muted)}
+.project-card span{
+  display:inline-block;color:var(--gold);font-size:11px;
+  font-weight:800;margin-top:15px;
+}
+/* CAREERS */
+.career-table{
+  width:100%;border-collapse:collapse;margin-top:30px;
+  font-size:13px;min-width:600px;
+}
+.career-table th,.career-table td{
+  padding:15px;text-align:left;border-bottom:1px solid var(--line)
+}
+.career-table th{color:var(--gold);background:rgba(220,183,101,.07)}
+.career-table td{color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+/* INTERVIEW */
+.interview-list{display:grid;gap:12px;margin-top:30px}
+.interview-item{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:10px;overflow:hidden;
+}
+.interview-item summary{
+  cursor:pointer;list-style:none;padding:17px 20px;
+  font-size:14px;font-weight:800;
+}
+.interview-item summary::-webkit-details-marker{display:none}
+.interview-item summary:before{content:"Q.";color:var(--gold);margin-right:10px}
+.answer{padding:0 20px 18px;color:var(--muted);font-size:13px}
+/* CASE STUDIES */
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.case-card{
+  padding:25px;border-radius:13px;
+  background:linear-gradient(145deg,#0c2948,#091b34);
+  border:1px solid var(--line);
+}
+.case-card h3{color:var(--gold);font-size:17px;margin-bottom:12px}
+.case-card p{font-size:13px;color:var(--muted);margin-bottom:10px}
+.case-card strong{color:var(--white)}
+/* CTA AND FOOTER */
+.cta{
+  background:linear-gradient(120deg,#102b4b,#07182e);
+  border:1px solid var(--line);border-radius:20px;
+  padding:55px;text-align:center;
+}
+.cta h2{font:700 36px 'Playfair Display',serif;margin-bottom:15px}
+.cta p{color:var(--muted);margin:0 auto 25px;max-width:650px}
+footer{
+  border-top:1px solid var(--line);
+  padding:55px 0 20px;background:#041020;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:35px;margin-bottom:40px;
+}
+.footer-brand p{color:var(--muted);font-size:13px;margin-top:15px;max-width:300px}
+.footer-col h4{color:var(--gold);font-size:14px;margin-bottom:15px}
+.footer-col a{display:block;color:var(--muted);font-size:12px;margin:9px 0}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid var(--line);padding-top:20px;
+  display:flex;justify-content:space-between;gap:15px;
+  color:var(--muted);font-size:11px;flex-wrap:wrap;
+}
+.back-top{
+  position:fixed;bottom:20px;right:20px;
+  width:43px;height:43px;border-radius:50%;
+  border:1px solid var(--gold);background:var(--gold);
+  color:var(--navy);font-size:20px;font-weight:900;
+  cursor:pointer;display:none;z-index:80;
+}
+@media(max-width:900px){
+  .hero-grid,.overview-grid{grid-template-columns:1fr}
+  .hero-card{max-width:550px}
+  .roadmap,.project-grid,.case-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  section{padding:65px 0}
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:76px;left:0;width:100%;
+    background:#071a32;padding:20px 5%;
+    flex-direction:column;align-items:flex-start;
+    border-bottom:1px solid var(--line);
+  }
+  .nav-links.show{display:flex}
+  .hero{padding:65px 0}
+  .roadmap,.project-grid,.case-grid{grid-template-columns:1fr}
+  .cta{padding:35px 20px}
+  .cta h2{font-size:28px}
+}
+@media(max-width:480px){
+  .footer-grid{grid-template-columns:1fr}
+  .hero h1{font-size:42px}
+  .hero-buttons .btn{width:100%}
+  .quick-info{grid-template-columns:1fr 1fr}
+  .module summary{padding:16px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo">KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="course.html" class="active">Courses</a>
+      <a href="services.html">Services</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <a href="course.html">Courses</a> / Python Programming
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="course-number">COURSE 01 · PROGRAMMING</div>
+        <h1>Master <span>Python</span><br>Programming</h1>
+        <p class="hero-text">
+          Build a strong programming foundation with Python.
+          Learn from the basics to advanced concepts through practical examples,
+          real-world exercises, problem-solving and hands-on projects.
+        </p>
+        <div class="hero-buttons">
+          <a href="#syllabus" class="btn btn-primary">Explore Full Syllabus →</a>
+          <a href="#enquiry" class="btn btn-outline">Enquire About Course</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="python-icon">Py</div>
+        <h3>Python Programming</h3>
+        <p>A practical learning journey designed to help beginners understand programming and develop real applications.</p>
+        <div class="quick-info">
+          <div class="info-item"><strong>Beginner</strong><span>Skill Level</span></div>
+          <div class="info-item"><strong>12 Modules</strong><span>Learning Structure</span></div>
+          <div class="info-item"><strong>Hands-on</strong><span>Learning Method</span></div>
+          <div class="info-item"><strong>Projects</strong><span>Practical Training</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section>
+  <div class="container">
+    <div class="section-tag">COURSE OVERVIEW</div>
+    <h2 class="section-title">Start Your Programming Journey with Python</h2>
+    <p class="section-desc">
+      Python is a popular, versatile programming language used in automation,
+      web development, data analytics, artificial intelligence and many other fields.
+      This course introduces programming step by step.
+    </p>
+
+    <div class="overview-grid">
+      <div class="content-card">
+        <h3>What will you learn?</h3>
+        <p>
+          You will understand how programs work, how to write Python code,
+          how to solve problems using logic and how to build applications.
+        </p>
+        <ul class="check-list">
+          <li>Understand Python syntax and programming fundamentals.</li>
+          <li>Work with variables, data types and operators.</li>
+          <li>Use conditions and loops to control program execution.</li>
+          <li>Organise reusable code using functions.</li>
+          <li>Work with lists, tuples, sets and dictionaries.</li>
+          <li>Handle files and exceptions.</li>
+          <li>Understand object-oriented programming.</li>
+          <li>Build practical Python projects.</li>
+        </ul>
+      </div>
+
+      <div class="content-card">
+        <h3>Who should join?</h3>
+        <div class="audience-list">
+          <div class="audience-item">Students who want to learn programming from zero.</div>
+          <div class="audience-item">Fresh graduates preparing for IT careers.</div>
+          <div class="audience-item">Working professionals upgrading their technical skills.</div>
+          <div class="audience-item">Aspiring Python developers and automation learners.</div>
+          <div class="audience-item">Data analytics and AI learners who need Python foundations.</div>
+        </div>
+        <h3 style="margin-top:25px">Prerequisites</h3>
+        <p>No previous programming experience is required. Basic computer knowledge and an interest in problem-solving are helpful.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING ROADMAP -->
+<section style="background:#081c35">
+  <div class="container">
+    <div class="section-tag">LEARNING ROADMAP</div>
+    <h2 class="section-title">Your Journey from Beginner to Builder</h2>
+    <p class="section-desc">The course progresses in three learning stages.</p>
+
+    <div class="roadmap">
+      <div class="roadmap-card">
+        <div class="num">01</div>
+        <h3>Foundation</h3>
+        <p>Learn Python syntax, variables, data types, operators, conditions and loops. Build your programming logic.</p>
+      </div>
+      <div class="roadmap-card">
+        <div class="num">02</div>
+        <h3>Core Programming</h3>
+        <p>Understand functions, collections, strings, files, exception handling and reusable programming techniques.</p>
+      </div>
+      <div class="roadmap-card">
+        <div class="num">03</div>
+        <h3>Application Building</h3>
+        <p>Learn OOP fundamentals, work with modules and libraries, and complete practical projects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYLLABUS -->
+<section id="syllabus">
+  <div class="container">
+    <div class="section-tag">DETAILED CURRICULUM</div>
+    <h2 class="section-title">Complete Python Course Syllabus</h2>
+    <p class="section-desc">Expand each module to explore the topics, examples and practical activities.</p>
+
+    <div class="syllabus">
+
+      <details class="module" open>
+        <summary><span class="module-title"><span class="module-number">MODULE 01</span> Introduction to Python</span></summary>
+        <div class="module-body">
+          <p>Understand what Python is, why it is used and how to prepare your programming environment.</p>
+          <ul>
+            <li>What is programming and what is Python?</li>
+            <li>History and features of Python.</li>
+            <li>Applications of Python in the IT industry.</li>
+            <li>Python installation and environment setup.</li>
+            <li>Introduction to IDEs: IDLE, VS Code and PyCharm.</li>
+            <li>Writing and executing your first Python program.</li>
+            <li>Understanding the Python interpreter.</li>
+            <li>Comments, indentation and coding conventions.</li>
+          </ul>
+          <h4>Practical Activity</h4>
+          <p>Install Python and write a program that displays your name, course and learning goal.</p>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span class="module-title"><span class="module-number">MODULE 02</span> Variables and Data Types</span></summary>
+        <div class="module-body">
+          <p>Learn how Python stores and works with information.</p>
+          <ul>
+            <li>Variables and naming conventions.</li>
+            <li>Dynamic typing in Python.</li>
+            <li>Integer, float, string and Boolean data types.</li>
+            <li>Type checking using type().</li>
+            <li>Type conversion and casting.</li>
+            <li>Taking user input using input().</li>
+            <li>Displaying output using print().</li>
+            <li>Multiple variable assignment.</li>
+            <li>Basic string formatting and f-strings.</li>
+          </ul>
+          <h4>Practical Activity</h4>
+          <p>Create a student profile program that accepts a student's name, age, marks and displays the information.</p>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span class="module-title"><span class="module-number">MODULE 03</span> Python Operators</span></summary>
+        <div class="module-body">
+          <p>Operators perform calculations, comparisons and logical decisions.</p>
+          <ul>
+            <li>Arithmetic operators: +, -, *, /, //, %, **.</li>
+            <li>Comparison operators: ==, !=, greater than and less than.</li>
+            <li>Logical operators: and, or, not.</li>
+            <li>Assignment operators.</li>
+            <li>Membership operators: in and not in.</li>
+            <li>Identity operators: is and is not.</li>
+            <li>Operator precedence and associativity.</li>
+          </ul>
+          <h4>Practical Activity</h4>
+          <p>Build a basic calculator that performs addition, subtraction, multiplication and division.</p>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span class="module-title"><span class="module-number">MODULE 04</span> Conditional Statements</span></summary>
+        <div class="module-body">
+          <p>Control the execution of a program based on conditions.</p>
+          <ul>
+            <li>Introduction to decision-making.</li>
+            <li>if statement.</li>
+            <li>if-else statement.</li>
+            <li>if-elif-else ladder.</li>
+            <li>Nested if statements.</li>
+            <li>Multiple conditions using logical operators.</li>
+            <li>Introduction to conditional expressions.</li>
+          </ul>
+          <h4>Practical Activity</h4>
+          <p>Build an exam result program that checks marks and assigns grades based on conditions.</p>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span class="module-title"><span class="module-number">MODULE 05</span> Loops and Iteration</span></summary>
+        <div class="module-body">
+          <p>Repeat a set of instructions without writing the same code repeatedly.</p>
+          <ul>
+            <li>Introduction to iteration.</li>
+            <li>for loop and range().</li>
+            <li>while loop.</li>
+            <li>Nested loops.</li>
+            <li>break statement.</li>
+            <li>continue statement.</li>
+            <li>pass statement.</li>
+            <li>Loop with else.</li>
+            <li>Common loop patterns.</li>
+          </ul>
+          <h4>Practical Activity</h4>
+          <p>Print multiplication tables, generate number patterns and calculate the sum of a series.</p>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span class="module-title"><span class="module-number">MODULE 06</span> Strings and String Methods</span></summary>
+        <div class="module-body">
+          <p>Learn how to store, access and manipulate text.</p>
+          <ul>
+            <li>String creation and indexing.</li>
+            <li>Positive and negative indexing.</li>
+            <li>String slicing.</li>
+            <li>String immutability.</li>
+            <li>upper(), lower(), title() and capitalize().</li>
+            <li>strip(), replace(), split() and join().</li>
+            <li>find(), count(), startswith() and endswith().</li>
+            <li>String formatting using f-strings.</li>
+            <li>String comparison and membership.</li>
+          </ul>
+          <h4>Practical Activity</h4>
+          <p>Create a text analyser that counts characters, words, vowels and spaces in a sentence.</p>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span class="module-title"><span class="module-number">MODULE 07</span> Python Collections</span></summary>
+        <div class="module-body">
+          <p>Learn to store and manage multiple values efficiently.</p>
+          <ul>
+            <li>Lists: creation, indexing, slicing and methods.</li>
+            <li>Tuples: creation and immutability.</li>
+            <li>Sets: unique values and set operations.</li>
+            <li>Dictionaries: keys, values and key-value pairs.</li>
+            <li>Collection methods and built-in functions.</li>
+            <li>Nested lists and nested dictionaries.</li>
+            <li>List, set and dictionary comprehensions.</li>
+            <li>Iterating through collections.</li>
+          </ul>
+          <h4>Practical Activity</h4>
+          <p>Create a student marks management program using lists and dictionaries.</p>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span class="module-title"><span class="module-number">MODULE 08</span> Functions in Python</span></summary>
+        <div class="module-body">
+          <p>Functions help divide large programs into smaller, reusable blocks.</p>
+          <ul>
+            <li>What is a function?</li>
+            <li>Defining functions using def.</li>
+            <li>Calling functions.</li>
+            <li>Parameters and arguments.</li>
+            <li>Positional and keyword arguments.</li>
+            <li>Default arguments.</li>
+            <li>Variable-length arguments: *args and **kwargs.</li>
+            <li>Return statement.</li>
+            <li>Local and global scope.</li>
+            <li>Lambda functions.</li>
+            <li>Recursion.</li>
+          </ul>
+          <h4>Practical Activity</h4>
+          <p>Develop a reusable calculator using separate functions for each operation.</p>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span class="module-title"><span class="module-number">MODULE 09</span> Modules and Packages</span></summary>
+        <div class="module-body">
+          <p>Organise Python programs and reuse existing functionality.</p>
+          <ul>
+            <li>Understanding modules and packages.</li>
+            <li>import statement.</li>
+            <li>from...import syntax.</li>
+            <li>Aliases using as.</li>
+            <li>Built-in modules: math, random, datetime and os.</li>
+            <li>Creating custom modules.</li>
+            <li>Introduction to pip.</li>
+            <li>Installing and importing external packages.</li>
+            <li>Introduction to virtual environments.</li>
+          </ul>
+          <h4>Practical Activity</h4>
+          <p>Create a random password generator using the random and string modules.</p>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span class="module-title"><span class="module-number">MODULE 10</span> File Handling</span></summary>
+        <div class="module-body">
+          <p>Learn how Python reads information from files and writes information to them.</p>
+          <ul>
+            <li>Introduction to file handling.</li>
+            <li>Opening files using open().</li>
+            <li>File modes: r, w, a and x.</li>
+            <li>Reading using read(), readline() and readlines().</li>
+            <li>Writing and appending data.</li>
+            <li>Using the with statement.</li>
+            <li>Working with text files.</li>
+            <li>Introduction to CSV files.</li>
+            <li>Working with JSON data.</li>
+          </ul>
+          <h4>Practical Activity</h4>
+          <p>Create a contact book that saves and reads contact information from a file.</p>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span class="module-title"><span class="module-number">MODULE 11</span> Exception Handling</span></summary>
+        <div class="module-body">
+          <p>Handle errors gracefully and prevent unexpected program termination.</p>
+          <ul>
+            <li>Syntax errors and runtime errors.</li>
+            <li>Understanding exceptions.</li>
+            <li>try and except blocks.</li>
+            <li>Handling multiple exceptions.</li>
+            <li>else and finally blocks.</li>
+            <li>Raising exceptions using raise.</li>
+            <li>Creating custom exceptions.</li>
+            <li>Basic debugging techniques.</li>
+          </ul>
+          <h4>Practical Activity</h4>
+          <p>Build a calculator that handles invalid input and division-by-zero errors.</p>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span class="module-title"><span class="module-number">MODULE 12</span> Introduction to OOP and Final Project</span></summary>
+        <div class="module-body">
+          <p>Understand the foundations of object-oriented programming and bring your learning together in a project.</p>
+          <ul>
+            <li>What is object-oriented programming?</li>
+            <li>Classes and objects.</li>
+            <li>Attributes and methods.</li>
+            <li>Constructors using __init__().</li>
+            <li>self keyword.</li>
+            <li>Basic inheritance.</li>
+            <li>Encapsulation and abstraction concepts.</li>
+            <li>Introduction to polymorphism.</li>
+            <li>Structuring a small Python application.</li>
+          </ul>
+          <h4>Final Practical Activity</h4>
+          <p>Build a Student Management System using classes, functions, collections and file handling.</p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- CODE EXAMPLE -->
+<section style="background:#081c35">
+  <div class="container">
+    <div class="section-tag">LEARN BY DOING</div>
+    <h2 class="section-title">Your First Python Program</h2>
+    <p class="section-desc">Let's understand a simple Python program and how each line works.</p>
+
+    <div class="code-box">
+      <div class="code-head">student.py · Python Example</div>
+      <pre><code># Student Information Program
+
+name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+course = input("Enter your course: ")
+
+print("\n--- STUDENT DETAILS ---")
+print(f"Name   : {name}")
+print(f"Age    : {age}")
+print(f"Course : {course}")</code></pre>
+      <div class="code-note">
+        <strong class="gold">Explanation:</strong>
+        input() accepts information from the user.
+        int() converts the age into an integer.
+        print() displays the result.
+        An f-string inserts variable values into a formatted string.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section>
+  <div class="container">
+    <div class="section-tag">PRACTICAL LEARNING</div>
+    <h2 class="section-title">Hands-on Python Projects</h2>
+    <p class="section-desc">Apply your knowledge by creating small applications and solving practical problems.</p>
+
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-icon">🧮</div>
+        <h3>1. Smart Calculator</h3>
+        <p>Perform arithmetic operations with user input, functions and error handling.</p>
+        <span>LEVEL: BEGINNER</span>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🎓</div>
+        <h3>2. Student Management</h3>
+        <p>Store student names, marks, grades and results using collections and functions.</p>
+        <span>LEVEL: BEGINNER</span>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🔐</div>
+        <h3>3. Password Generator</h3>
+        <p>Generate random passwords using Python modules and string operations.</p>
+        <span>LEVEL: BEGINNER</span>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">📒</div>
+        <h3>4. Contact Book</h3>
+        <p>Add, search, update and save contact information using file handling.</p>
+        <span>LEVEL: INTERMEDIATE</span>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🏦</div>
+        <h3>5. Banking Application</h3>
+        <p>Simulate deposits, withdrawals and balance enquiries using functions and OOP.</p>
+        <span>LEVEL: INTERMEDIATE</span>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">📚</div>
+        <h3>6. Library Management</h3>
+        <p>Manage books, borrowing and returns using classes, objects and collections.</p>
+        <span>LEVEL: INTERMEDIATE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section style="background:#081c35">
+  <div class="container">
+    <div class="section-tag">YOUR SKILL DEVELOPMENT</div>
+    <h2 class="section-title">What Will You Be Able to Do?</h2>
+    <div class="overview-grid">
+      <div class="content-card">
+        <h3>Technical Skills</h3>
+        <ul class="check-list">
+          <li>Write and execute Python programs.</li>
+          <li>Understand programming logic and flow.</li>
+          <li>Work with Python built-in data structures.</li>
+          <li>Create reusable functions and modules.</li>
+          <li>Read and write files.</li>
+          <li>Handle common programming exceptions.</li>
+          <li>Understand basic object-oriented programming.</li>
+          <li>Build beginner-level Python applications.</li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <h3>Professional Skills</h3>
+        <ul class="check-list">
+          <li>Problem-solving and logical thinking.</li>
+          <li>Breaking large problems into smaller tasks.</li>
+          <li>Reading and understanding code.</li>
+          <li>Debugging common programming errors.</li>
+          <li>Writing organised and readable code.</li>
+          <li>Explaining your project and its functionality.</li>
+          <li>Preparing for entry-level technical interviews.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section>
+  <div class="container">
+    <div class="section-tag">CAREER PATHWAYS</div>
+    <h2 class="section-title">Where Can Python Take You?</h2>
+    <p class="section-desc">
+      Python fundamentals can be the starting point for several career paths.
+      Advanced roles generally require additional skills and practical experience.
+    </p>
+
+    <div class="table-wrap">
+      <table class="career-table">
+        <thead>
+          <tr>
+            <th>Career Direction</th>
+            <th>Additional Skills to Learn</th>
+            <th>Typical Work</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Python Developer</td>
+            <td>OOP, APIs, Django or Flask, databases</td>
+            <td>Develop Python applications.</td>
+          </tr>
+          <tr>
+            <td>Data Analyst</td>
+            <td>SQL, Pandas, NumPy, Excel, Power BI</td>
+            <td>Analyse data and create reports.</td>
+          </tr>
+          <tr>
+            <td>Automation Developer</td>
+            <td>OS, file handling, APIs, automation libraries</td>
+            <td>Automate repetitive tasks.</td>
+          </tr>
+          <tr>
+            <td>Backend Developer</td>
+            <td>Flask, FastAPI, SQL, REST APIs</td>
+            <td>Build server-side applications.</td>
+          </tr>
+          <tr>
+            <td>AI / ML Developer</td>
+            <td>Statistics, NumPy, ML, AI frameworks</td>
+            <td>Develop intelligent applications.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:12px;margin-top:12px">
+      Note: Completing this foundation course alone does not qualify someone for every role listed.
+      Each career path requires further specialised learning and project experience.
+    </p>
+  </div>
+</section>
+
+<!-- INTERVIEW QUESTIONS -->
+<section style="background:#081c35">
+  <div class="container">
+    <div class="section-tag">INTERVIEW PREPARATION</div>
+    <h2 class="section-title">Python Interview Questions & Answers</h2>
+    <p class="section-desc">Start preparing with these fundamental questions. Open each question to view its answer.</p>
+
+    <div class="interview-list">
+
+      <details class="interview-item">
+        <summary>What is Python?</summary>
+        <div class="answer">Python is a high-level, general-purpose programming language known for readable syntax. It is used in automation, web development, data analytics, AI and many other applications.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What are the main features of Python?</summary>
+        <div class="answer">Python offers readable syntax, a large standard library, dynamic typing, automatic memory management, portability and support for multiple programming paradigms.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What is a variable in Python?</summary>
+        <div class="answer">A variable is a name that refers to an object. Example: <code>age = 25</code>. Here, age refers to the integer object 25.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What are Python data types?</summary>
+        <div class="answer">Common built-in types include int, float, str, bool, list, tuple, set and dict. They represent different kinds of data.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What is the difference between a list and a tuple?</summary>
+        <div class="answer">A list is mutable, meaning its elements can be changed. A tuple is immutable, meaning its elements cannot be reassigned after creation.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What is a dictionary?</summary>
+        <div class="answer">A dictionary stores data as key-value pairs. Example: <code>student = {"name": "Ravi", "age": 21}</code>.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What is the difference between == and is?</summary>
+        <div class="answer">The == operator checks whether two objects have equal values. The is operator checks whether two references point to the same object.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What is type casting?</summary>
+        <div class="answer">Type casting converts a value from one data type to another. Example: <code>int("25")</code> converts the string "25" into the integer 25.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What is a function?</summary>
+        <div class="answer">A function is a reusable block of code that performs a task. Functions are defined using the <code>def</code> keyword.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What is the difference between break and continue?</summary>
+        <div class="answer">break terminates the nearest enclosing loop. continue skips the remaining statements in the current iteration and moves to the next iteration.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What is a lambda function?</summary>
+        <div class="answer">A lambda function is a small anonymous function written using the lambda keyword. Example: <code>square = lambda x: x * x</code>.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What is exception handling?</summary>
+        <div class="answer">Exception handling allows a program to respond to runtime errors using constructs such as try, except, else and finally.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What is the purpose of the __init__ method?</summary>
+        <div class="answer">In a class, __init__ is an initialisation method called when an instance is created. It commonly sets up the object's attributes.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What is object-oriented programming?</summary>
+        <div class="answer">OOP is a programming approach that organises software around objects created from classes. It supports concepts such as encapsulation, inheritance and polymorphism.</div>
+      </details>
+
+      <details class="interview-item">
+        <summary>What is the difference between local and global variables?</summary>
+        <div class="answer">A local variable is defined within a function and is normally accessible within that function. A global variable is defined at module level and can be accessed throughout the module, subject to scope rules.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section>
+  <div class="container">
+    <div class="section-tag">REAL-WORLD THINKING</div>
+    <h2 class="section-title">Practical Case Studies</h2>
+    <p class="section-desc">Understand how programming concepts can solve everyday problems.</p>
+
+    <div class="case-grid">
+      <div class="case-card">
+        <h3>Case Study 01: Student Grading</h3>
+        <p><strong>Problem:</strong> A teacher needs to calculate student grades based on marks.</p>
+        <p><strong>Approach:</strong> Accept marks, validate the input and use conditional statements to assign grades.</p>
+        <p><strong>Concepts:</strong> Input, type conversion, operators and if-elif-else.</p>
+      </div>
+      <div class="case-card">
+        <h3>Case Study 02: Expense Tracker</h3>
+        <p><strong>Problem:</strong> A person wants to record daily expenses and calculate total spending.</p>
+        <p><strong>Approach:</strong> Store expense details in a collection and calculate totals using loops and functions.</p>
+        <p><strong>Concepts:</strong> Lists, dictionaries, loops and functions.</p>
+      </div>
+      <div class="case-card">
+        <h3>Case Study 03: Library Records</h3>
+        <p><strong>Problem:</strong> A small library needs a basic way to manage its book records.</p>
+        <p><strong>Approach:</strong> Create book records, search for titles and save information to a file.</p>
+        <p><strong>Concepts:</strong> Dictionaries, functions, file handling and OOP.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPSTONE -->
+<section style="background:#081c35">
+  <div class="container">
+    <div class="content-card">
+      <div class="section-tag">FINAL CAPSTONE PROJECT</div>
+      <h2 class="section-title">Build a Student Management System</h2>
+      <p>
+        Bring together the concepts you learned and develop a command-line
+        student management application.
+      </p>
+      <div class="overview-grid">
+        <div>
+          <h3>Application Features</h3>
+          <ul class="check-list">
+            <li>Add new student records.</li>
+            <li>Display all student details.</li>
+            <li>Search for a student by ID.</li>
+            <li>Update student information.</li>
+            <li>Calculate total and average marks.</li>
+            <li>Assign grades based on marks.</li>
+            <li>Save and load student records from a file.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Concepts Used</h3>
+          <ul class="check-list">
+            <li>Variables and data types.</li>
+            <li>Conditions and loops.</li>
+            <li>Functions and collections.</li>
+            <li>File handling.</li>
+            <li>Exception handling.</li>
+            <li>Classes and objects.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section id="enquiry">
+  <div class="container">
+    <div class="cta">
+      <div class="section-tag">TAKE THE NEXT STEP</div>
+      <h2>Ready to Start Learning <span class="gold">Python?</span></h2>
+      <p>
+        Build your programming foundation with structured learning,
+        practical exercises and project-based training.
+        Connect to discuss course details and the learning plan.
+      </p>
+      <a class="btn btn-primary" href="contact.html">Enquire About This Course →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></a>
+        <p>
+          Empowering learners with practical IT knowledge,
+          professional skills and project-based learning.
+        </p>
+        <p class="gold" style="font-weight:800;letter-spacing:2px">LEARN. BUILD. GROW.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="course.html">All Courses</a>
+        <a href="services.html">Services</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Learning Areas</h4>
+        <a href="python-programming.html">Python Programming</a>
+        <a href="sql-database-development.html">SQL & Database</a>
+        <a href="power-bi.html">Power BI</a>
+        <a href="python-data-analytics.html">Data Analytics</a>
+        <a href="generative-ai.html">Generative AI</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <a href="contact.html">Course Enquiry</a>
+        <a href="contact.html">Training Support</a>
+        <a href="contact.html">Career Guidance</a>
+        <a href="https://kesineninaveen.in">Website</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+      <span>Designed for Learning. Built for Growth.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
+  menuBtn.textContent = navLinks.classList.contains("show") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("show");
+    menuBtn.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+  backTop.style.display = window.scrollY > 400 ? "block" : "none";
+});
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

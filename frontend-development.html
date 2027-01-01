@@ -1,0 +1,1125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Frontend Web Development with HTML, CSS, JavaScript, responsive design and real-world projects.">
+<title>Frontend Web Development | KN Tech Institute</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#06172e;
+ --navy2:#0a2341;
+ --navy3:#102b4b;
+ --gold:#dcb765;
+ --gold2:#f2d58f;
+ --white:#f7f8fb;
+ --muted:#bac7d8;
+ --line:rgba(220,183,101,.25);
+ --cyan:#5dc9e8;
+ --green:#65d6a4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:'DM Sans',sans-serif;
+ background:var(--navy);
+ color:var(--white);
+ line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.container{width:min(1160px,92%);margin:auto}
+header{
+ position:sticky;top:0;z-index:1000;
+ background:rgba(6,23,46,.96);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--line);
+}
+.nav{
+ min-height:78px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.logo{font-size:22px;font-weight:800;color:var(--gold)}
+.logo span{display:block;font-size:10px;letter-spacing:3px;color:var(--muted)}
+.nav-links{display:flex;gap:23px;align-items:center}
+.nav-links a{font-size:13px;color:var(--muted);font-weight:600}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{
+ display:none;background:none;border:1px solid var(--line);
+ color:var(--gold);padding:8px 12px;border-radius:8px;font-size:20px;
+}
+.hero{
+ padding:85px 0 75px;
+ background:
+ radial-gradient(circle at 85% 20%,rgba(93,201,232,.10),transparent 28%),
+ radial-gradient(circle at 10% 80%,rgba(220,183,101,.12),transparent 30%),
+ linear-gradient(135deg,var(--navy),var(--navy2));
+ border-bottom:1px solid var(--line);
+}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:25px}
+.breadcrumb a{color:var(--gold)}
+.eyebrow{
+ display:inline-block;color:var(--gold);
+ font-size:12px;font-weight:800;letter-spacing:3px;
+ text-transform:uppercase;margin-bottom:17px;
+}
+h1,h2,h3{line-height:1.2}
+h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(40px,6vw,68px);
+ max-width:850px;margin-bottom:22px;
+}
+h1 span{color:var(--gold)}
+.hero-desc{max-width:760px;color:var(--muted);font-size:17px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{
+ display:inline-block;padding:13px 22px;border-radius:8px;
+ font-weight:800;font-size:13px;transition:.25s;
+}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-3px)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:rgba(220,183,101,.1)}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:15px;margin-top:48px;
+}
+.stat{
+ padding:20px;background:rgba(255,255,255,.035);
+ border:1px solid var(--line);border-radius:12px;
+}
+.stat strong{display:block;font-size:24px;color:var(--gold)}
+.stat small{color:var(--muted);font-size:12px}
+section{padding:75px 0}
+.section-tag{
+ color:var(--gold);font-size:11px;font-weight:800;
+ letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;
+}
+.section-title{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(30px,4vw,43px);margin-bottom:18px;
+}
+.section-desc{color:var(--muted);max-width:760px;margin-bottom:35px}
+.alt{background:var(--navy2)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+.panel{
+ background:rgba(255,255,255,.035);
+ border:1px solid var(--line);border-radius:15px;padding:27px;
+}
+.panel h3{font-size:20px;color:var(--gold);margin-bottom:15px}
+.check-list{list-style:none}
+.check-list li{padding:9px 0;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.06)}
+.check-list li::before{content:"✓";color:var(--gold);font-weight:800;margin-right:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+ background:rgba(255,255,255,.035);
+ border:1px solid var(--line);border-radius:14px;padding:23px;
+ transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card .number{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:2px}
+.card h3{font-size:18px;margin:12px 0;color:var(--white)}
+.card p{font-size:13px;color:var(--muted)}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.roadmap-item{
+ padding:20px;border-left:3px solid var(--gold);
+ background:rgba(255,255,255,.035);border-radius:0 10px 10px 0;
+}
+.roadmap-item strong{display:block;color:var(--gold);margin-bottom:7px}
+.roadmap-item p{font-size:12px;color:var(--muted)}
+.module{
+ margin-bottom:12px;border:1px solid var(--line);
+ border-radius:10px;overflow:hidden;background:rgba(255,255,255,.025);
+}
+.module summary{
+ cursor:pointer;padding:17px 20px;list-style:none;
+ display:flex;justify-content:space-between;gap:15px;
+ font-weight:700;font-size:14px;
+}
+.module summary::-webkit-details-marker{display:none}
+.module summary::after{content:"+";color:var(--gold);font-size:20px}
+.module[open] summary::after{content:"−"}
+.module summary span{color:var(--gold);margin-right:10px}
+.module-content{padding:0 20px 20px;color:var(--muted);font-size:13px}
+.module-content ul{padding-left:20px;margin-top:10px}
+.module-content li{margin:6px 0}
+.codebox{
+ background:#030d1c;border:1px solid rgba(93,201,232,.2);
+ border-radius:10px;padding:20px;margin:18px 0;overflow-x:auto;
+}
+.codebox small{display:block;color:var(--cyan);margin-bottom:10px;font-weight:800}
+pre{color:#d8e8f5;font-size:12px;line-height:1.8;white-space:pre}
+.project-card{border-top:3px solid var(--gold)}
+.project-card h3{color:var(--gold)}
+.pill{
+ display:inline-block;border:1px solid var(--line);
+ color:var(--gold);border-radius:20px;
+ padding:4px 10px;font-size:10px;margin:5px 4px 0 0;
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:14px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--gold);background:rgba(220,183,101,.06)}
+td{color:var(--muted)}
+.qa{margin-bottom:12px}
+.qa summary{color:var(--white)}
+.qa p{padding-top:12px}
+.cta{
+ background:linear-gradient(120deg,#102b4b,#183b5d);
+ border:1px solid var(--line);border-radius:18px;
+ padding:45px;text-align:center;
+}
+.cta h2{font-family:'Playfair Display',serif;font-size:35px;margin-bottom:15px}
+.cta p{color:var(--muted);max-width:650px;margin:0 auto 25px}
+footer{padding:55px 0 20px;background:#030e1e;border-top:1px solid var(--line)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+footer h3{color:var(--gold);font-size:15px;margin-bottom:16px}
+footer p,footer a{color:var(--muted);font-size:12px}
+footer a{display:block;margin:8px 0}
+footer a:hover{color:var(--gold)}
+.footer-bottom{
+ border-top:1px solid var(--line);margin-top:35px;
+ padding-top:18px;display:flex;justify-content:space-between;
+ color:var(--muted);font-size:11px;gap:15px;flex-wrap:wrap;
+}
+.top-btn{
+ position:fixed;bottom:22px;right:22px;
+ background:var(--gold);color:var(--navy);
+ border:0;border-radius:50%;width:42px;height:42px;
+ font-size:19px;cursor:pointer;display:none;
+}
+@media(max-width:950px){
+ .nav-links{display:none;position:absolute;top:78px;left:0;right:0;
+ background:var(--navy2);padding:22px;flex-direction:column;
+ align-items:flex-start;border-bottom:1px solid var(--line)}
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .roadmap{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .hero{padding:55px 0}
+ section{padding:55px 0}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid-2,.cards{grid-template-columns:1fr}
+ .roadmap{grid-template-columns:1fr}
+ .cta{padding:30px 20px}
+ .cta h2{font-size:28px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:400px){
+ .footer-grid{grid-template-columns:1fr}
+ .stats{gap:8px}
+ .stat{padding:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a class="logo" href="index.html">KN TECH <span>LEARN. BUILD. GROW.</span></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="about.html">About Me</a>
+   <a href="course.html" class="active">Courses</a>
+   <a href="services.html">Services</a>
+   <a href="blogs.html">Blogs</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+ </div>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="container">
+  <div class="breadcrumb">
+   <a href="index.html">Home</a> / <a href="course.html">Courses</a> / Frontend Web Development
+  </div>
+
+  <div class="eyebrow">Course 17 · Web Development Track</div>
+  <h1>Frontend Web <span>Development</span></h1>
+  <p class="hero-desc">
+   Learn to transform ideas into beautiful, responsive and interactive websites.
+   Master HTML, CSS and JavaScript through practical exercises, real-world projects
+   and professional development practices.
+  </p>
+
+  <div class="hero-actions">
+   <a href="contact.html" class="btn btn-gold">Enquire About This Course →</a>
+   <a href="#syllabus" class="btn btn-outline">Explore Complete Syllabus</a>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><strong>16</strong><small>Learning Modules</small></div>
+   <div class="stat"><strong>6+</strong><small>Practical Projects</small></div>
+   <div class="stat"><strong>HTML CSS JS</strong><small>Core Technologies</small></div>
+   <div class="stat"><strong>Beginner</strong><small>Starting Level</small></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">Course Overview</div>
+  <h2 class="section-title">Build the websites people love to use.</h2>
+  <p class="section-desc">
+   Frontend development is the process of building the visual and interactive
+   part of a website that users see and interact with in their browsers.
+   This course takes you from basic web concepts to building complete,
+   responsive websites.
+  </p>
+
+  <div class="grid-2">
+   <div class="panel">
+    <h3>What is Frontend Development?</h3>
+    <p style="color:var(--muted);font-size:14px">
+     Imagine a website as a house. HTML creates the structure, CSS makes
+     it beautiful, and JavaScript makes it interactive. A frontend developer
+     combines these technologies to create the user experience.
+    </p>
+    <div class="codebox">
+     <small>THE THREE CORE TECHNOLOGIES</small>
+     <pre>HTML       → Structure
+CSS        → Design and Layout
+JavaScript → Interaction and Behaviour</pre>
+    </div>
+   </div>
+
+   <div class="panel">
+    <h3>Who Should Learn This?</h3>
+    <ul class="check-list">
+     <li>Students and fresh graduates</li>
+     <li>Beginners interested in web development</li>
+     <li>IT professionals upgrading their skills</li>
+     <li>Freelancers and website creators</li>
+     <li>People planning to build personal projects</li>
+     <li>Aspiring frontend developers</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="section-tag">Learning Journey</div>
+  <h2 class="section-title">Your path from beginner to developer</h2>
+  <p class="section-desc">Learn concepts in the right order and apply every major topic through practical activities.</p>
+
+  <div class="roadmap">
+   <div class="roadmap-item">
+    <strong>01 · Foundation</strong>
+    <p>Understand websites, browsers, HTML and semantic page structure.</p>
+   </div>
+   <div class="roadmap-item">
+    <strong>02 · Visual Design</strong>
+    <p>Learn CSS, layouts, responsive design and modern styling.</p>
+   </div>
+   <div class="roadmap-item">
+    <strong>03 · Interactivity</strong>
+    <p>Use JavaScript, DOM manipulation, events and browser APIs.</p>
+   </div>
+   <div class="roadmap-item">
+    <strong>04 · Professional Skills</strong>
+    <p>Use Git, GitHub, testing, optimisation and deployment workflows.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="syllabus">
+ <div class="container">
+  <div class="section-tag">Complete Curriculum</div>
+  <h2 class="section-title">16 Detailed Learning Modules</h2>
+  <p class="section-desc">Expand each module to explore its topics and practical learning objectives.</p>
+
+  <details class="module">
+   <summary><span>MODULE 01</span> Web Development Fundamentals</summary>
+   <div class="module-content">
+    <ul>
+     <li>What is a website and web application?</li>
+     <li>Frontend, backend and full-stack development</li>
+     <li>How browsers and web servers work</li>
+     <li>HTTP and HTTPS introduction</li>
+     <li>Domain names, hosting and URLs</li>
+     <li>Static websites versus dynamic websites</li>
+     <li>Introduction to browser developer tools</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 02</span> HTML5 – Website Structure</summary>
+   <div class="module-content">
+    <ul>
+     <li>HTML introduction and document structure</li>
+     <li>DOCTYPE, html, head, body and metadata</li>
+     <li>Headings, paragraphs and text formatting</li>
+     <li>Links, images and multimedia</li>
+     <li>Ordered, unordered and description lists</li>
+     <li>Tables and semantic table structure</li>
+     <li>Semantic elements: header, nav, main, section, article and footer</li>
+     <li>HTML entities and comments</li>
+    </ul>
+    <div class="codebox">
+     <small>HTML DOCUMENT EXAMPLE</small>
+     <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My First Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+  &lt;p&gt;I am learning frontend development.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 03</span> HTML Forms and Accessibility</summary>
+   <div class="module-content">
+    <ul>
+     <li>Form, label and input elements</li>
+     <li>Text, email, password, number and date inputs</li>
+     <li>Radio buttons and checkboxes</li>
+     <li>Select, textarea and buttons</li>
+     <li>Required, min, max and pattern attributes</li>
+     <li>Form submission and basic validation</li>
+     <li>Accessible labels and meaningful alternative text</li>
+     <li>Keyboard navigation and semantic accessibility</li>
+    </ul>
+    <div class="codebox">
+     <small>HTML FORM EXAMPLE</small>
+     <pre>&lt;form&gt;
+  &lt;label for="email"&gt;Email Address&lt;/label&gt;
+  &lt;input type="email" id="email"
+         name="email" required&gt;
+
+  &lt;button type="submit"&gt;
+    Register
+  &lt;/button&gt;
+&lt;/form&gt;</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 04</span> CSS3 – Styling Foundations</summary>
+   <div class="module-content">
+    <ul>
+     <li>What is CSS and how it works?</li>
+     <li>Inline, internal and external CSS</li>
+     <li>CSS selectors and combinators</li>
+     <li>Class and ID selectors</li>
+     <li>Colors, backgrounds and gradients</li>
+     <li>Font properties and text styling</li>
+     <li>CSS units: px, %, em, rem, vw and vh</li>
+     <li>Box model: content, padding, border and margin</li>
+     <li>Display and positioning properties</li>
+    </ul>
+    <div class="codebox">
+     <small>CSS STYLING EXAMPLE</small>
+     <pre>.card {
+  background: #102b4b;
+  color: white;
+  padding: 24px;
+  border: 1px solid #dcb765;
+  border-radius: 12px;
+}</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 05</span> CSS Flexbox and Grid Layouts</summary>
+   <div class="module-content">
+    <ul>
+     <li>Understanding normal document flow</li>
+     <li>Flex containers and flex items</li>
+     <li>Flex direction, wrap and gap</li>
+     <li>Justify-content and align-items</li>
+     <li>CSS Grid rows and columns</li>
+     <li>Grid templates and fractional units</li>
+     <li>Grid areas and item placement</li>
+     <li>Choosing Flexbox versus Grid</li>
+    </ul>
+    <div class="codebox">
+     <small>FLEXBOX EXAMPLE</small>
+     <pre>.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 06</span> Responsive Web Design</summary>
+   <div class="module-content">
+    <ul>
+     <li>What is responsive web design?</li>
+     <li>Mobile-first development approach</li>
+     <li>Viewport meta tag</li>
+     <li>Media queries and breakpoints</li>
+     <li>Fluid widths and flexible layouts</li>
+     <li>Responsive images</li>
+     <li>Responsive navigation menus</li>
+     <li>Testing websites on different screen sizes</li>
+    </ul>
+    <div class="codebox">
+     <small>RESPONSIVE CSS EXAMPLE</small>
+     <pre>.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 07</span> Typography, Colours and Design Systems</summary>
+   <div class="module-content">
+    <ul>
+     <li>Typography fundamentals and font pairing</li>
+     <li>Google Fonts integration</li>
+     <li>Colour theory and colour combinations</li>
+     <li>Spacing and visual hierarchy</li>
+     <li>Buttons, cards and reusable components</li>
+     <li>CSS variables and design tokens</li>
+     <li>Consistency in website design</li>
+     <li>Basic UI/UX principles</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 08</span> Advanced CSS Effects and Animation</summary>
+   <div class="module-content">
+    <ul>
+     <li>Pseudo-classes and pseudo-elements</li>
+     <li>Hover, focus and active states</li>
+     <li>CSS transitions</li>
+     <li>Keyframe animations</li>
+     <li>Transform and filter properties</li>
+     <li>Box shadows and text shadows</li>
+     <li>Gradients and layered backgrounds</li>
+     <li>Reusable CSS custom properties</li>
+    </ul>
+    <div class="codebox">
+     <small>CSS HOVER ANIMATION</small>
+     <pre>.button {
+  transition: transform .25s ease,
+              background .25s ease;
+}
+
+.button:hover {
+  transform: translateY(-4px);
+}</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 09</span> JavaScript Fundamentals</summary>
+   <div class="module-content">
+    <ul>
+     <li>Introduction to JavaScript</li>
+     <li>Variables: let, const and var</li>
+     <li>Data types and type conversion</li>
+     <li>Arithmetic, comparison and logical operators</li>
+     <li>Conditional statements</li>
+     <li>For, while and do-while loops</li>
+     <li>Functions and return values</li>
+     <li>Scope and basic error handling</li>
+    </ul>
+    <div class="codebox">
+     <small>JAVASCRIPT EXAMPLE</small>
+     <pre>const student = "Naveen";
+const marks = 85;
+
+if (marks >= 50) {
+  console.log(student + " passed");
+} else {
+  console.log(student + " needs improvement");
+}</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 10</span> JavaScript Arrays, Objects and ES6</summary>
+   <div class="module-content">
+    <ul>
+     <li>Arrays and array indexing</li>
+     <li>push, pop, shift and unshift</li>
+     <li>map, filter, reduce and find</li>
+     <li>Objects and object properties</li>
+     <li>Object and array destructuring</li>
+     <li>Spread and rest operators</li>
+     <li>Template literals and arrow functions</li>
+     <li>JavaScript modules and modern syntax</li>
+    </ul>
+    <div class="codebox">
+     <small>ARRAY METHODS EXAMPLE</small>
+     <pre>const marks = [45, 78, 90, 32, 65];
+
+const passed = marks.filter(
+  mark => mark >= 50
+);
+
+console.log(passed);</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 11</span> DOM Manipulation and Browser Interaction</summary>
+   <div class="module-content">
+    <ul>
+     <li>What is the Document Object Model?</li>
+     <li>getElementById and querySelector</li>
+     <li>Changing text and HTML content</li>
+     <li>Changing styles and CSS classes</li>
+     <li>Event listeners and event handling</li>
+     <li>Click, input, submit and keyboard events</li>
+     <li>Form validation using JavaScript</li>
+     <li>Local storage and session storage</li>
+    </ul>
+    <div class="codebox">
+     <small>DOM INTERACTION EXAMPLE</small>
+     <pre>&lt;h2 id="message"&gt;Welcome&lt;/h2&gt;
+&lt;button id="changeBtn"&gt;Change Text&lt;/button&gt;
+
+&lt;script&gt;
+document.querySelector("#changeBtn")
+.addEventListener("click", () =&gt; {
+  document.querySelector("#message")
+  .textContent = "Hello, Developer!";
+});
+&lt;/script&gt;</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 12</span> Fetch API, JSON and HTTP Basics</summary>
+   <div class="module-content">
+    <ul>
+     <li>Understanding JSON data</li>
+     <li>HTTP methods: GET, POST, PUT, PATCH and DELETE</li>
+     <li>Request and response fundamentals</li>
+     <li>Fetch API</li>
+     <li>Promises and async/await</li>
+     <li>Working with public APIs</li>
+     <li>Handling errors and loading states</li>
+     <li>Browser network developer tools</li>
+    </ul>
+    <div class="codebox">
+     <small>FETCH API EXAMPLE</small>
+     <pre>async function loadUsers() {
+  try {
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/users"
+    );
+
+    if (!response.ok) {
+      throw new Error("Request failed");
+    }
+
+    const users = await response.json();
+    console.log(users);
+
+  } catch (error) {
+    console.error(error.message);
+  }
+}</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 13</span> Git and GitHub</summary>
+   <div class="module-content">
+    <ul>
+     <li>Version control fundamentals</li>
+     <li>Installing and configuring Git</li>
+     <li>Git init, status, add and commit</li>
+     <li>Git log and diff</li>
+     <li>Branching and merging</li>
+     <li>Remote repositories</li>
+     <li>GitHub repository creation</li>
+     <li>Push, pull and clone</li>
+     <li>README documentation</li>
+     <li>Publishing a static website using GitHub Pages</li>
+    </ul>
+    <div class="codebox">
+     <small>COMMON GIT COMMANDS</small>
+     <pre>git init
+git add .
+git commit -m "Initial website"
+git branch -M main
+git remote add origin REPOSITORY_URL
+git push -u origin main</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 14</span> Bootstrap 5 and UI Components</summary>
+   <div class="module-content">
+    <ul>
+     <li>Introduction to Bootstrap</li>
+     <li>Container, row and column system</li>
+     <li>Responsive grid system</li>
+     <li>Typography and utility classes</li>
+     <li>Buttons, cards and alerts</li>
+     <li>Navbar and responsive navigation</li>
+     <li>Forms and validation styles</li>
+     <li>Modal, accordion and carousel components</li>
+     <li>Customising Bootstrap with CSS</li>
+    </ul>
+    <p>Bootstrap is taught as an optional productivity framework. Students should understand CSS fundamentals before relying on framework classes.</p>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 15</span> Professional Frontend Practices</summary>
+   <div class="module-content">
+    <ul>
+     <li>Clean and maintainable code</li>
+     <li>Website performance optimisation</li>
+     <li>Image compression and lazy loading</li>
+     <li>Basic technical SEO and metadata</li>
+     <li>Accessibility and semantic HTML</li>
+     <li>Cross-browser testing</li>
+     <li>Responsive testing and debugging</li>
+     <li>Basic frontend security awareness</li>
+     <li>Browser developer tools</li>
+     <li>Deployment and website maintenance</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 16</span> Final Real-World Website Project</summary>
+   <div class="module-content">
+    <ul>
+     <li>Understand project requirements</li>
+     <li>Plan website pages and navigation</li>
+     <li>Create reusable HTML structures</li>
+     <li>Build a consistent design system</li>
+     <li>Develop responsive layouts</li>
+     <li>Add JavaScript interactions</li>
+     <li>Test on mobile, tablet and desktop</li>
+     <li>Use GitHub for version control</li>
+     <li>Deploy the final website</li>
+     <li>Prepare project documentation and portfolio presentation</li>
+    </ul>
+   </div>
+  </details>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="section-tag">Practical Learning</div>
+  <h2 class="section-title">Projects you will build</h2>
+  <p class="section-desc">Each project helps you apply the technologies in a realistic development scenario.</p>
+
+  <div class="cards">
+   <div class="card project-card">
+    <div class="number">PROJECT 01</div>
+    <h3>Personal Portfolio Website</h3>
+    <p>Create a professional portfolio with About, Skills, Projects and Contact pages.</p>
+    <span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 02</div>
+    <h3>Business Website</h3>
+    <p>Build a responsive website for a training institute or local business.</p>
+    <span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">Responsive</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 03</div>
+    <h3>Interactive Calculator</h3>
+    <p>Develop a calculator with input handling, operations and error checks.</p>
+    <span class="pill">JavaScript</span><span class="pill">DOM</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 04</div>
+    <h3>Task Management App</h3>
+    <p>Create a task list with add, edit, delete and local storage features.</p>
+    <span class="pill">JavaScript</span><span class="pill">Local Storage</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 05</div>
+    <h3>Weather Information App</h3>
+    <p>Fetch weather data from an API and display results with loading and error states.</p>
+    <span class="pill">Fetch API</span><span class="pill">JSON</span><span class="pill">Async</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 06</div>
+    <h3>Product Landing Page</h3>
+    <p>Build a polished product page with responsive sections and interactive navigation.</p>
+    <span class="pill">CSS Grid</span><span class="pill">Flexbox</span><span class="pill">UI Design</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">Learning Outcomes</div>
+  <h2 class="section-title">What will you be able to do?</h2>
+  <div class="grid-2">
+   <div class="panel">
+    <h3>Technical Skills</h3>
+    <ul class="check-list">
+     <li>Create structured websites using HTML5</li>
+     <li>Style pages using modern CSS3</li>
+     <li>Build responsive layouts for all devices</li>
+     <li>Write JavaScript for interactive features</li>
+     <li>Manipulate HTML elements through the DOM</li>
+     <li>Connect frontend pages to public APIs</li>
+     <li>Use Git and GitHub for project management</li>
+     <li>Deploy static websites online</li>
+    </ul>
+   </div>
+   <div class="panel">
+    <h3>Professional Skills</h3>
+    <ul class="check-list">
+     <li>Understand website requirements</li>
+     <li>Translate designs into working pages</li>
+     <li>Debug common frontend issues</li>
+     <li>Improve usability and accessibility</li>
+     <li>Organise and document projects</li>
+     <li>Build a portfolio for job applications</li>
+     <li>Collaborate using version control</li>
+     <li>Prepare for frontend interviews</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="section-tag">Career Opportunities</div>
+  <h2 class="section-title">Career paths after learning</h2>
+  <p class="section-desc">These are possible entry-level directions. Actual requirements depend on the employer and your project experience.</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Job Role</th><th>Typical Responsibilities</th><th>Important Skills</th></tr></thead>
+    <tbody>
+     <tr><td>Junior Frontend Developer</td><td>Build and maintain website interfaces</td><td>HTML, CSS, JavaScript</td></tr>
+     <tr><td>Web Developer</td><td>Create and update websites</td><td>HTML, CSS, JS, Git</td></tr>
+     <tr><td>UI Developer</td><td>Convert interface designs into web pages</td><td>CSS, responsive design, JavaScript</td></tr>
+     <tr><td>Website Designer / Developer</td><td>Build websites for businesses and clients</td><td>HTML, CSS, Bootstrap</td></tr>
+     <tr><td>Freelance Web Developer</td><td>Deliver website projects to clients</td><td>Frontend skills, communication, deployment</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">Interview Preparation</div>
+  <h2 class="section-title">25 Important Frontend Interview Questions</h2>
+  <p class="section-desc">Click each question to reveal a beginner-friendly answer.</p>
+
+  <details class="module qa">
+   <summary>1. What is frontend development?</summary>
+   <div class="module-content"><p>Frontend development is the creation of the visual and interactive part of a website that users access through a browser. It commonly uses HTML, CSS and JavaScript.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>2. What is HTML?</summary>
+   <div class="module-content"><p>HTML stands for HyperText Markup Language. It defines the structure and content of a webpage using elements such as headings, paragraphs, images and links.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>3. What is CSS?</summary>
+   <div class="module-content"><p>CSS stands for Cascading Style Sheets. It controls the appearance and layout of HTML elements, including colours, spacing, typography and responsive behaviour.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>4. What is JavaScript?</summary>
+   <div class="module-content"><p>JavaScript is a programming language used to add behaviour and interactivity to webpages, such as menus, form validation and dynamic content.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>5. What is the difference between HTML and HTML5?</summary>
+   <div class="module-content"><p>HTML5 is the modern HTML standard. It introduced semantic elements, native audio and video support, improved form features and other browser capabilities.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>6. What is semantic HTML?</summary>
+   <div class="module-content"><p>Semantic HTML uses elements that describe their purpose, such as header, nav, main, article and footer. It improves document structure, accessibility and maintainability.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>7. What is the difference between class and ID?</summary>
+   <div class="module-content"><p>A class can be reused on multiple elements. An ID should identify one unique element within a page. CSS class selectors use a dot, while ID selectors use a hash symbol.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>8. Explain the CSS box model.</summary>
+   <div class="module-content"><p>The box model describes an element as content surrounded by padding, border and margin. These properties determine the space an element occupies.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>9. What is the difference between margin and padding?</summary>
+   <div class="module-content"><p>Padding is the space inside an element's border, between content and border. Margin is the space outside the border, separating the element from others.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>10. What is Flexbox?</summary>
+   <div class="module-content"><p>Flexbox is a CSS layout system designed to arrange items along a row or column and control alignment, spacing and distribution.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>11. What is CSS Grid?</summary>
+   <div class="module-content"><p>CSS Grid is a two-dimensional layout system that organises content into rows and columns.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>12. What is responsive web design?</summary>
+   <div class="module-content"><p>Responsive design makes a website adapt to different screen sizes and devices using flexible layouts, responsive media and CSS media queries.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>13. What is a media query?</summary>
+   <div class="module-content"><p>A media query applies CSS rules only when certain device or viewport conditions are met, such as a maximum screen width.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>14. What is the DOM?</summary>
+   <div class="module-content"><p>The Document Object Model is a tree-like representation of a webpage. JavaScript can access and modify its elements, content and attributes.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>15. What is an event in JavaScript?</summary>
+   <div class="module-content"><p>An event is an action or occurrence that the browser can detect, such as a click, key press, form submission or page load.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>16. What is the difference between let, const and var?</summary>
+   <div class="module-content"><p>let and const are block-scoped declarations. const cannot be reassigned. var is function-scoped and has older hoisting behaviour. Prefer let and const in modern JavaScript.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>17. What is an array?</summary>
+   <div class="module-content"><p>An array is an ordered collection of values. JavaScript arrays can contain different types of values and provide methods to add, remove and process items.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>18. What is an object in JavaScript?</summary>
+   <div class="module-content"><p>An object stores related data as key-value properties and can also contain methods.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>19. What is JSON?</summary>
+   <div class="module-content"><p>JSON stands for JavaScript Object Notation. It is a text-based format used to exchange structured data between systems.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>20. What is the Fetch API?</summary>
+   <div class="module-content"><p>The Fetch API allows JavaScript to make network requests and process responses, commonly when communicating with web APIs.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>21. What is localStorage?</summary>
+   <div class="module-content"><p>localStorage allows a browser to store key-value data that normally remains available after the browser is closed. It should not be used to store sensitive information.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>22. What is the difference between localStorage and sessionStorage?</summary>
+   <div class="module-content"><p>localStorage persists until data is cleared. sessionStorage is generally limited to the current browser tab's page session.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>23. What is Bootstrap?</summary>
+   <div class="module-content"><p>Bootstrap is a frontend framework offering a responsive grid, CSS utilities and reusable interface components.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>24. What is Git and GitHub?</summary>
+   <div class="module-content"><p>Git is a version control system used to track code changes. GitHub is an online platform for hosting Git repositories and collaborating on projects.</p></div>
+  </details>
+  <details class="module qa">
+   <summary>25. What is the difference between frontend and backend?</summary>
+   <div class="module-content"><p>Frontend handles the interface and browser-side interactions. Backend handles server-side logic, data processing, authentication and database operations.</p></div>
+  </details>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="section-tag">Real-World Practice</div>
+  <h2 class="section-title">Three Practical Case Studies</h2>
+
+  <div class="cards">
+   <div class="card">
+    <div class="number">CASE STUDY 01</div>
+    <h3>Training Institute Website</h3>
+    <p><strong style="color:var(--gold)">Problem:</strong> A training institute needs an online presence.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Solution:</strong> Create Home, About, Courses, Services and Contact pages with responsive navigation and enquiry forms.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Skills:</strong> HTML, CSS, JavaScript and responsive design.</p>
+   </div>
+   <div class="card">
+    <div class="number">CASE STUDY 02</div>
+    <h3>Student Task Tracker</h3>
+    <p><strong style="color:var(--gold)">Problem:</strong> Students need a simple way to organise daily tasks.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Solution:</strong> Build a task application that supports adding, editing, deleting and completing tasks.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Skills:</strong> JavaScript, DOM and localStorage.</p>
+   </div>
+   <div class="card">
+    <div class="number">CASE STUDY 03</div>
+    <h3>Product Catalogue</h3>
+    <p><strong style="color:var(--gold)">Problem:</strong> A business wants to display products online.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Solution:</strong> Build product cards with categories, search and filtering functionality.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Skills:</strong> CSS Grid, JavaScript arrays and DOM manipulation.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">Final Capstone</div>
+  <h2 class="section-title">Build a complete professional website</h2>
+  <p class="section-desc">
+   The final project brings together all the concepts learned throughout the course.
+   Students plan, develop, test and publish a complete website.
+  </p>
+
+  <div class="grid-2">
+   <div class="panel">
+    <h3>Project Requirements</h3>
+    <ul class="check-list">
+     <li>Professional home page</li>
+     <li>About and services pages</li>
+     <li>Course or product catalogue</li>
+     <li>Contact and enquiry form</li>
+     <li>Responsive mobile navigation</li>
+     <li>Interactive JavaScript features</li>
+     <li>Consistent design system</li>
+     <li>GitHub repository and deployment</li>
+    </ul>
+   </div>
+   <div class="panel">
+    <h3>Suggested Folder Structure</h3>
+    <div class="codebox">
+     <pre>my-website/
+│
+├── index.html
+├── about.html
+├── services.html
+├── contact.html
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── script.js
+│
+├── images/
+│   ├── logo.png
+│   └── banner.jpg
+│
+└── README.md</pre>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="cta">
+   <div class="section-tag">Start Your Learning Journey</div>
+   <h2>Ready to Build Your First Website?</h2>
+   <p>
+    Develop practical frontend skills, create real projects and build a portfolio
+    that demonstrates what you can do. Take your first step towards web development.
+   </p>
+   <a href="contact.html" class="btn btn-gold">Contact KN Tech Institute →</a>
+   <a href="course.html" class="btn btn-outline">Explore All Courses</a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <h3>KN TECH INSTITUTE</h3>
+    <p>Practical IT training and career development. Learn technology through structured lessons, real-world examples and hands-on projects.</p>
+    <p style="color:var(--gold);margin-top:15px;font-weight:800;letter-spacing:2px">LEARN. BUILD. SHARE.</p>
+   </div>
+   <div>
+    <h3>Quick Links</h3>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="course.html">All Courses</a>
+    <a href="services.html">Services</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+   </div>
+   <div>
+    <h3>Learning Areas</h3>
+    <a href="python-programming.html">Python Programming</a>
+    <a href="sql-database-development.html">SQL Development</a>
+    <a href="power-bi.html">Power BI</a>
+    <a href="python-data-analytics.html">Data Analytics</a>
+    <a href="frontend-development.html">Frontend Development</a>
+    <a href="python-backend-development.html">Python Backend</a>
+   </div>
+   <div>
+    <h3>Start Learning</h3>
+    <p>Have questions about the course or learning path?</p>
+    <a href="contact.html" style="color:var(--gold);margin-top:15px">Send an Enquiry →</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> KN Tech Institute. All Rights Reserved.</span>
+   <span>Designed for Learning · Built for Growth</span>
+  </div>
+ </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+ navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+ link.addEventListener("click", () => {
+  navLinks.classList.remove("open");
+ });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+ topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+});
+
+topBtn.addEventListener("click", () => {
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

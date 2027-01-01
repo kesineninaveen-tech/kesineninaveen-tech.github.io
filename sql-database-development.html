@@ -1,0 +1,1271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn SQL and Database Development from fundamentals to advanced queries, joins, functions, stored procedures and real-world projects with KN Tech.">
+<title>SQL & Database Development | KN Tech</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#06172e;
+ --navy2:#0a2341;
+ --navy3:#102b4b;
+ --gold:#dcb765;
+ --gold2:#f2d58f;
+ --white:#f7f8fb;
+ --muted:#bac7d8;
+ --line:rgba(220,183,101,.25);
+ --cyan:#5dc9e8;
+ --card:rgba(255,255,255,.045);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1180px,92%);margin:auto}
+section{padding:85px 0}
+.section-tag{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font:700 clamp(30px,4vw,43px)/1.2 'Playfair Display',serif;margin-bottom:15px}
+.section-desc{color:var(--muted);max-width:750px}
+.gold{color:var(--gold)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:13px 22px;border-radius:8px;font-weight:800;border:1px solid var(--gold);transition:.25s}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-3px)}
+.btn-outline{color:var(--gold)}
+.btn-outline:hover{background:var(--gold);color:var(--navy)}
+
+header{position:sticky;top:0;z-index:100;background:rgba(6,23,46,.96);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:900;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:13px;color:var(--muted);font-weight:700}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 12px;border-radius:6px;font-size:20px;cursor:pointer}
+
+/* HERO */
+.hero{
+ position:relative;overflow:hidden;padding:100px 0 85px;
+ background:
+ radial-gradient(circle at 85% 25%,rgba(93,201,232,.12),transparent 30%),
+ radial-gradient(circle at 10% 90%,rgba(220,183,101,.12),transparent 35%),
+ linear-gradient(135deg,#06172e,#0b2848);
+}
+.hero:after{content:"SQL";position:absolute;right:0;bottom:-85px;font-size:clamp(150px,25vw,320px);font-weight:900;color:rgba(255,255,255,.025);pointer-events:none}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:30px}
+.breadcrumb a{color:var(--gold)}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center;position:relative;z-index:2}
+.course-number{display:inline-block;color:var(--gold);border:1px solid var(--line);padding:7px 13px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:20px}
+.hero h1{font:800 clamp(42px,6vw,65px)/1.12 'Playfair Display',serif;margin-bottom:22px}
+.hero h1 span{color:var(--gold)}
+.hero-text{color:var(--muted);font-size:16px;max-width:650px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-card{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.sql-icon{width:90px;height:90px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#ffd76a,#4a9bd5);color:#071a32;font-size:25px;font-weight:900;margin-bottom:22px}
+.hero-card h3{font-size:22px;margin-bottom:12px}
+.hero-card p{color:var(--muted);font-size:14px}
+.quick-info{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+.info-item{border-top:1px solid var(--line);padding-top:12px}
+.info-item strong{display:block;color:var(--gold);font-size:17px}
+.info-item span{font-size:11px;color:var(--muted)}
+
+/* CONTENT */
+.overview-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;margin-top:35px}
+.content-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:28px}
+.content-card h3{font-size:20px;margin-bottom:15px}
+.content-card p{color:var(--muted);font-size:14px;margin-bottom:12px}
+.check-list{list-style:none;margin-top:17px}
+.check-list li{color:var(--muted);font-size:14px;margin:10px 0}
+.check-list li:before{content:"✓";color:var(--gold);font-weight:900;margin-right:10px}
+.audience-list{display:grid;gap:12px}
+.audience-item{padding:14px;background:rgba(255,255,255,.035);border-radius:8px;border-left:3px solid var(--gold);font-size:13px;color:var(--muted)}
+.roadmap{margin-top:35px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.roadmap-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:23px}
+.roadmap-card .num{font-size:30px;color:var(--gold);font-weight:900}
+.roadmap-card h3{font-size:17px;margin:8px 0}
+.roadmap-card p{font-size:13px;color:var(--muted)}
+
+/* SYLLABUS */
+.syllabus{margin-top:35px;display:grid;gap:13px}
+.module{background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.module summary{cursor:pointer;list-style:none;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;font-weight:800}
+.module summary::-webkit-details-marker{display:none}
+.module summary:after{content:"＋";color:var(--gold);font-size:22px}
+.module[open] summary:after{content:"−"}
+.module-title{display:flex;align-items:center;gap:13px}
+.module-number{color:var(--gold);font-size:12px;white-space:nowrap}
+.module-body{padding:0 25px 23px;color:var(--muted);font-size:14px}
+.module-body ul{padding-left:20px;margin:12px 0}
+.module-body li{margin:6px 0}
+.module-body h4{color:var(--gold);margin-top:15px}
+
+/* CODE */
+.code-box{background:#030c18;border:1px solid rgba(93,201,232,.2);border-radius:12px;overflow:hidden;margin-top:25px}
+.code-head{padding:10px 16px;background:#0c2038;color:var(--muted);font-size:12px}
+pre{padding:20px;overflow-x:auto;color:#b9e4ff;font-size:13px;line-height:1.8}
+.code-note{padding:0 20px 20px;color:var(--muted);font-size:13px}
+
+/* PROJECTS */
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+.project-card{border:1px solid var(--line);background:var(--card);padding:24px;border-radius:13px}
+.project-icon{font-size:27px;margin-bottom:14px}
+.project-card h3{font-size:17px;margin-bottom:9px}
+.project-card p{font-size:13px;color:var(--muted)}
+.project-card span{display:inline-block;color:var(--gold);font-size:11px;font-weight:800;margin-top:15px}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.case-card{padding:25px;border-radius:13px;background:linear-gradient(145deg,#0c2948,#091b34);border:1px solid var(--line)}
+.case-card h3{color:var(--gold);font-size:17px;margin-bottom:12px}
+.case-card p{font-size:13px;color:var(--muted);margin-bottom:10px}
+.case-card strong{color:var(--white)}
+.career-table{width:100%;border-collapse:collapse;margin-top:30px;font-size:13px;min-width:650px}
+.career-table th,.career-table td{padding:15px;text-align:left;border-bottom:1px solid var(--line)}
+.career-table th{color:var(--gold);background:rgba(220,183,101,.07)}
+.career-table td{color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.interview-list{display:grid;gap:12px;margin-top:30px}
+.interview-item{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.interview-item summary{cursor:pointer;list-style:none;padding:17px 20px;font-size:14px;font-weight:800}
+.interview-item summary::-webkit-details-marker{display:none}
+.interview-item summary:before{content:"Q.";color:var(--gold);margin-right:10px}
+.answer{padding:0 20px 18px;color:var(--muted);font-size:13px}
+
+.cta{background:linear-gradient(120deg,#102b4b,#07182e);border:1px solid var(--line);border-radius:20px;padding:55px;text-align:center}
+.cta h2{font:700 36px 'Playfair Display',serif;margin-bottom:15px}
+.cta p{color:var(--muted);margin:0 auto 25px;max-width:650px}
+footer{border-top:1px solid var(--line);padding:55px 0 20px;background:#041020}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px;margin-bottom:40px}
+.footer-brand p{color:var(--muted);font-size:13px;margin-top:15px;max-width:300px}
+.footer-col h4{color:var(--gold);font-size:14px;margin-bottom:15px}
+.footer-col a{display:block;color:var(--muted);font-size:12px;margin:9px 0}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:11px;flex-wrap:wrap}
+.back-top{position:fixed;bottom:20px;right:20px;width:43px;height:43px;border-radius:50%;border:1px solid var(--gold);background:var(--gold);color:var(--navy);font-size:20px;font-weight:900;cursor:pointer;display:none;z-index:80}
+
+@media(max-width:900px){
+ .hero-grid,.overview-grid{grid-template-columns:1fr}
+ .hero-card{max-width:550px}
+ .roadmap,.project-grid,.case-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+ section{padding:65px 0}
+ .menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:76px;left:0;width:100%;background:#071a32;padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+ .nav-links.show{display:flex}
+ .hero{padding:65px 0}
+ .roadmap,.project-grid,.case-grid{grid-template-columns:1fr}
+ .cta{padding:35px 20px}
+ .cta h2{font-size:28px}
+}
+@media(max-width:480px){
+ .footer-grid{grid-template-columns:1fr}
+ .hero h1{font-size:40px}
+ .hero-buttons .btn{width:100%}
+ .quick-info{grid-template-columns:1fr 1fr}
+ .module summary{padding:16px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="index.html" class="logo">KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="about.html">About Me</a>
+   <a href="course.html" class="active">Courses</a>
+   <a href="services.html">Services</a>
+   <a href="blogs.html">Blogs</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="container">
+  <div class="breadcrumb">
+   <a href="index.html">Home</a> /
+   <a href="course.html">Courses</a> /
+   SQL & Database Development
+  </div>
+
+  <div class="hero-grid">
+   <div>
+    <div class="course-number">COURSE 03 · DATABASE & DATA MANAGEMENT</div>
+    <h1>SQL & <span>Database</span> Development</h1>
+    <p class="hero-text">
+     Master SQL and learn how to create, manage, retrieve and analyse data
+     from relational databases. Develop practical skills in queries, joins,
+     functions, database design, stored procedures and real-world database applications.
+    </p>
+    <div class="hero-buttons">
+     <a href="#syllabus" class="btn btn-primary">Explore Full Syllabus →</a>
+     <a href="#enquiry" class="btn btn-outline">Enquire About Course</a>
+    </div>
+   </div>
+
+   <div class="hero-card">
+    <div class="sql-icon">SQL</div>
+    <h3>SQL & Database Development</h3>
+    <p>Learn to work with relational databases and transform raw information into meaningful results.</p>
+    <div class="quick-info">
+     <div class="info-item"><strong>Beginner</strong><span>Starting Level</span></div>
+     <div class="info-item"><strong>16 Modules</strong><span>Learning Structure</span></div>
+     <div class="info-item"><strong>Practical</strong><span>Query Exercises</span></div>
+     <div class="info-item"><strong>Projects</strong><span>Database Practice</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- OVERVIEW -->
+<section>
+ <div class="container">
+  <div class="section-tag">COURSE OVERVIEW</div>
+  <h2 class="section-title">Understand Data. Master SQL. Build Database Skills.</h2>
+  <p class="section-desc">
+   SQL (Structured Query Language) is used to communicate with relational
+   database management systems. This course teaches you how to store,
+   retrieve, update, organise and analyse structured data.
+  </p>
+
+  <div class="overview-grid">
+   <div class="content-card">
+    <h3>What will you learn?</h3>
+    <p>Learn SQL commands and database concepts through structured lessons and practical query-writing exercises.</p>
+    <ul class="check-list">
+     <li>Understand databases and relational database concepts.</li>
+     <li>Create databases and tables.</li>
+     <li>Insert, update and delete records.</li>
+     <li>Retrieve data using SELECT statements.</li>
+     <li>Filter, sort and group records.</li>
+     <li>Use SQL operators and built-in functions.</li>
+     <li>Combine tables using different joins.</li>
+     <li>Write subqueries and Common Table Expressions.</li>
+     <li>Understand constraints and relationships.</li>
+     <li>Create views, indexes and stored procedures.</li>
+     <li>Manage transactions and database integrity.</li>
+     <li>Develop practical database solutions.</li>
+    </ul>
+   </div>
+
+   <div class="content-card">
+    <h3>Who should join?</h3>
+    <div class="audience-list">
+     <div class="audience-item">Students who want to learn database technology.</div>
+     <div class="audience-item">Freshers preparing for IT interviews.</div>
+     <div class="audience-item">Aspiring Data Analysts and SQL Developers.</div>
+     <div class="audience-item">Python and backend development learners.</div>
+     <div class="audience-item">Professionals who work with business data.</div>
+    </div>
+    <h3 style="margin-top:25px">Prerequisites</h3>
+    <p>No previous SQL experience is required. Basic computer knowledge and logical thinking are helpful.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ROADMAP -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="section-tag">LEARNING ROADMAP</div>
+  <h2 class="section-title">Your Journey from SQL Beginner to Advanced</h2>
+  <div class="roadmap">
+   <div class="roadmap-card">
+    <div class="num">01</div>
+    <h3>Database Foundation</h3>
+    <p>Understand databases, tables, records, fields, keys and relational database concepts.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">02</div>
+    <h3>SQL Fundamentals</h3>
+    <p>Learn DDL, DML, DQL, filtering, sorting, operators and basic query writing.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">03</div>
+    <h3>SQL Functions</h3>
+    <p>Master string, numeric, date, aggregate, conversion and conditional functions.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">04</div>
+    <h3>Advanced Queries</h3>
+    <p>Learn joins, subqueries, CTEs, set operators and window functions.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">05</div>
+    <h3>Database Development</h3>
+    <p>Work with constraints, views, indexes, procedures, triggers and transactions.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">06</div>
+    <h3>Real-World Projects</h3>
+    <p>Design and query databases for business, education and sales applications.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SYLLABUS -->
+<section id="syllabus">
+ <div class="container">
+  <div class="section-tag">DETAILED CURRICULUM</div>
+  <h2 class="section-title">Complete SQL & Database Syllabus</h2>
+  <p class="section-desc">Open each module to view its concepts and practical exercises.</p>
+
+  <div class="syllabus">
+
+   <details class="module" open>
+    <summary><span class="module-title"><span class="module-number">MODULE 01</span> Introduction to Databases</span></summary>
+    <div class="module-body">
+     <p>Understand how data is stored, organised and managed.</p>
+     <ul>
+      <li>What is data and information?</li>
+      <li>What is a database?</li>
+      <li>Database Management System (DBMS).</li>
+      <li>Relational Database Management System (RDBMS).</li>
+      <li>SQL introduction and applications.</li>
+      <li>Tables, rows, columns and records.</li>
+      <li>Primary keys and foreign keys.</li>
+      <li>Introduction to MySQL and Microsoft SQL Server.</li>
+      <li>Installing and connecting to a database.</li>
+      <li>SQL Server Management Studio (SSMS) overview.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Install or connect to a database server and explore a sample database and its tables.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 02</span> SQL Command Categories</span></summary>
+    <div class="module-body">
+     <p>Understand the major categories of SQL commands.</p>
+     <ul>
+      <li>DDL – Data Definition Language.</li>
+      <li>CREATE statement.</li>
+      <li>ALTER statement.</li>
+      <li>DROP statement.</li>
+      <li>TRUNCATE statement.</li>
+      <li>DML – Data Manipulation Language.</li>
+      <li>INSERT, UPDATE and DELETE.</li>
+      <li>DQL – Data Query Language.</li>
+      <li>SELECT statement.</li>
+      <li>DCL – Data Control Language.</li>
+      <li>GRANT and REVOKE.</li>
+      <li>TCL – Transaction Control Language.</li>
+      <li>COMMIT, ROLLBACK and SAVEPOINT where supported.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Create a database and table, insert records, update data and retrieve information.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 03</span> Database and Table Creation</span></summary>
+    <div class="module-body">
+     <p>Learn to design and create database structures.</p>
+     <ul>
+      <li>CREATE DATABASE.</li>
+      <li>CREATE TABLE.</li>
+      <li>SQL data types.</li>
+      <li>Integer and decimal data types.</li>
+      <li>Character and string data types.</li>
+      <li>Date and time data types.</li>
+      <li>NULL and NOT NULL.</li>
+      <li>ALTER TABLE.</li>
+      <li>Adding, modifying and dropping columns.</li>
+      <li>DROP TABLE and TRUNCATE TABLE.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Create Student, Course and Department tables with appropriate data types.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 04</span> Data Manipulation and Retrieval</span></summary>
+    <div class="module-body">
+     <p>Learn how to insert, update, delete and retrieve table records.</p>
+     <ul>
+      <li>INSERT INTO.</li>
+      <li>Inserting single and multiple rows.</li>
+      <li>INSERT using SELECT.</li>
+      <li>UPDATE statement.</li>
+      <li>DELETE statement.</li>
+      <li>SELECT statement.</li>
+      <li>Selecting specific columns.</li>
+      <li>SELECT DISTINCT.</li>
+      <li>Column aliases using AS.</li>
+      <li>TOP or LIMIT depending on database system.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Insert 20 student records, update selected marks and retrieve student information.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 05</span> SQL Operators and Filtering</span></summary>
+    <div class="module-body">
+     <p>Filter records and build conditions to retrieve specific information.</p>
+     <ul>
+      <li>Arithmetic operators.</li>
+      <li>Comparison operators.</li>
+      <li>Logical operators: AND, OR and NOT.</li>
+      <li>BETWEEN operator.</li>
+      <li>IN and NOT IN.</li>
+      <li>LIKE operator.</li>
+      <li>Wildcards: % and _.</li>
+      <li>IS NULL and IS NOT NULL.</li>
+      <li>WHERE clause.</li>
+      <li>ORDER BY clause.</li>
+      <li>ASC and DESC.</li>
+      <li>Operator precedence.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Retrieve employees whose salary is between two values, filter by department and search names using LIKE.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 06</span> SQL Functions – Complete Coverage</span></summary>
+    <div class="module-body">
+     <p>Learn to transform, calculate and summarise data using built-in functions. Examples vary slightly between database systems.</p>
+
+     <h4>1. String Functions</h4>
+     <ul>
+      <li>UPPER() and LOWER().</li>
+      <li>LEN() / LENGTH().</li>
+      <li>TRIM(), LTRIM() and RTRIM().</li>
+      <li>SUBSTRING() / SUBSTR().</li>
+      <li>LEFT() and RIGHT() where supported.</li>
+      <li>REPLACE().</li>
+      <li>CONCAT().</li>
+      <li>CHARINDEX() / INSTR().</li>
+     </ul>
+
+     <h4>2. Numeric Functions</h4>
+     <ul>
+      <li>ABS().</li>
+      <li>ROUND().</li>
+      <li>CEILING() / CEIL().</li>
+      <li>FLOOR().</li>
+      <li>POWER().</li>
+      <li>SQRT().</li>
+      <li>MOD() or % depending on database.</li>
+     </ul>
+
+     <h4>3. Date and Time Functions</h4>
+     <ul>
+      <li>GETDATE() / CURRENT_TIMESTAMP.</li>
+      <li>YEAR(), MONTH() and DAY() where supported.</li>
+      <li>DATEADD() and DATEDIFF() in SQL Server.</li>
+      <li>DATEPART() in SQL Server.</li>
+      <li>EXTRACT() in supported SQL dialects.</li>
+      <li>DATE_FORMAT() in MySQL.</li>
+     </ul>
+
+     <h4>4. Aggregate Functions</h4>
+     <ul>
+      <li>COUNT().</li>
+      <li>SUM().</li>
+      <li>AVG().</li>
+      <li>MIN().</li>
+      <li>MAX().</li>
+     </ul>
+
+     <h4>5. Conditional and NULL Functions</h4>
+     <ul>
+      <li>CASE WHEN.</li>
+      <li>COALESCE().</li>
+      <li>ISNULL() in SQL Server.</li>
+      <li>IFNULL() in MySQL.</li>
+      <li>NULLIF().</li>
+     </ul>
+
+     <h4>Practical Activity</h4>
+     <p>Calculate employee salary statistics, format names, extract joining years and replace missing values.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 07</span> Aggregate Functions and Grouping</span></summary>
+    <div class="module-body">
+     <p>Summarise records and generate grouped business reports.</p>
+     <ul>
+      <li>Understanding aggregate functions.</li>
+      <li>COUNT(), SUM(), AVG(), MIN() and MAX().</li>
+      <li>GROUP BY clause.</li>
+      <li>Grouping by one column.</li>
+      <li>Grouping by multiple columns.</li>
+      <li>HAVING clause.</li>
+      <li>WHERE vs HAVING.</li>
+      <li>Filtering grouped results.</li>
+      <li>Aggregate functions with NULL values.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Calculate department-wise employee counts, average salaries and total sales by region.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 08</span> SQL Joins</span></summary>
+    <div class="module-body">
+     <p>Combine related records from multiple tables.</p>
+     <ul>
+      <li>Understanding table relationships.</li>
+      <li>INNER JOIN.</li>
+      <li>LEFT JOIN / LEFT OUTER JOIN.</li>
+      <li>RIGHT JOIN / RIGHT OUTER JOIN.</li>
+      <li>FULL OUTER JOIN.</li>
+      <li>CROSS JOIN.</li>
+      <li>SELF JOIN.</li>
+      <li>Joining multiple tables.</li>
+      <li>Join conditions and aliases.</li>
+      <li>Handling unmatched records.</li>
+      <li>JOIN vs subquery: introductory comparison.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Join Employee, Department and Salary tables to prepare a complete employee report.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 09</span> Subqueries and CTEs</span></summary>
+    <div class="module-body">
+     <p>Write queries that use the results of other queries.</p>
+     <ul>
+      <li>Introduction to subqueries.</li>
+      <li>Single-row subqueries.</li>
+      <li>Multiple-row subqueries.</li>
+      <li>Scalar subqueries.</li>
+      <li>Correlated subqueries.</li>
+      <li>EXISTS and NOT EXISTS.</li>
+      <li>IN and ANY / ALL where supported.</li>
+      <li>Subqueries in SELECT, FROM and WHERE.</li>
+      <li>Common Table Expressions (CTEs).</li>
+      <li>Multiple CTEs.</li>
+      <li>Recursive CTE concepts.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Find employees earning above their department average and identify customers who have never placed an order.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 10</span> Set Operators</span></summary>
+    <div class="module-body">
+     <p>Combine the results of multiple SELECT queries.</p>
+     <ul>
+      <li>Understanding set operations.</li>
+      <li>UNION.</li>
+      <li>UNION ALL.</li>
+      <li>INTERSECT.</li>
+      <li>EXCEPT / MINUS depending on database.</li>
+      <li>Column count compatibility.</li>
+      <li>Compatible data types.</li>
+      <li>Column ordering in set operations.</li>
+      <li>Differences between JOIN and UNION.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Combine customer lists from two regions, identify common records and find records exclusive to one list.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 11</span> Constraints and Keys</span></summary>
+    <div class="module-body">
+     <p>Maintain data accuracy and enforce rules at the database level.</p>
+     <ul>
+      <li>NOT NULL constraint.</li>
+      <li>UNIQUE constraint.</li>
+      <li>PRIMARY KEY.</li>
+      <li>FOREIGN KEY.</li>
+      <li>CHECK constraint.</li>
+      <li>DEFAULT constraint.</li>
+      <li>Composite primary keys.</li>
+      <li>Candidate keys and alternate keys.</li>
+      <li>Referential integrity.</li>
+      <li>ON DELETE and ON UPDATE actions.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Design student and course tables with primary keys, foreign keys and validation constraints.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 12</span> Database Design and Normalisation</span></summary>
+    <div class="module-body">
+     <p>Design relational database structures that reduce duplication and maintain consistency.</p>
+     <ul>
+      <li>Database design fundamentals.</li>
+      <li>Entities and attributes.</li>
+      <li>Relationships: one-to-one, one-to-many and many-to-many.</li>
+      <li>Entity Relationship Diagrams (ERD).</li>
+      <li>Functional dependencies.</li>
+      <li>Data redundancy and anomalies.</li>
+      <li>First Normal Form (1NF).</li>
+      <li>Second Normal Form (2NF).</li>
+      <li>Third Normal Form (3NF).</li>
+      <li>Introduction to BCNF.</li>
+      <li>Denormalisation concepts.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Transform a poorly structured student registration table into a relational database design.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 13</span> Views, Indexes and Sequences</span></summary>
+    <div class="module-body">
+     <p>Learn database objects that help organise access and improve query performance.</p>
+     <ul>
+      <li>What is a view?</li>
+      <li>CREATE VIEW.</li>
+      <li>ALTER and DROP VIEW where supported.</li>
+      <li>Simple and complex views.</li>
+      <li>Indexed views: introductory concept.</li>
+      <li>What is an index?</li>
+      <li>Clustered and nonclustered indexes in SQL Server.</li>
+      <li>Unique and composite indexes.</li>
+      <li>Index trade-offs.</li>
+      <li>Execution plan introduction.</li>
+      <li>Sequences and identity / auto-increment columns.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Create a view for employee reporting and compare query plans before and after adding an appropriate index.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 14</span> Stored Procedures, Functions and Triggers</span></summary>
+    <div class="module-body">
+     <p>Develop reusable database-side logic.</p>
+     <ul>
+      <li>Stored procedure concepts.</li>
+      <li>CREATE PROCEDURE.</li>
+      <li>Input and output parameters.</li>
+      <li>Executing stored procedures.</li>
+      <li>User-defined functions.</li>
+      <li>Scalar and table-valued functions in SQL Server.</li>
+      <li>Stored procedures vs functions.</li>
+      <li>Triggers and their purpose.</li>
+      <li>AFTER and INSTEAD OF triggers in SQL Server.</li>
+      <li>Audit and validation use cases.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Create a procedure to add an employee and an audit mechanism to record changes.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 15</span> Transactions and Performance</span></summary>
+    <div class="module-body">
+     <p>Understand reliable data operations and query performance.</p>
+     <ul>
+      <li>Transaction fundamentals.</li>
+      <li>BEGIN TRANSACTION.</li>
+      <li>COMMIT and ROLLBACK.</li>
+      <li>SAVEPOINT where supported.</li>
+      <li>ACID properties.</li>
+      <li>Isolation levels.</li>
+      <li>Locks and blocking concepts.</li>
+      <li>Deadlock concepts.</li>
+      <li>Query execution plans.</li>
+      <li>Index selection and query optimisation.</li>
+      <li>Basic SQL performance best practices.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Simulate a bank transfer transaction and ensure both account updates succeed or roll back together.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 16</span> Advanced SQL and Industry Practice</span></summary>
+    <div class="module-body">
+     <p>Use advanced SQL techniques for reporting and analytical tasks.</p>
+     <ul>
+      <li>CASE expressions in reporting.</li>
+      <li>Window functions.</li>
+      <li>ROW_NUMBER().</li>
+      <li>RANK() and DENSE_RANK().</li>
+      <li>LEAD() and LAG().</li>
+      <li>PARTITION BY and ORDER BY.</li>
+      <li>Running totals and moving averages.</li>
+      <li>Conditional aggregation.</li>
+      <li>Pivoting and unpivoting data.</li>
+      <li>Temporary tables and table variables in SQL Server.</li>
+      <li>Common data cleaning queries.</li>
+      <li>SQL interview problem solving.</li>
+     </ul>
+     <h4>Final Practical Activity</h4>
+     <p>Build an advanced sales report with rankings, monthly comparisons and running totals.</p>
+    </div>
+   </details>
+
+  </div>
+ </div>
+</section>
+
+<!-- SQL EXAMPLES -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="section-tag">LEARN SQL BY WRITING QUERIES</div>
+  <h2 class="section-title">Practical SQL Examples</h2>
+  <p class="section-desc">Understand how common SQL operations work using a simple employee table.</p>
+
+  <div class="code-box">
+   <div class="code-head">01 · Create an Employee Table</div>
+   <pre><code>CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(100),
+    Department VARCHAR(50),
+    Salary DECIMAL(10,2),
+    City VARCHAR(50)
+);</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong>
+    CREATE TABLE creates a database table. EmployeeID is the primary key,
+    and the remaining columns store employee information.
+   </div>
+  </div>
+
+  <div class="code-box">
+   <div class="code-head">02 · Insert Records</div>
+   <pre><code>INSERT INTO Employees
+(EmployeeID, EmployeeName, Department, Salary, City)
+VALUES
+(1, 'Ravi', 'IT', 45000, 'Hyderabad'),
+(2, 'Priya', 'HR', 40000, 'Bangalore'),
+(3, 'Arjun', 'IT', 55000, 'Hyderabad'),
+(4, 'Sneha', 'Finance', 50000, 'Chennai');</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong>
+    INSERT INTO adds new records. Multiple rows can be inserted using
+    one statement in SQL Server and many other relational databases.
+   </div>
+  </div>
+
+  <div class="code-box">
+   <div class="code-head">03 · Filter Employee Records</div>
+   <pre><code>SELECT EmployeeName, Department, Salary
+FROM Employees
+WHERE Salary > 40000
+ORDER BY Salary DESC;</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong>
+    WHERE filters employees earning more than 40,000.
+    ORDER BY sorts the result from highest to lowest salary.
+   </div>
+  </div>
+
+  <div class="code-box">
+   <div class="code-head">04 · Department-wise Salary Analysis</div>
+   <pre><code>SELECT
+    Department,
+    COUNT(*) AS TotalEmployees,
+    AVG(Salary) AS AverageSalary,
+    SUM(Salary) AS TotalSalary
+FROM Employees
+GROUP BY Department
+HAVING COUNT(*) >= 1;</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong>
+    GROUP BY creates one group for each department.
+    COUNT, AVG and SUM calculate useful department-level metrics.
+   </div>
+  </div>
+
+  <div class="code-box">
+   <div class="code-head">05 · Rank Employees by Salary</div>
+   <pre><code>SELECT
+    EmployeeName,
+    Department,
+    Salary,
+    DENSE_RANK() OVER(
+        PARTITION BY Department
+        ORDER BY Salary DESC
+    ) AS SalaryRank
+FROM Employees;</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong>
+    DENSE_RANK assigns salary ranks within each department.
+    PARTITION BY restarts the ranking for every department.
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section>
+ <div class="container">
+  <div class="section-tag">PROJECT-BASED LEARNING</div>
+  <h2 class="section-title">Real-World SQL Projects</h2>
+  <p class="section-desc">Practise SQL using business-oriented database scenarios.</p>
+
+  <div class="project-grid">
+   <div class="project-card">
+    <div class="project-icon">🎓</div>
+    <h3>1. Student Management Database</h3>
+    <p>Manage student records, courses, departments, marks and academic performance.</p>
+    <span>LEVEL: BEGINNER</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">🏦</div>
+    <h3>2. Banking Database</h3>
+    <p>Manage accounts, transactions, balances and customer information using relational tables.</p>
+    <span>LEVEL: INTERMEDIATE</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">🛒</div>
+    <h3>3. E-Commerce Database</h3>
+    <p>Build product, customer, order and payment tables and generate sales reports.</p>
+    <span>LEVEL: ADVANCED</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">🏥</div>
+    <h3>4. Hospital Management Database</h3>
+    <p>Manage patients, doctors, appointments, prescriptions and billing records.</p>
+    <span>LEVEL: ADVANCED</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">📦</div>
+    <h3>5. Inventory Management Database</h3>
+    <p>Track products, suppliers, stock movements, purchase orders and inventory levels.</p>
+    <span>LEVEL: INTERMEDIATE</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">📊</div>
+    <h3>6. Sales Analytics Database</h3>
+    <p>Analyse revenue, products, customers, regions and monthly business performance.</p>
+    <span>LEVEL: ADVANCED</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- LEARNING OUTCOMES -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="section-tag">LEARNING OUTCOMES</div>
+  <h2 class="section-title">What Will You Be Able to Do?</h2>
+  <div class="overview-grid">
+   <div class="content-card">
+    <h3>Technical Skills</h3>
+    <ul class="check-list">
+     <li>Create and manage relational databases.</li>
+     <li>Write SQL queries to retrieve and manipulate data.</li>
+     <li>Use SQL functions and aggregate calculations.</li>
+     <li>Join multiple tables.</li>
+     <li>Write subqueries and CTEs.</li>
+     <li>Design tables and relationships.</li>
+     <li>Apply constraints and normalisation concepts.</li>
+     <li>Develop views and stored procedures.</li>
+     <li>Use transactions and window functions.</li>
+     <li>Understand SQL query performance.</li>
+    </ul>
+   </div>
+   <div class="content-card">
+    <h3>Professional Skills</h3>
+    <ul class="check-list">
+     <li>Translate business requirements into SQL queries.</li>
+     <li>Retrieve data for reporting and analysis.</li>
+     <li>Identify data quality issues.</li>
+     <li>Understand relational database design.</li>
+     <li>Debug SQL syntax and logic errors.</li>
+     <li>Prepare for SQL technical interviews.</li>
+     <li>Build a portfolio of database projects.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CAREER -->
+<section>
+ <div class="container">
+  <div class="section-tag">CAREER OPPORTUNITIES</div>
+  <h2 class="section-title">Where Can SQL Take You?</h2>
+  <p class="section-desc">SQL is used across analytics, software development, database administration and business intelligence.</p>
+
+  <div class="table-wrap">
+   <table class="career-table">
+    <thead>
+     <tr>
+      <th>Career Role</th>
+      <th>Additional Skills</th>
+      <th>Typical Responsibilities</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td>SQL Developer</td>
+      <td>Database design, procedures, performance tuning</td>
+      <td>Write and maintain database queries and objects.</td>
+     </tr>
+     <tr>
+      <td>Data Analyst</td>
+      <td>Excel, Power BI, Python, statistics</td>
+      <td>Analyse data and prepare business reports.</td>
+     </tr>
+     <tr>
+      <td>Database Administrator</td>
+      <td>Backup, recovery, security, monitoring</td>
+      <td>Maintain database availability and reliability.</td>
+     </tr>
+     <tr>
+      <td>BI Developer</td>
+      <td>Power BI, data modelling, ETL</td>
+      <td>Build data models and business dashboards.</td>
+     </tr>
+     <tr>
+      <td>Backend Developer</td>
+      <td>Python, Java, APIs, ORM frameworks</td>
+      <td>Connect applications with databases.</td>
+     </tr>
+     <tr>
+      <td>Data Engineer</td>
+      <td>Python, ETL, cloud, Spark</td>
+      <td>Build and maintain data pipelines.</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+  <p style="color:var(--muted);font-size:12px;margin-top:12px">
+   Note: SQL knowledge is one part of these career paths. Job readiness also depends on additional tools, experience and project work.
+  </p>
+ </div>
+</section>
+
+<!-- INTERVIEW QUESTIONS -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="section-tag">INTERVIEW PREPARATION</div>
+  <h2 class="section-title">SQL Interview Questions & Answers</h2>
+  <p class="section-desc">Practise these important questions to build a strong foundation for SQL interviews.</p>
+
+  <div class="interview-list">
+
+   <details class="interview-item">
+    <summary>What is SQL?</summary>
+    <div class="answer">SQL stands for Structured Query Language. It is used to define, retrieve, manipulate and manage data in relational database systems.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between DBMS and RDBMS?</summary>
+    <div class="answer">DBMS is a general term for database management systems. RDBMS stores data in related tables and supports relational concepts such as keys and constraints.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What are the categories of SQL commands?</summary>
+    <div class="answer">Common categories are DDL, DML, DQL, DCL and TCL. They cover defining structures, manipulating data, querying data, controlling permissions and managing transactions.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a primary key?</summary>
+    <div class="answer">A primary key uniquely identifies each row in a table. It cannot contain NULL values and must be unique.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a foreign key?</summary>
+    <div class="answer">A foreign key is a column or set of columns that references a key in another or the same table. It helps enforce referential integrity.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between DELETE, TRUNCATE and DROP?</summary>
+    <div class="answer">DELETE removes selected rows and can use a WHERE condition. TRUNCATE removes all rows while retaining the table structure. DROP removes the database object itself. Transaction and identity behaviour vary by database system.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between WHERE and HAVING?</summary>
+    <div class="answer">WHERE filters rows before grouping. HAVING filters groups after GROUP BY has formed them.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between UNION and UNION ALL?</summary>
+    <div class="answer">UNION combines query results and removes duplicate rows. UNION ALL combines results while retaining duplicates.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is an INNER JOIN?</summary>
+    <div class="answer">INNER JOIN returns rows where the join condition matches in both tables.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a LEFT JOIN?</summary>
+    <div class="answer">LEFT JOIN returns all rows from the left table and matching rows from the right table. Unmatched right-side columns contain NULL values.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a self join?</summary>
+    <div class="answer">A self join joins a table to itself. It is useful for hierarchical relationships such as employees and their managers.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a subquery?</summary>
+    <div class="answer">A subquery is a query nested inside another SQL statement. Its result is used by the outer query.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a correlated subquery?</summary>
+    <div class="answer">A correlated subquery references columns from the outer query and is logically evaluated in relation to each outer row.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a CTE?</summary>
+    <div class="answer">A Common Table Expression is a named temporary result set defined using WITH and available to the statement that follows it.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is database normalisation?</summary>
+    <div class="answer">Normalisation organises relational data to reduce unnecessary duplication and prevent update, insertion and deletion anomalies.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What are the ACID properties?</summary>
+    <div class="answer">Atomicity, Consistency, Isolation and Durability are properties that help ensure reliable database transactions.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is an index?</summary>
+    <div class="answer">An index is a database structure that can speed up data retrieval. It also requires storage and can add overhead to data modification operations.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a view?</summary>
+    <div class="answer">A view is a database object that presents the result of a stored SELECT query as a virtual table.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a stored procedure?</summary>
+    <div class="answer">A stored procedure is a named collection of SQL statements stored in the database and executed when called.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a trigger?</summary>
+    <div class="answer">A trigger is database code that automatically executes in response to specified events, such as data modification operations.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between RANK and DENSE_RANK?</summary>
+    <div class="answer">Both assign ranks based on ordering. RANK leaves gaps after ties, whereas DENSE_RANK assigns consecutive rank values without gaps.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between ROW_NUMBER and RANK?</summary>
+    <div class="answer">ROW_NUMBER assigns a unique sequential number to each row. RANK gives the same rank to tied values and leaves gaps after ties.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a transaction?</summary>
+    <div class="answer">A transaction is a logical unit of database work. It can be committed to make changes permanent or rolled back to undo uncommitted changes.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between COUNT(*) and COUNT(column)?</summary>
+    <div class="answer">COUNT(*) counts rows. COUNT(column) counts non-NULL values in that column.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between COALESCE and ISNULL?</summary>
+    <div class="answer">COALESCE is a SQL-standard expression that returns the first non-NULL expression. ISNULL is a SQL Server-specific function that accepts two arguments and has different type-handling rules.</div>
+   </details>
+
+  </div>
+ </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section>
+ <div class="container">
+  <div class="section-tag">INDUSTRY-STYLE CASE STUDIES</div>
+  <h2 class="section-title">Solve Business Problems Using SQL</h2>
+
+  <div class="case-grid">
+   <div class="case-card">
+    <h3>Case Study 01: Employee Analysis</h3>
+    <p><strong>Problem:</strong> Management wants to identify high-performing departments and salary differences.</p>
+    <p><strong>Solution:</strong> Join employee and department tables and calculate department-level metrics.</p>
+    <p><strong>Concepts:</strong> Joins, aggregate functions, GROUP BY and window functions.</p>
+   </div>
+   <div class="case-card">
+    <h3>Case Study 02: Retail Sales Analysis</h3>
+    <p><strong>Problem:</strong> A retail business needs to understand monthly revenue and top-selling products.</p>
+    <p><strong>Solution:</strong> Analyse order, product and customer tables to create business reports.</p>
+    <p><strong>Concepts:</strong> Joins, date functions, CTEs and ranking functions.</p>
+   </div>
+   <div class="case-card">
+    <h3>Case Study 03: Student Performance</h3>
+    <p><strong>Problem:</strong> A college wants to identify student performance across departments.</p>
+    <p><strong>Solution:</strong> Combine student, course and marks tables to calculate averages and rankings.</p>
+    <p><strong>Concepts:</strong> Joins, CASE, GROUP BY and DENSE_RANK.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CAPSTONE -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="content-card">
+   <div class="section-tag">FINAL CAPSTONE PROJECT</div>
+   <h2 class="section-title">Build an E-Commerce Database System</h2>
+   <p>Design a relational database and use SQL to manage an online shopping business.</p>
+
+   <div class="overview-grid">
+    <div>
+     <h3>Database Tables</h3>
+     <ul class="check-list">
+      <li>Customers.</li>
+      <li>Products.</li>
+      <li>Categories.</li>
+      <li>Orders.</li>
+      <li>Order Details.</li>
+      <li>Payments.</li>
+      <li>Shipping.</li>
+     </ul>
+    </div>
+    <div>
+     <h3>Project Requirements</h3>
+     <ul class="check-list">
+      <li>Create relational tables.</li>
+      <li>Define primary and foreign keys.</li>
+      <li>Insert sample business records.</li>
+      <li>Retrieve customer order history.</li>
+      <li>Calculate monthly sales.</li>
+      <li>Identify top-selling products.</li>
+      <li>Rank customers by spending.</li>
+      <li>Build reusable reporting queries.</li>
+     </ul>
+    </div>
+   </div>
+
+   <div class="code-box">
+    <div class="code-head">Suggested Database Structure</div>
+    <pre><code>ecommerce_database/
+│
+├── database/
+│   ├── create_tables.sql
+│   ├── insert_data.sql
+│   └── constraints.sql
+│
+├── queries/
+│   ├── basic_queries.sql
+│   ├── joins.sql
+│   ├── subqueries.sql
+│   ├── functions.sql
+│   └── window_functions.sql
+│
+├── reports/
+│   ├── sales_analysis.sql
+│   ├── customer_analysis.sql
+│   └── product_analysis.sql
+│
+└── documentation/
+    └── database_design.md</code></pre>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<section id="enquiry">
+ <div class="container">
+  <div class="cta">
+   <div class="section-tag">TAKE THE NEXT STEP</div>
+   <h2>Ready to Master <span class="gold">SQL?</span></h2>
+   <p>
+    Learn to work confidently with databases, write advanced SQL queries
+    and solve practical business problems through hands-on training.
+   </p>
+   <a href="contact.html" class="btn btn-primary">Enquire About This Course →</a>
+  </div>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-brand">
+    <a href="index.html" class="logo">KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></a>
+    <p>Empowering learners with practical IT knowledge, professional skills and project-based learning.</p>
+    <p class="gold" style="font-weight:800;letter-spacing:2px">LEARN. BUILD. GROW.</p>
+   </div>
+
+   <div class="footer-col">
+    <h4>Quick Links</h4>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="course.html">All Courses</a>
+    <a href="services.html">Services</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Related Courses</h4>
+    <a href="python-programming.html">Python Programming</a>
+    <a href="advanced-python-oop.html">Advanced Python & OOP</a>
+    <a href="advanced-excel.html">Advanced Excel</a>
+    <a href="power-bi.html">Power BI</a>
+    <a href="python-data-analytics.html">Python Data Analytics</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Get in Touch</h4>
+    <a href="contact.html">Course Enquiry</a>
+    <a href="contact.html">Training Support</a>
+    <a href="contact.html">Career Guidance</a>
+    <a href="https://kesineninaveen.in">Website</a>
+   </div>
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+   <span>Designed for Learning. Built for Growth.</span>
+  </div>
+ </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+ navLinks.classList.toggle("show");
+ menuBtn.textContent=navLinks.classList.contains("show")?"✕":"☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.classList.remove("show");
+  menuBtn.textContent="☰";
+ });
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const backTop=document.getElementById("backTop");
+
+window.addEventListener("scroll",()=>{
+ backTop.style.display=window.scrollY>400?"block":"none";
+});
+
+backTop.addEventListener("click",()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

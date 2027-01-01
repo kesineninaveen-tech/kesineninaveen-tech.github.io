@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Python Backend Development with Flask, FastAPI, REST APIs, SQL databases, authentication and real-world projects.">
+<title>Python Backend Development | KN Tech Institute</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#06172e;--navy2:#0a2341;--navy3:#102b4b;
+ --gold:#dcb765;--gold2:#f2d58f;--white:#f7f8fb;
+ --muted:#bac7d8;--line:rgba(220,183,101,.25);
+ --cyan:#5dc9e8;--green:#65d6a4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.container{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:1000;background:rgba(6,23,46,.96);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:22px;font-weight:800;color:var(--gold)}
+.logo span{display:block;font-size:10px;letter-spacing:3px;color:var(--muted)}
+.nav-links{display:flex;gap:23px;align-items:center}
+.nav-links a{font-size:13px;color:var(--muted);font-weight:600}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 12px;border-radius:8px;font-size:20px}
+.hero{padding:85px 0 75px;background:radial-gradient(circle at 85% 20%,rgba(93,201,232,.10),transparent 28%),radial-gradient(circle at 10% 80%,rgba(220,183,101,.12),transparent 30%),linear-gradient(135deg,var(--navy),var(--navy2));border-bottom:1px solid var(--line)}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:25px}
+.breadcrumb a{color:var(--gold)}
+.eyebrow{display:inline-block;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:17px}
+h1,h2,h3{line-height:1.2}
+h1{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,68px);max-width:850px;margin-bottom:22px}
+h1 span{color:var(--gold)}
+.hero-desc{max-width:760px;color:var(--muted);font-size:17px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:13px 22px;border-radius:8px;font-weight:800;font-size:13px;transition:.25s}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-3px)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:rgba(220,183,101,.1)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:48px}
+.stat{padding:20px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px}
+.stat strong{display:block;font-size:24px;color:var(--gold)}
+.stat small{color:var(--muted);font-size:12px}
+section{padding:75px 0}
+.section-tag{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,43px);margin-bottom:18px}
+.section-desc{color:var(--muted);max-width:760px;margin-bottom:35px}
+.alt{background:var(--navy2)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+.panel{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:15px;padding:27px}
+.panel h3{font-size:20px;color:var(--gold);margin-bottom:15px}
+.check-list{list-style:none}
+.check-list li{padding:9px 0;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.06)}
+.check-list li::before{content:"✓";color:var(--gold);font-weight:800;margin-right:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:23px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card .number{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:2px}
+.card h3{font-size:18px;margin:12px 0;color:var(--white)}
+.card p{font-size:13px;color:var(--muted)}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.roadmap-item{padding:20px;border-left:3px solid var(--gold);background:rgba(255,255,255,.035);border-radius:0 10px 10px 0}
+.roadmap-item strong{display:block;color:var(--gold);margin-bottom:7px}
+.roadmap-item p{font-size:12px;color:var(--muted)}
+.module{margin-bottom:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.025)}
+.module summary{cursor:pointer;padding:17px 20px;list-style:none;display:flex;justify-content:space-between;gap:15px;font-weight:700;font-size:14px}
+.module summary::-webkit-details-marker{display:none}
+.module summary::after{content:"+";color:var(--gold);font-size:20px}
+.module[open] summary::after{content:"−"}
+.module summary span{color:var(--gold);margin-right:10px}
+.module-content{padding:0 20px 20px;color:var(--muted);font-size:13px}
+.module-content ul{padding-left:20px;margin-top:10px}
+.module-content li{margin:6px 0}
+.codebox{background:#030d1c;border:1px solid rgba(93,201,232,.2);border-radius:10px;padding:20px;margin:18px 0;overflow-x:auto}
+.codebox small{display:block;color:var(--cyan);margin-bottom:10px;font-weight:800}
+pre{color:#d8e8f5;font-size:12px;line-height:1.8;white-space:pre}
+.project-card{border-top:3px solid var(--gold)}
+.project-card h3{color:var(--gold)}
+.pill{display:inline-block;border:1px solid var(--line);color:var(--gold);border-radius:20px;padding:4px 10px;font-size:10px;margin:5px 4px 0 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:14px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--gold);background:rgba(220,183,101,.06)}
+td{color:var(--muted)}
+.qa{margin-bottom:12px}
+.qa summary{color:var(--white)}
+.qa p{padding-top:12px}
+.cta{background:linear-gradient(120deg,#102b4b,#183b5d);border:1px solid var(--line);border-radius:18px;padding:45px;text-align:center}
+.cta h2{font-family:'Playfair Display',serif;font-size:35px;margin-bottom:15px}
+.cta p{color:var(--muted);max-width:650px;margin:0 auto 25px}
+footer{padding:55px 0 20px;background:#030e1e;border-top:1px solid var(--line)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+footer h3{color:var(--gold);font-size:15px;margin-bottom:16px}
+footer p,footer a{color:var(--muted);font-size:12px}
+footer a{display:block;margin:8px 0}
+footer a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px;gap:15px;flex-wrap:wrap}
+.top-btn{position:fixed;bottom:22px;right:22px;background:var(--gold);color:var(--navy);border:0;border-radius:50%;width:42px;height:42px;font-size:19px;cursor:pointer;display:none}
+@media(max-width:950px){
+ .nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:var(--navy2);padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+ .nav-links.open{display:flex}.menu-btn{display:block}
+ .cards{grid-template-columns:repeat(2,1fr)}.roadmap{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .hero{padding:55px 0}section{padding:55px 0}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid-2,.cards{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr}
+ .cta{padding:30px 20px}.cta h2{font-size:28px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:400px){.footer-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:14px}}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a class="logo" href="index.html">KN TECH <span>LEARN. BUILD. GROW.</span></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="about.html">About Me</a>
+   <a href="course.html" class="active">Courses</a>
+   <a href="services.html">Services</a>
+   <a href="blogs.html">Blogs</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+ </div>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="container">
+  <div class="breadcrumb">
+   <a href="index.html">Home</a> / <a href="course.html">Courses</a> / Python Backend Development
+  </div>
+  <div class="eyebrow">Course 18 · Software Development Track</div>
+  <h1>Python Backend <span>Development</span></h1>
+  <p class="hero-desc">
+   Learn to build the engine behind modern applications. Master Python,
+   Flask, FastAPI, REST APIs, databases, authentication and deployment
+   through practical backend development projects.
+  </p>
+  <div class="hero-actions">
+   <a href="contact.html" class="btn btn-gold">Enquire About This Course →</a>
+   <a href="#syllabus" class="btn btn-outline">Explore Complete Syllabus</a>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong>16</strong><small>Learning Modules</small></div>
+   <div class="stat"><strong>6+</strong><small>Practical Projects</small></div>
+   <div class="stat"><strong>Flask + FastAPI</strong><small>Frameworks</small></div>
+   <div class="stat"><strong>Beginner</strong><small>Starting Level</small></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">Course Overview</div>
+  <h2 class="section-title">Build the technology behind applications.</h2>
+  <p class="section-desc">
+   Backend development focuses on server-side logic, data processing,
+   authentication, APIs and database communication. This course teaches
+   you how to build reliable backend services using Python.
+  </p>
+  <div class="grid-2">
+   <div class="panel">
+    <h3>What is Backend Development?</h3>
+    <p style="color:var(--muted);font-size:14px">
+     Imagine an online shopping website. The frontend displays products,
+     while the backend manages users, orders, payments, business rules
+     and database operations.
+    </p>
+    <div class="codebox">
+     <small>HOW AN APPLICATION WORKS</small>
+     <pre>Frontend / Browser
+       ↓ HTTP Request
+Backend / Python API
+       ↓ Business Logic
+Database
+       ↓ Query Result
+Backend / API Response
+       ↓
+Frontend Displays Result</pre>
+    </div>
+   </div>
+   <div class="panel">
+    <h3>Who Should Learn This?</h3>
+    <ul class="check-list">
+     <li>Python beginners with basic programming knowledge</li>
+     <li>Students and fresh graduates</li>
+     <li>Aspiring Python developers</li>
+     <li>Frontend developers learning server-side development</li>
+     <li>IT professionals upgrading their skills</li>
+     <li>Developers interested in API development</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="section-tag">Learning Journey</div>
+  <h2 class="section-title">Your path to backend development</h2>
+  <p class="section-desc">Progress from Python fundamentals to designing and deploying complete backend applications.</p>
+  <div class="roadmap">
+   <div class="roadmap-item"><strong>01 · Python Foundation</strong><p>Programming, functions, OOP, modules and error handling.</p></div>
+   <div class="roadmap-item"><strong>02 · Web Backend</strong><p>HTTP, Flask, FastAPI, routing and REST API concepts.</p></div>
+   <div class="roadmap-item"><strong>03 · Data & Security</strong><p>SQL, ORM, authentication, validation and application security.</p></div>
+   <div class="roadmap-item"><strong>04 · Production Skills</strong><p>Testing, documentation, deployment and monitoring.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="syllabus">
+ <div class="container">
+  <div class="section-tag">Complete Curriculum</div>
+  <h2 class="section-title">16 Detailed Learning Modules</h2>
+  <p class="section-desc">Expand each module to explore its topics and practical examples.</p>
+
+  <details class="module">
+   <summary><span>MODULE 01</span> Python Programming Foundation</summary>
+   <div class="module-content">
+    <ul>
+     <li>Python introduction and installation</li>
+     <li>Variables, data types and type conversion</li>
+     <li>Operators and expressions</li>
+     <li>Conditional statements and loops</li>
+     <li>Strings, lists, tuples, sets and dictionaries</li>
+     <li>Functions, arguments and return values</li>
+     <li>Modules and packages</li>
+     <li>File handling and exception handling</li>
+    </ul>
+    <div class="codebox">
+     <small>PYTHON FUNCTION EXAMPLE</small>
+     <pre>def calculate_total(price, quantity):
+    total = price * quantity
+    return total
+
+amount = calculate_total(500, 3)
+print("Total:", amount)</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 02</span> Object-Oriented Programming</summary>
+   <div class="module-content">
+    <ul>
+     <li>Classes and objects</li>
+     <li>Constructors and instance attributes</li>
+     <li>Instance, class and static methods</li>
+     <li>Encapsulation and abstraction</li>
+     <li>Inheritance and polymorphism</li>
+     <li>Method overriding</li>
+     <li>Special methods and properties</li>
+     <li>Reusable application design</li>
+    </ul>
+    <div class="codebox">
+     <small>OOP EXAMPLE</small>
+     <pre>class Student:
+    def __init__(self, name, course):
+        self.name = name
+        self.course = course
+
+    def display(self):
+        return f"{self.name} - {self.course}"
+
+student = Student("Ravi", "Python")
+print(student.display())</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 03</span> Web and HTTP Fundamentals</summary>
+   <div class="module-content">
+    <ul>
+     <li>Client-server architecture</li>
+     <li>Browser, server and request-response cycle</li>
+     <li>HTTP and HTTPS</li>
+     <li>HTTP methods: GET, POST, PUT, PATCH and DELETE</li>
+     <li>Status codes: 200, 201, 400, 401, 403, 404 and 500</li>
+     <li>Headers, query parameters and request body</li>
+     <li>Cookies and sessions</li>
+     <li>JSON request and response format</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 04</span> Flask Framework Fundamentals</summary>
+   <div class="module-content">
+    <ul>
+     <li>Introduction to Flask</li>
+     <li>Virtual environments and package installation</li>
+     <li>Creating a Flask application</li>
+     <li>Routing and URL parameters</li>
+     <li>HTTP methods in Flask</li>
+     <li>Request and response objects</li>
+     <li>JSON responses</li>
+     <li>Application configuration</li>
+     <li>Debugging and development server</li>
+    </ul>
+    <div class="codebox">
+     <small>FIRST FLASK APPLICATION</small>
+     <pre>from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return jsonify({
+        "message": "Welcome to Python Backend"
+    })
+
+if __name__ == "__main__":
+    app.run(debug=True)</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 05</span> Flask REST API Development</summary>
+   <div class="module-content">
+    <ul>
+     <li>REST architectural principles</li>
+     <li>Designing resource-based endpoints</li>
+     <li>GET and POST endpoints</li>
+     <li>PUT, PATCH and DELETE operations</li>
+     <li>Reading JSON request bodies</li>
+     <li>Input validation and error responses</li>
+     <li>API status codes</li>
+     <li>API testing with Postman</li>
+     <li>Organising API routes using Blueprints</li>
+    </ul>
+    <div class="codebox">
+     <small>FLASK JSON API EXAMPLE</small>
+     <pre>from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+@app.route("/api/students", methods=["POST"])
+def create_student():
+    data = request.get_json()
+
+    if not data or not data.get("name"):
+        return jsonify({
+            "error": "Student name is required"
+        }), 400
+
+    return jsonify({
+        "message": "Student created",
+        "student": data
+    }), 201</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 06</span> FastAPI Framework</summary>
+   <div class="module-content">
+    <ul>
+     <li>Introduction to FastAPI</li>
+     <li>ASGI and asynchronous application concepts</li>
+     <li>Creating a FastAPI application</li>
+     <li>Path and query parameters</li>
+     <li>Request body and response models</li>
+     <li>Automatic API documentation</li>
+     <li>Data validation using Pydantic</li>
+     <li>Dependency injection fundamentals</li>
+     <li>Handling errors and exceptions</li>
+    </ul>
+    <div class="codebox">
+     <small>FASTAPI EXAMPLE</small>
+     <pre>from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Student(BaseModel):
+    name: str
+    age: int
+
+@app.get("/")
+def home():
+    return {"message": "Backend API Running"}
+
+@app.post("/students")
+def create_student(student: Student):
+    return {
+        "message": "Student received",
+        "data": student
+    }</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 07</span> SQL Database Integration</summary>
+   <div class="module-content">
+    <ul>
+     <li>Relational database concepts</li>
+     <li>Database, table, row and column</li>
+     <li>Primary keys and foreign keys</li>
+     <li>SQL CRUD operations</li>
+     <li>Filtering and sorting data</li>
+     <li>Joins and aggregate functions</li>
+     <li>Connecting Python with SQLite and MySQL</li>
+     <li>Parameterized queries</li>
+     <li>Database transactions and commits</li>
+    </ul>
+    <div class="codebox">
+     <small>SQLITE CONNECTION EXAMPLE</small>
+     <pre>import sqlite3
+
+connection = sqlite3.connect("app.db")
+cursor = connection.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
+)
+""")
+
+connection.commit()
+connection.close()</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 08</span> SQLAlchemy and ORM</summary>
+   <div class="module-content">
+    <ul>
+     <li>What is an ORM?</li>
+     <li>SQLAlchemy introduction</li>
+     <li>Database engine and sessions</li>
+     <li>Declarative model definitions</li>
+     <li>Mapping Python classes to tables</li>
+     <li>Insert, retrieve, update and delete records</li>
+     <li>Relationships between models</li>
+     <li>One-to-many and many-to-many relationships</li>
+     <li>Transaction management</li>
+     <li>Database migrations with Alembic</li>
+    </ul>
+    <div class="codebox">
+     <small>SQLALCHEMY MODEL EXAMPLE</small>
+     <pre>from sqlalchemy import create_engine, String
+from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import Mapped, mapped_column
+
+class Base(DeclarativeBase):
+    pass
+
+class Student(Base):
+    __tablename__ = "students"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(100))
+
+engine = create_engine("sqlite:///students.db")
+Base.metadata.create_all(engine)</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 09</span> Authentication and Authorisation</summary>
+   <div class="module-content">
+    <ul>
+     <li>Authentication versus authorisation</li>
+     <li>User registration and login workflows</li>
+     <li>Password hashing and verification</li>
+     <li>Session-based authentication</li>
+     <li>Token-based authentication</li>
+     <li>JSON Web Tokens (JWT) fundamentals</li>
+     <li>Access tokens and expiration</li>
+     <li>Role-based access control</li>
+     <li>Protected API routes</li>
+     <li>Logout and token revocation concepts</li>
+    </ul>
+    <p>Passwords must be stored as secure password hashes, never as plain text. Authentication examples should use established security libraries.</p>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 10</span> Pydantic and Data Validation</summary>
+   <div class="module-content">
+    <ul>
+     <li>Why backend validation is necessary</li>
+     <li>Defining Pydantic models</li>
+     <li>Required and optional fields</li>
+     <li>Field types and constraints</li>
+     <li>Nested request models</li>
+     <li>Custom validation concepts</li>
+     <li>Response models</li>
+     <li>Validation error handling</li>
+     <li>Separating input and output schemas</li>
+    </ul>
+    <div class="codebox">
+     <small>PYDANTIC MODEL EXAMPLE</small>
+     <pre>from pydantic import BaseModel, Field
+
+class Product(BaseModel):
+    name: str
+    price: float = Field(gt=0)
+    quantity: int = Field(ge=0)
+
+item = Product(
+    name="Keyboard",
+    price=1200,
+    quantity=10
+)
+
+print(item.model_dump())</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 11</span> Backend Architecture and Project Structure</summary>
+   <div class="module-content">
+    <ul>
+     <li>Single-file versus modular applications</li>
+     <li>Routes, services and repositories</li>
+     <li>Model and schema separation</li>
+     <li>Configuration management</li>
+     <li>Environment variables and .env files</li>
+     <li>Application factories</li>
+     <li>Separation of business logic</li>
+     <li>Dependency management</li>
+     <li>Reusable utilities and error handlers</li>
+    </ul>
+    <div class="codebox">
+     <small>RECOMMENDED PROJECT STRUCTURE</small>
+     <pre>backend_project/
+│
+├── app/
+│   ├── __init__.py
+│   ├── routes/
+│   ├── models/
+│   ├── schemas/
+│   ├── services/
+│   ├── database/
+│   └── utils/
+│
+├── tests/
+├── .env
+├── requirements.txt
+├── config.py
+└── run.py</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 12</span> API Testing and Documentation</summary>
+   <div class="module-content">
+    <ul>
+     <li>Introduction to Postman</li>
+     <li>Sending GET, POST, PUT and DELETE requests</li>
+     <li>Request headers and body</li>
+     <li>Testing authentication endpoints</li>
+     <li>Understanding response codes</li>
+     <li>API test collections</li>
+     <li>Swagger UI and OpenAPI</li>
+     <li>FastAPI automatic documentation</li>
+     <li>Writing API usage documentation</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 13</span> Security and Error Handling</summary>
+   <div class="module-content">
+    <ul>
+     <li>Input validation and sanitisation</li>
+     <li>SQL injection prevention</li>
+     <li>Cross-site scripting awareness</li>
+     <li>Cross-Site Request Forgery fundamentals</li>
+     <li>CORS configuration</li>
+     <li>Secure password handling</li>
+     <li>Secret management</li>
+     <li>Rate limiting concepts</li>
+     <li>Safe exception handling</li>
+     <li>Logging and audit trails</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 14</span> Asynchronous Programming and Background Tasks</summary>
+   <div class="module-content">
+    <ul>
+     <li>Synchronous versus asynchronous execution</li>
+     <li>async and await syntax</li>
+     <li>Event loop fundamentals</li>
+     <li>Async endpoints in FastAPI</li>
+     <li>Async database access concepts</li>
+     <li>Background task execution</li>
+     <li>Scheduling and job processing concepts</li>
+     <li>Introduction to task queues such as Celery</li>
+     <li>Understanding when asynchronous code is useful</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 15</span> Testing, Deployment and Production Basics</summary>
+   <div class="module-content">
+    <ul>
+     <li>Unit testing fundamentals</li>
+     <li>Testing APIs with pytest</li>
+     <li>Testing Flask and FastAPI applications</li>
+     <li>Environment-specific configuration</li>
+     <li>Requirements and dependency files</li>
+     <li>Production application servers</li>
+     <li>Docker fundamentals</li>
+     <li>Deploying backend applications</li>
+     <li>Database configuration in deployment</li>
+     <li>Logs, monitoring and error investigation</li>
+    </ul>
+    <div class="codebox">
+     <small>PYTEST EXAMPLE</small>
+     <pre>def add(a, b):
+    return a + b
+
+def test_add():
+    assert add(5, 3) == 8</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 16</span> Final Backend Application Project</summary>
+   <div class="module-content">
+    <ul>
+     <li>Analyse application requirements</li>
+     <li>Design API endpoints</li>
+     <li>Plan relational database tables</li>
+     <li>Build backend routes and services</li>
+     <li>Implement authentication</li>
+     <li>Integrate the database using ORM</li>
+     <li>Validate user input</li>
+     <li>Test API functionality</li>
+     <li>Document endpoints</li>
+     <li>Deploy the application</li>
+    </ul>
+   </div>
+  </details>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="section-tag">Practical Learning</div>
+  <h2 class="section-title">Projects you will build</h2>
+  <p class="section-desc">Develop backend applications that demonstrate your ability to work with APIs, databases and business logic.</p>
+  <div class="cards">
+   <div class="card project-card">
+    <div class="number">PROJECT 01</div>
+    <h3>Student Management API</h3>
+    <p>Create APIs to add, retrieve, update and delete student records.</p>
+    <span class="pill">Python</span><span class="pill">Flask</span><span class="pill">SQLite</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 02</div>
+    <h3>Authentication System</h3>
+    <p>Build registration and login endpoints with password hashing and protected routes.</p>
+    <span class="pill">FastAPI</span><span class="pill">JWT</span><span class="pill">Security</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 03</div>
+    <h3>Online Shopping API</h3>
+    <p>Manage products, customers, shopping carts and order records.</p>
+    <span class="pill">REST API</span><span class="pill">SQL</span><span class="pill">ORM</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 04</div>
+    <h3>Employee Management Backend</h3>
+    <p>Develop employee, department and role management APIs.</p>
+    <span class="pill">Flask</span><span class="pill">MySQL</span><span class="pill">RBAC</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 05</div>
+    <h3>Expense Tracker API</h3>
+    <p>Store expenses, categorise transactions and calculate monthly totals.</p>
+    <span class="pill">FastAPI</span><span class="pill">Pydantic</span><span class="pill">SQL</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 06</div>
+    <h3>Support Ticket System</h3>
+    <p>Build ticket creation, status updates, assignment and comment APIs.</p>
+    <span class="pill">Python</span><span class="pill">REST</span><span class="pill">Database</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">Learning Outcomes</div>
+  <h2 class="section-title">What will you be able to do?</h2>
+  <div class="grid-2">
+   <div class="panel">
+    <h3>Technical Skills</h3>
+    <ul class="check-list">
+     <li>Write structured Python applications</li>
+     <li>Build backend applications with Flask</li>
+     <li>Create REST APIs with Flask and FastAPI</li>
+     <li>Connect applications to SQL databases</li>
+     <li>Use SQLAlchemy ORM</li>
+     <li>Implement authentication workflows</li>
+     <li>Validate requests and responses</li>
+     <li>Test and document APIs</li>
+     <li>Deploy backend applications</li>
+    </ul>
+   </div>
+   <div class="panel">
+    <h3>Professional Skills</h3>
+    <ul class="check-list">
+     <li>Understand client-server communication</li>
+     <li>Design resource-based API endpoints</li>
+     <li>Organise maintainable backend projects</li>
+     <li>Debug server-side errors</li>
+     <li>Work with database relationships</li>
+     <li>Understand application security</li>
+     <li>Collaborate using Git</li>
+     <li>Prepare backend project portfolios</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="section-tag">Career Opportunities</div>
+  <h2 class="section-title">Career paths after learning</h2>
+  <p class="section-desc">Career readiness depends on your Python fundamentals, project quality, problem-solving ability and employer requirements.</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Job Role</th><th>Typical Responsibilities</th><th>Important Skills</th></tr></thead>
+    <tbody>
+     <tr><td>Junior Python Developer</td><td>Develop Python modules and application features</td><td>Python, OOP, SQL</td></tr>
+     <tr><td>Python Backend Developer</td><td>Build server-side application functionality</td><td>Flask, FastAPI, databases</td></tr>
+     <tr><td>API Developer</td><td>Design and maintain REST APIs</td><td>HTTP, REST, JSON, testing</td></tr>
+     <tr><td>Software Developer</td><td>Build and maintain software applications</td><td>Python, Git, databases</td></tr>
+     <tr><td>Backend Application Developer</td><td>Implement business logic and data workflows</td><td>Python, ORM, authentication</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">Interview Preparation</div>
+  <h2 class="section-title">25 Important Backend Interview Questions</h2>
+  <p class="section-desc">Click each question to reveal a beginner-friendly answer.</p>
+
+  <details class="module qa"><summary>1. What is backend development?</summary><div class="module-content"><p>Backend development involves creating the server-side logic, APIs, database operations and application services that support a website or application.</p></div></details>
+  <details class="module qa"><summary>2. What is Python?</summary><div class="module-content"><p>Python is a high-level, general-purpose programming language known for readable syntax and a large ecosystem of libraries.</p></div></details>
+  <details class="module qa"><summary>3. What is Flask?</summary><div class="module-content"><p>Flask is a lightweight Python web framework used to build web applications and APIs.</p></div></details>
+  <details class="module qa"><summary>4. What is FastAPI?</summary><div class="module-content"><p>FastAPI is a Python framework for building APIs. It supports type-based validation, asynchronous endpoints and automatic OpenAPI documentation.</p></div></details>
+  <details class="module qa"><summary>5. What is the difference between Flask and FastAPI?</summary><div class="module-content"><p>Flask is a lightweight WSGI framework with a flexible extension ecosystem. FastAPI is an ASGI-oriented framework with integrated type-based validation and API documentation. The choice depends on application requirements.</p></div></details>
+  <details class="module qa"><summary>6. What is an API?</summary><div class="module-content"><p>An API is an interface that allows different software systems to communicate using defined requests, responses and rules.</p></div></details>
+  <details class="module qa"><summary>7. What is a REST API?</summary><div class="module-content"><p>A REST API exposes resources through URLs and commonly uses HTTP methods such as GET, POST, PUT, PATCH and DELETE.</p></div></details>
+  <details class="module qa"><summary>8. What is the difference between GET and POST?</summary><div class="module-content"><p>GET is generally used to retrieve data. POST is generally used to submit data and create or trigger a resource or operation.</p></div></details>
+  <details class="module qa"><summary>9. What is JSON?</summary><div class="module-content"><p>JSON is a lightweight text format for representing structured data using objects, arrays and primitive values.</p></div></details>
+  <details class="module qa"><summary>10. What is a status code?</summary><div class="module-content"><p>An HTTP status code indicates the result of a request. For example, 200 means success, 201 means created, 404 means not found and 500 indicates a server error.</p></div></details>
+  <details class="module qa"><summary>11. What is a database?</summary><div class="module-content"><p>A database is an organised system for storing and retrieving information. Backend applications use databases to persist application data.</p></div></details>
+  <details class="module qa"><summary>12. What is an ORM?</summary><div class="module-content"><p>An Object-Relational Mapper connects programming-language objects to relational database structures. SQLAlchemy is a popular Python ORM.</p></div></details>
+  <details class="module qa"><summary>13. What is SQLAlchemy?</summary><div class="module-content"><p>SQLAlchemy is a Python SQL toolkit and ORM used to work with relational databases using SQL expressions and Python models.</p></div></details>
+  <details class="module qa"><summary>14. What is a primary key?</summary><div class="module-content"><p>A primary key uniquely identifies each row in a database table. It must be unique and cannot be NULL.</p></div></details>
+  <details class="module qa"><summary>15. What is a foreign key?</summary><div class="module-content"><p>A foreign key is a column or group of columns that references a key in another table, helping establish relationships between records.</p></div></details>
+  <details class="module qa"><summary>16. What is JWT?</summary><div class="module-content"><p>JSON Web Token is a compact token format commonly used to carry signed claims between systems, including in token-based authentication workflows.</p></div></details>
+  <details class="module qa"><summary>17. What is password hashing?</summary><div class="module-content"><p>Password hashing converts a password into a one-way hash using a password-hashing algorithm. Applications verify the password against the stored hash instead of storing plain text passwords.</p></div></details>
+  <details class="module qa"><summary>18. What is CORS?</summary><div class="module-content"><p>Cross-Origin Resource Sharing is a browser security mechanism that controls whether a webpage from one origin can access resources from another origin.</p></div></details>
+  <details class="module qa"><summary>19. What is middleware?</summary><div class="module-content"><p>Middleware is code that runs as part of a request-response processing pipeline. It can perform tasks such as logging, authentication checks and request processing.</p></div></details>
+  <details class="module qa"><summary>20. What is dependency injection?</summary><div class="module-content"><p>Dependency injection is a design technique where required services or resources are supplied to a component rather than created directly inside it.</p></div></details>
+  <details class="module qa"><summary>21. What is synchronous programming?</summary><div class="module-content"><p>Synchronous code generally executes one operation at a time, waiting for the current operation to finish before proceeding.</p></div></details>
+  <details class="module qa"><summary>22. What is asynchronous programming?</summary><div class="module-content"><p>Asynchronous programming allows suitable operations, especially I/O operations, to yield control while waiting so other work can proceed.</p></div></details>
+  <details class="module qa"><summary>23. What is the purpose of environment variables?</summary><div class="module-content"><p>Environment variables store configuration outside application source code, such as database URLs and secret configuration values.</p></div></details>
+  <details class="module qa"><summary>24. What is unit testing?</summary><div class="module-content"><p>Unit testing checks small individual units of code, such as functions or methods, to confirm that they behave as expected.</p></div></details>
+  <details class="module qa"><summary>25. What is the difference between authentication and authorisation?</summary><div class="module-content"><p>Authentication verifies who a user is. Authorisation determines what that authenticated user is allowed to access or perform.</p></div></details>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="section-tag">Real-World Practice</div>
+  <h2 class="section-title">Three Practical Case Studies</h2>
+  <div class="cards">
+   <div class="card">
+    <div class="number">CASE STUDY 01</div>
+    <h3>College Student Portal</h3>
+    <p><strong style="color:var(--gold)">Problem:</strong> A college wants to manage student information digitally.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Solution:</strong> Build APIs for student registration, course records and profile management.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Skills:</strong> Flask, SQLAlchemy and MySQL.</p>
+   </div>
+   <div class="card">
+    <div class="number">CASE STUDY 02</div>
+    <h3>Online Shopping Backend</h3>
+    <p><strong style="color:var(--gold)">Problem:</strong> An online store needs to manage products and orders.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Solution:</strong> Create APIs for products, customers, carts and orders with suitable database relationships.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Skills:</strong> FastAPI, SQL and authentication.</p>
+   </div>
+   <div class="card">
+    <div class="number">CASE STUDY 03</div>
+    <h3>Employee Leave Management</h3>
+    <p><strong style="color:var(--gold)">Problem:</strong> An organisation needs a digital leave request workflow.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Solution:</strong> Develop employee login, leave requests, approvals and status tracking APIs.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Skills:</strong> Python, REST API, RBAC and database design.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">Final Capstone</div>
+  <h2 class="section-title">Build a complete backend application</h2>
+  <p class="section-desc">Develop an application that demonstrates your ability to design APIs, manage data and implement secure business logic.</p>
+  <div class="grid-2">
+   <div class="panel">
+    <h3>Project Requirements</h3>
+    <ul class="check-list">
+     <li>User registration and login</li>
+     <li>Secure password hashing</li>
+     <li>Role-based permissions</li>
+     <li>REST API endpoints</li>
+     <li>SQL database integration</li>
+     <li>CRUD operations</li>
+     <li>Request validation</li>
+     <li>API error handling</li>
+     <li>Automated tests</li>
+     <li>API documentation and deployment</li>
+    </ul>
+   </div>
+   <div class="panel">
+    <h3>Suggested Project Structure</h3>
+    <div class="codebox">
+     <pre>backend_project/
+│
+├── app/
+│   ├── __init__.py
+│   ├── routes/
+│   │   ├── auth.py
+│   │   └── students.py
+│   ├── models/
+│   ├── schemas/
+│   ├── services/
+│   ├── database/
+│   └── utils/
+│
+├── tests/
+├── .env
+├── requirements.txt
+├── config.py
+└── run.py</pre>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="cta">
+   <div class="section-tag">Start Your Learning Journey</div>
+   <h2>Ready to Build Backend Applications?</h2>
+   <p>Learn Python backend development through structured lessons, practical API development and real-world application projects.</p>
+   <a href="contact.html" class="btn btn-gold">Contact KN Tech Institute →</a>
+   <a href="course.html" class="btn btn-outline">Explore All Courses</a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <h3>KN TECH INSTITUTE</h3>
+    <p>Practical IT training and career development. Learn technology through structured lessons, real-world examples and hands-on projects.</p>
+    <p style="color:var(--gold);margin-top:15px;font-weight:800;letter-spacing:2px">LEARN. BUILD. SHARE.</p>
+   </div>
+   <div>
+    <h3>Quick Links</h3>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="course.html">All Courses</a>
+    <a href="services.html">Services</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+   </div>
+   <div>
+    <h3>Learning Areas</h3>
+    <a href="python-programming.html">Python Programming</a>
+    <a href="sql-database-development.html">SQL Development</a>
+    <a href="power-bi.html">Power BI</a>
+    <a href="python-data-analytics.html">Data Analytics</a>
+    <a href="frontend-development.html">Frontend Development</a>
+    <a href="cybersecurity.html">Cybersecurity</a>
+   </div>
+   <div>
+    <h3>Start Learning</h3>
+    <p>Have questions about the course or learning path?</p>
+    <a href="contact.html" style="color:var(--gold);margin-top:15px">Send an Enquiry →</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> KN Tech Institute. All Rights Reserved.</span>
+   <span>Designed for Learning · Built for Growth</span>
+  </div>
+ </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+ navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+ link.addEventListener("click", () => {
+  navLinks.classList.remove("open");
+ });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+ topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+});
+
+topBtn.addEventListener("click", () => {
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

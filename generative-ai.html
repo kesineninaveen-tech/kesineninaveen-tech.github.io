@@ -1,0 +1,1121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Generative AI, Large Language Models, Transformers, Prompt Engineering, RAG, Vector Databases and AI Application Development with KN Tech.">
+<title>Generative AI Course | KN Tech</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#06172e;
+  --navy2:#0a2341;
+  --navy3:#102b4b;
+  --gold:#dcb765;
+  --gold2:#f2d58f;
+  --white:#f7f8fb;
+  --muted:#bac7d8;
+  --line:rgba(220,183,101,.28);
+  --cyan:#5dc9e8;
+  --panel:rgba(255,255,255,.045);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+.section{padding:85px 0}
+.section-label{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.2;margin-bottom:16px}
+.section-intro{color:var(--muted);max-width:760px;margin-bottom:35px}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+
+header{position:sticky;top:0;z-index:1000;background:rgba(6,23,46,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.navbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.05rem}
+.logo-mark{width:43px;height:43px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:1.2rem;border-radius:12px}
+.logo small{display:block;color:var(--muted);font-size:.65rem;letter-spacing:1px}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:.86rem;color:var(--muted);transition:.25s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-cta{padding:10px 17px;border:1px solid var(--gold);color:var(--gold)!important;border-radius:7px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--white);padding:8px 12px;border-radius:6px;cursor:pointer;font-size:1.2rem}
+
+.hero{position:relative;overflow:hidden;padding:90px 0 80px;background:radial-gradient(circle at 80% 20%,rgba(93,201,232,.12),transparent 28%),radial-gradient(circle at 15% 80%,rgba(220,183,101,.12),transparent 30%),linear-gradient(130deg,#06172e,#0a2341 65%,#102b4b);border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:45px 45px;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.breadcrumb{color:var(--muted);font-size:.82rem;margin-bottom:25px}
+.breadcrumb a{color:var(--gold)}
+.course-tag{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:30px;color:var(--gold2);font-size:.75rem;font-weight:700;letter-spacing:1px;margin-bottom:20px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5rem);line-height:1.08;margin-bottom:22px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:750px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:7px;font-weight:700;transition:.25s;border:1px solid var(--gold)}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{color:var(--gold);background:transparent}
+.btn-outline:hover{background:rgba(220,183,101,.1)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:35px;margin-top:45px;padding-top:25px;border-top:1px solid var(--line)}
+.stat strong{display:block;color:var(--gold);font-size:1.45rem}
+.stat span{font-size:.8rem;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:24px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card-icon{font-size:1.65rem;margin-bottom:13px}
+.card h3{font-size:1.05rem;margin-bottom:9px}
+.card p{color:var(--muted);font-size:.88rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+.highlight-box{padding:27px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,rgba(220,183,101,.09),rgba(93,201,232,.04))}
+.highlight-box h3{color:var(--gold);margin-bottom:13px}
+.check-list{list-style:none;display:grid;gap:11px}
+.check-list li{color:var(--muted);padding-left:25px;position:relative}
+.check-list li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.roadmap-item{border:1px solid var(--line);border-radius:10px;padding:19px;background:var(--panel)}
+.roadmap-item span{font-size:.72rem;color:var(--gold);font-weight:800;letter-spacing:1px}
+.roadmap-item h3{font-size:.98rem;margin:7px 0}
+.roadmap-item p{font-size:.8rem;color:var(--muted)}
+
+.module{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:rgba(255,255,255,.035);overflow:hidden}
+.module summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;justify-content:space-between;gap:15px;align-items:center;font-weight:700}
+.module summary::-webkit-details-marker{display:none}
+.module summary:after{content:"+";color:var(--gold);font-size:1.4rem}
+.module[open] summary:after{content:"−"}
+.module summary:hover{color:var(--gold)}
+.module-content{padding:0 22px 22px;color:var(--muted);font-size:.9rem}
+.module-content ul{padding-left:20px;margin:10px 0}
+.module-content li{margin:5px 0}
+.module-content h4{color:var(--gold);margin-top:13px}
+.code-example{background:#020c19;border:1px solid rgba(93,201,232,.2);border-radius:9px;padding:17px;margin-top:12px;overflow-x:auto}
+.code-example pre{color:#b9e9f5;font-family:Consolas,monospace;font-size:.82rem;white-space:pre}
+
+.project-card{display:flex;flex-direction:column;min-height:220px}
+.project-card .level{color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:1px;margin-bottom:9px}
+.project-card p{margin-bottom:14px}
+.project-card ul{padding-left:18px;color:var(--muted);font-size:.83rem}
+.project-card li{margin:4px 0}
+
+.outcome-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.outcome{display:flex;gap:12px;align-items:flex-start;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.outcome span{color:var(--gold);font-size:1.1rem}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:15px;text-align:left;border-bottom:1px solid var(--line);font-size:.87rem}
+th{background:rgba(220,183,101,.1);color:var(--gold)}
+td{color:var(--muted)}
+tr:last-child td{border-bottom:none}
+
+.faq details{border:1px solid var(--line);border-radius:9px;margin-bottom:10px;background:var(--panel)}
+.faq summary{cursor:pointer;padding:16px 18px;font-weight:700}
+.faq summary:hover{color:var(--gold)}
+.faq details p{padding:0 18px 17px;color:var(--muted);font-size:.88rem}
+
+.cta{padding:55px 30px;text-align:center;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 50% 0%,rgba(220,183,101,.14),transparent 60%),var(--navy2)}
+.cta h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);margin-bottom:13px}
+.cta p{color:var(--muted);max-width:650px;margin:0 auto 25px}
+
+footer{background:#030e1e;border-top:1px solid var(--line);padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+.footer-brand p{color:var(--muted);font-size:.86rem;margin-top:15px;max-width:290px}
+.footer-col h4{color:var(--gold);margin-bottom:14px}
+.footer-col a{display:block;color:var(--muted);font-size:.84rem;margin:8px 0}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:.78rem}
+.back-top{position:fixed;right:22px;bottom:22px;z-index:100;width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;background:var(--navy2);color:var(--gold);cursor:pointer;display:none;font-size:1.2rem}
+.back-top.show{display:block}
+
+@media(max-width:950px){
+.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--navy2);padding:22px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+.nav-links.open{display:flex}
+.menu-btn{display:block}
+.grid{grid-template-columns:repeat(2,1fr)}
+.roadmap{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+.section{padding:60px 0}
+.hero{padding:65px 0}
+.grid,.two-col,.outcome-list{grid-template-columns:1fr}
+.roadmap{grid-template-columns:1fr 1fr}
+.hero-stats{gap:20px}
+.footer-grid{grid-template-columns:1fr 1fr}
+.card{padding:20px}
+}
+@media(max-width:420px){
+.roadmap,.footer-grid{grid-template-columns:1fr}
+.hero h1{font-size:2.65rem}
+.hero-actions .btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">KN</span>
+      <span>KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="course.html" class="active">Courses</a>
+      <a href="services.html">Services</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <a href="course.html">Courses</a> / Generative AI
+      </div>
+
+      <span class="course-tag">COURSE 11 · ARTIFICIAL INTELLIGENCE</span>
+
+      <h1>Explore the Future of <span>Generative AI.</span></h1>
+
+      <p>
+        Learn how modern AI systems generate text, images, code and other
+        content. Understand Large Language Models, Transformers, embeddings,
+        Retrieval-Augmented Generation, vector databases and AI agents.
+        Build practical AI-powered applications using Python and APIs.
+      </p>
+
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-primary">Enquire About This Course →</a>
+        <a href="#syllabus" class="btn btn-outline">Explore Complete Syllabus</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><strong>16</strong><span>Learning Modules</span></div>
+        <div class="stat"><strong>6+</strong><span>Practical Projects</span></div>
+        <div class="stat"><strong>25</strong><span>Interview Questions</span></div>
+        <div class="stat"><strong>Python</strong><span>AI Application Development</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">01 · COURSE OVERVIEW</div>
+    <h2 class="section-title">What is <span class="gold">Generative AI?</span></h2>
+    <p class="section-intro">
+      Generative AI is a category of artificial intelligence that creates
+      new content such as text, images, audio, video and computer code by
+      learning patterns from data.
+    </p>
+
+    <div class="two-col">
+      <div>
+        <h3 style="margin-bottom:15px">Understand it with a simple example</h3>
+        <p class="muted" style="margin-bottom:15px">
+          Imagine you have a digital assistant. You ask it to explain SQL joins,
+          write Python code, summarise a document or create a professional email.
+        </p>
+        <p class="muted" style="margin-bottom:15px">
+          A Generative AI model processes your request and generates a response
+          based on patterns learned during training and the context provided
+          in your conversation.
+        </p>
+        <p class="muted">
+          Instead of only identifying or classifying existing information,
+          generative systems can produce new outputs based on learned patterns.
+        </p>
+      </div>
+
+      <div class="highlight-box">
+        <h3>Major Generative AI Applications</h3>
+        <ul class="check-list">
+          <li><strong>Text Generation:</strong> Articles, summaries and emails.</li>
+          <li><strong>Code Generation:</strong> Programming assistance and debugging.</li>
+          <li><strong>Image Generation:</strong> Creating images from descriptions.</li>
+          <li><strong>Audio Generation:</strong> Speech and audio content.</li>
+          <li><strong>Video Generation:</strong> Creating video content.</li>
+          <li><strong>AI Assistants:</strong> Conversational applications.</li>
+          <li><strong>Knowledge Systems:</strong> Answering questions from documents.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI CONCEPTS -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">02 · UNDERSTANDING THE AI ECOSYSTEM</div>
+    <h2 class="section-title">Important AI <span class="gold">Concepts</span></h2>
+    <p class="section-intro">Understand how the different technologies connect to build modern AI applications.</p>
+
+    <div class="grid">
+      <div class="card"><div class="card-icon">🧠</div><h3>Artificial Intelligence</h3><p>The broader field of building systems that perform tasks associated with intelligent behaviour.</p></div>
+      <div class="card"><div class="card-icon">📈</div><h3>Machine Learning</h3><p>Algorithms learn patterns from data to make predictions or decisions.</p></div>
+      <div class="card"><div class="card-icon">🕸️</div><h3>Deep Learning</h3><p>Neural networks with multiple layers learn complex patterns and representations.</p></div>
+      <div class="card"><div class="card-icon">✨</div><h3>Generative AI</h3><p>Models generate new content such as text, images, audio and code.</p></div>
+      <div class="card"><div class="card-icon">💬</div><h3>Large Language Models</h3><p>Models trained on large-scale text data to process and generate language.</p></div>
+      <div class="card"><div class="card-icon">🔗</div><h3>AI Agents</h3><p>Systems that use models, tools and workflows to perform multi-step tasks.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO SHOULD LEARN -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">03 · WHO SHOULD LEARN</div>
+    <h2 class="section-title">Who Can Learn <span class="gold">Generative AI?</span></h2>
+    <p class="section-intro">Generative AI has applications across technology, education, business and creative work.</p>
+
+    <div class="grid">
+      <div class="card"><div class="card-icon">🎓</div><h3>Students & Freshers</h3><p>Understand modern AI technologies and develop practical application-building skills.</p></div>
+      <div class="card"><div class="card-icon">👨‍🏫</div><h3>Teachers & Trainers</h3><p>Explore AI-assisted teaching material, learning assistants and educational workflows.</p></div>
+      <div class="card"><div class="card-icon">💻</div><h3>Developers</h3><p>Integrate LLMs and AI services into Python and web applications.</p></div>
+      <div class="card"><div class="card-icon">📊</div><h3>Data Professionals</h3><p>Learn how LLMs can support data workflows, document analysis and knowledge retrieval.</p></div>
+      <div class="card"><div class="card-icon">🏢</div><h3>Business Professionals</h3><p>Explore AI-powered automation and information-processing solutions.</p></div>
+      <div class="card"><div class="card-icon">🚀</div><h3>Entrepreneurs</h3><p>Understand how to prototype AI products and intelligent business applications.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREREQUISITES -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="section-label">04 · PREREQUISITES</div>
+        <h2 class="section-title">What Should You <span class="gold">Know First?</span></h2>
+        <p class="section-intro">The introductory concepts can be understood without programming. Building practical applications requires additional technical skills.</p>
+        <ul class="check-list">
+          <li>Basic computer and internet knowledge.</li>
+          <li>Logical and analytical thinking.</li>
+          <li>Basic understanding of AI concepts.</li>
+          <li>Python fundamentals recommended for coding modules.</li>
+          <li>Basic JSON and API understanding is helpful.</li>
+          <li>Interest in experimenting with AI tools.</li>
+        </ul>
+      </div>
+
+      <div class="highlight-box">
+        <h3>Tools and Technologies</h3>
+        <ul class="check-list">
+          <li>Python and Jupyter Notebook.</li>
+          <li>LLM APIs and model interfaces.</li>
+          <li>Hugging Face ecosystem.</li>
+          <li>Transformers concepts.</li>
+          <li>LangChain or comparable orchestration tools.</li>
+          <li>Vector database concepts.</li>
+          <li>Streamlit and FastAPI.</li>
+          <li>Git and environment management.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">05 · LEARNING ROADMAP</div>
+    <h2 class="section-title">Your Generative AI <span class="gold">Journey</span></h2>
+    <p class="section-intro">Progress from AI fundamentals to building practical LLM-powered applications.</p>
+
+    <div class="roadmap">
+      <div class="roadmap-item"><span>PHASE 01</span><h3>AI Foundations</h3><p>AI, ML, deep learning, neural networks and LLM fundamentals.</p></div>
+      <div class="roadmap-item"><span>PHASE 02</span><h3>LLM Technology</h3><p>Tokens, embeddings, Transformers, context and model behaviour.</p></div>
+      <div class="roadmap-item"><span>PHASE 03</span><h3>AI Engineering</h3><p>Prompting, APIs, RAG, vector databases and agents.</p></div>
+      <div class="roadmap-item"><span>PHASE 04</span><h3>AI Applications</h3><p>Build, evaluate and deploy practical AI-powered applications.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SYLLABUS -->
+<section class="section" id="syllabus" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">06 · COMPLETE CURRICULUM</div>
+    <h2 class="section-title">Detailed Generative AI <span class="gold">Syllabus</span></h2>
+    <p class="section-intro">Open each module to understand the concepts, technologies and practical activities.</p>
+
+    <details class="module">
+      <summary>Module 01 – Introduction to Artificial Intelligence</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Definition and history of Artificial Intelligence.</li>
+          <li>AI evolution and modern applications.</li>
+          <li>AI vs Machine Learning vs Deep Learning.</li>
+          <li>Generative AI vs traditional predictive AI.</li>
+          <li>Discriminative and generative modelling concepts.</li>
+          <li>Types of AI applications.</li>
+          <li>Text, image, audio and video generation.</li>
+          <li>AI use cases in education, healthcare, finance and business.</li>
+          <li>Responsible AI and ethical considerations.</li>
+          <li>Limitations of current AI systems.</li>
+        </ul>
+        <h4>Practical Activity</h4>
+        <p>Identify common AI applications and classify them by the type of task they perform.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 02 – Machine Learning and Deep Learning Foundations</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Machine learning fundamentals.</li>
+          <li>Supervised and unsupervised learning.</li>
+          <li>Neural network introduction.</li>
+          <li>Neurons, weights and biases.</li>
+          <li>Activation functions.</li>
+          <li>Forward propagation.</li>
+          <li>Loss functions and optimisation.</li>
+          <li>Backpropagation concepts.</li>
+          <li>Training, validation and testing.</li>
+          <li>Deep learning architectures overview.</li>
+          <li>Why deep learning supports modern generative models.</li>
+        </ul>
+        <h4>Practical Activity</h4>
+        <p>Understand a simple neural network and identify the role of its input, hidden and output layers.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 03 – Understanding Generative AI Models</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>What makes a model generative?</li>
+          <li>Training data and learned representations.</li>
+          <li>Probability-based generation.</li>
+          <li>Autoregressive language generation.</li>
+          <li>Introduction to Variational Autoencoders.</li>
+          <li>Generative Adversarial Networks.</li>
+          <li>Diffusion model fundamentals.</li>
+          <li>Text-to-text generation.</li>
+          <li>Text-to-image generation.</li>
+          <li>Multimodal generation.</li>
+        </ul>
+        <h4>Important Understanding</h4>
+        <p>Different generative tasks use different model architectures. A language model, image diffusion model and audio generation system do not all operate in the same way.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 04 – Large Language Models (LLMs)</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>What is a Large Language Model?</li>
+          <li>How LLMs are trained at a high level.</li>
+          <li>Pre-training and fine-tuning.</li>
+          <li>Instruction tuning.</li>
+          <li>Next-token prediction.</li>
+          <li>Parameters and model size.</li>
+          <li>Open-weight and hosted models.</li>
+          <li>Context windows.</li>
+          <li>Inference and generation.</li>
+          <li>Model limitations and hallucinations.</li>
+          <li>Understanding model families and capabilities.</li>
+        </ul>
+        <h4>Practical Activity</h4>
+        <p>Compare responses from different language models using the same question and evaluate clarity, correctness and usefulness.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 05 – Tokens, Tokenisation and Embeddings</summary>
+      <div class="module-content">
+        <h4>Tokenisation</h4>
+        <ul>
+          <li>What is a token?</li>
+          <li>Words, subwords and token IDs.</li>
+          <li>Tokenisation methods.</li>
+          <li>Why token counts matter.</li>
+          <li>Input and output token usage.</li>
+          <li>Context window limitations.</li>
+        </ul>
+        <h4>Embeddings</h4>
+        <ul>
+          <li>What is a vector representation?</li>
+          <li>Text embeddings.</li>
+          <li>Semantic similarity.</li>
+          <li>Cosine similarity.</li>
+          <li>Embedding dimensions.</li>
+          <li>Document and query embeddings.</li>
+          <li>Embedding models and use cases.</li>
+        </ul>
+        <div class="code-example"><pre>from sklearn.metrics.pairwise import cosine_similarity
+import numpy as np
+
+vector_a = np.array([[0.2, 0.5, 0.8]])
+vector_b = np.array([[0.3, 0.4, 0.9]])
+
+similarity = cosine_similarity(vector_a, vector_b)
+
+print("Similarity:", similarity[0][0])</pre></div>
+        <p>This example compares numerical vectors. Real semantic search applications obtain embeddings from an embedding model.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 06 – Transformer Architecture</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Evolution from recurrent neural networks to Transformers.</li>
+          <li>Encoder and decoder concepts.</li>
+          <li>Self-attention mechanism.</li>
+          <li>Query, Key and Value vectors.</li>
+          <li>Scaled dot-product attention.</li>
+          <li>Multi-head attention.</li>
+          <li>Positional information.</li>
+          <li>Feed-forward layers.</li>
+          <li>Residual connections and normalisation.</li>
+          <li>Decoder-only Transformer models.</li>
+          <li>Why Transformers scale effectively.</li>
+        </ul>
+        <div class="highlight-box" style="margin-top:15px">
+          <h3>Understand Attention Simply</h3>
+          <p class="muted">When processing a sentence, attention helps a model determine which other tokens are relevant to the token it is currently processing. This helps capture relationships between words and their context.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 07 – Prompt Engineering Fundamentals</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>What is prompt engineering?</li>
+          <li>Writing clear instructions.</li>
+          <li>Providing context and constraints.</li>
+          <li>Role and task prompting.</li>
+          <li>Zero-shot prompting.</li>
+          <li>Few-shot prompting.</li>
+          <li>Step-by-step reasoning requests.</li>
+          <li>Output formatting instructions.</li>
+          <li>Structured JSON responses.</li>
+          <li>Prompt templates.</li>
+          <li>Iterative prompt refinement.</li>
+          <li>Prompt testing and evaluation.</li>
+        </ul>
+        <div class="code-example"><pre>prompt = """
+You are a Python programming tutor.
+
+Task:
+Explain Python functions.
+
+Audience:
+A complete beginner.
+
+Requirements:
+1. Use simple English.
+2. Explain the definition.
+3. Show syntax.
+4. Provide two examples.
+5. Give one practice question.
+"""</pre></div>
+        <h4>Practical Activity</h4>
+        <p>Create prompts for education, coding, business writing and data analysis tasks.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 08 – Working with LLM APIs Using Python</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Introduction to API-based language models.</li>
+          <li>API keys and authentication.</li>
+          <li>HTTP requests and responses.</li>
+          <li>JSON request structures.</li>
+          <li>System and user messages.</li>
+          <li>Model selection.</li>
+          <li>Temperature and output controls.</li>
+          <li>Token limits and usage.</li>
+          <li>Error handling and retries.</li>
+          <li>Streaming responses.</li>
+          <li>Environment variables and API security.</li>
+        </ul>
+        <div class="code-example"><pre>import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["OPENAI_API_KEY"]
+)
+
+response = client.responses.create(
+    model="YOUR_SUPPORTED_MODEL",
+    input="Explain Generative AI in simple English."
+)
+
+print(response.output_text)</pre></div>
+        <p>Use a model available to your account and check the provider's current API documentation. Never expose API keys in frontend code or public repositories.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 09 – Fine-Tuning and Model Adaptation</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>What is fine-tuning?</li>
+          <li>Pre-training vs fine-tuning.</li>
+          <li>Instruction tuning.</li>
+          <li>Supervised fine-tuning concepts.</li>
+          <li>Dataset preparation.</li>
+          <li>Training examples and formats.</li>
+          <li>Evaluation datasets.</li>
+          <li>Overfitting in fine-tuning.</li>
+          <li>Parameter-efficient fine-tuning.</li>
+          <li>LoRA and QLoRA concepts.</li>
+          <li>When to use prompting, RAG or fine-tuning.</li>
+        </ul>
+        <h4>Important Understanding</h4>
+        <p>Fine-tuning changes model behaviour through additional training. RAG supplies relevant external information at inference time. These approaches solve different problems and may be combined.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 10 – Retrieval-Augmented Generation (RAG)</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>What is RAG?</li>
+          <li>Why language models need external knowledge.</li>
+          <li>Document ingestion.</li>
+          <li>Text extraction and cleaning.</li>
+          <li>Document chunking.</li>
+          <li>Embedding generation.</li>
+          <li>Vector retrieval.</li>
+          <li>Similarity search.</li>
+          <li>Context construction.</li>
+          <li>Retrieval and generation pipeline.</li>
+          <li>Source citations and grounding.</li>
+          <li>RAG evaluation and common failure cases.</li>
+        </ul>
+        <div class="code-example"><pre>documents = [
+    "Python supports object-oriented programming.",
+    "SQL is used to query relational databases.",
+    "Pandas is a Python data analysis library."
+]
+
+query = "Which tool helps analyse data in Python?"
+
+# A complete RAG system would:
+# 1. Chunk and embed documents
+# 2. Embed the user query
+# 3. Retrieve relevant chunks
+# 4. Pass retrieved context to an LLM
+# 5. Generate a grounded response</pre></div>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 11 – Vector Databases and Semantic Search</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Traditional databases vs vector databases.</li>
+          <li>Vector storage and retrieval.</li>
+          <li>Embedding dimensions.</li>
+          <li>Cosine similarity and distance measures.</li>
+          <li>Metadata filtering.</li>
+          <li>Nearest-neighbour search.</li>
+          <li>Indexing concepts.</li>
+          <li>Local vector storage.</li>
+          <li>FAISS introduction.</li>
+          <li>Chroma introduction.</li>
+          <li>Managed vector database concepts.</li>
+          <li>Semantic search applications.</li>
+        </ul>
+        <h4>Practical Activity</h4>
+        <p>Build a small semantic search prototype that retrieves relevant information from a collection of documents.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 12 – AI Agents and Tool Calling</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>What is an AI agent?</li>
+          <li>Chatbots vs agentic systems.</li>
+          <li>Models, tools and instructions.</li>
+          <li>Function and tool calling.</li>
+          <li>Structured tool inputs.</li>
+          <li>Agent planning and execution loops.</li>
+          <li>Memory concepts.</li>
+          <li>Multi-step task execution.</li>
+          <li>Human approval and supervision.</li>
+          <li>Agent errors and recovery.</li>
+          <li>Security and tool permissions.</li>
+        </ul>
+        <h4>Example Application</h4>
+        <p>An educational assistant that can answer questions, search approved learning materials and generate a quiz with teacher review.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 13 – Multimodal Generative AI</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>What is multimodal AI?</li>
+          <li>Text and image understanding.</li>
+          <li>Image generation fundamentals.</li>
+          <li>Diffusion model overview.</li>
+          <li>Text-to-image workflows.</li>
+          <li>Speech recognition.</li>
+          <li>Text-to-speech concepts.</li>
+          <li>Audio understanding and generation.</li>
+          <li>Video generation overview.</li>
+          <li>Cross-modal representations.</li>
+          <li>Applications and limitations.</li>
+        </ul>
+        <h4>Practical Activity</h4>
+        <p>Design a multimodal learning assistant that can work with text and uploaded learning images.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 14 – Building AI Applications with Python</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Application architecture for LLM systems.</li>
+          <li>Python project organisation.</li>
+          <li>Connecting to model APIs.</li>
+          <li>Building conversational interfaces.</li>
+          <li>Session and conversation management.</li>
+          <li>Streamlit application development.</li>
+          <li>Flask and FastAPI introduction.</li>
+          <li>Request and response validation.</li>
+          <li>File upload and document processing.</li>
+          <li>Database integration.</li>
+          <li>Environment configuration.</li>
+          <li>Error handling and logging.</li>
+        </ul>
+        <div class="code-example"><pre>import streamlit as st
+
+st.title("KN Tech AI Assistant")
+
+question = st.text_input(
+    "Ask your question"
+)
+
+if st.button("Submit"):
+    if question.strip():
+        st.info("Connect your LLM API here.")
+        st.write("Question:", question)
+    else:
+        st.warning("Please enter a question.")</pre></div>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 15 – AI Safety, Evaluation and Responsible AI</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>What are AI hallucinations?</li>
+          <li>Factual accuracy and reliability.</li>
+          <li>Prompt injection.</li>
+          <li>Data privacy and confidentiality.</li>
+          <li>Sensitive information handling.</li>
+          <li>Bias and fairness.</li>
+          <li>Copyright and intellectual property considerations.</li>
+          <li>Content safety and moderation.</li>
+          <li>Grounded response evaluation.</li>
+          <li>Retrieval quality evaluation.</li>
+          <li>Latency and cost measurement.</li>
+          <li>Human review and escalation.</li>
+        </ul>
+        <h4>Important Understanding</h4>
+        <p>Generative AI can produce incorrect or misleading responses. High-impact applications require suitable validation, privacy protection, human oversight and clear limitations.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 16 – Deployment and End-to-End Generative AI Project</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Complete AI application architecture.</li>
+          <li>Model and API configuration.</li>
+          <li>Prompt and context design.</li>
+          <li>Document ingestion and retrieval.</li>
+          <li>Application testing.</li>
+          <li>Response quality evaluation.</li>
+          <li>Deployment preparation.</li>
+          <li>Secrets and API key management.</li>
+          <li>Usage monitoring and cost controls.</li>
+          <li>Logging and debugging.</li>
+          <li>Documentation and project presentation.</li>
+        </ul>
+        <h4>Final Deliverable</h4>
+        <p>A working AI-powered application with a clear use case, structured code, documented limitations and a practical user interface.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">07 · HANDS-ON EXPERIENCE</div>
+    <h2 class="section-title">Build Real-World <span class="gold">AI Projects</span></h2>
+    <p class="section-intro">Apply Generative AI concepts through practical application development.</p>
+
+    <div class="grid">
+      <div class="card project-card">
+        <span class="level">PROJECT 01 · BEGINNER</span>
+        <h3>AI Content Generator</h3>
+        <p>Generate structured content using an LLM API.</p>
+        <ul><li>Prompt design</li><li>API integration</li><li>Output formatting</li></ul>
+      </div>
+
+      <div class="card project-card">
+        <span class="level">PROJECT 02 · BEGINNER</span>
+        <h3>AI Interview Assistant</h3>
+        <p>Create interview questions and explanations for selected job roles.</p>
+        <ul><li>Role-based prompts</li><li>Question generation</li><li>Answer evaluation assistance</li></ul>
+      </div>
+
+      <div class="card project-card">
+        <span class="level">PROJECT 03 · INTERMEDIATE</span>
+        <h3>PDF Question Answering Assistant</h3>
+        <p>Ask questions about an uploaded document.</p>
+        <ul><li>PDF text extraction</li><li>Chunking and embeddings</li><li>RAG-based responses</li></ul>
+      </div>
+
+      <div class="card project-card">
+        <span class="level">PROJECT 04 · INTERMEDIATE</span>
+        <h3>AI SQL Assistant</h3>
+        <p>Convert natural language questions into SQL query suggestions.</p>
+        <ul><li>Schema context</li><li>SQL generation</li><li>Query validation and review</li></ul>
+      </div>
+
+      <div class="card project-card">
+        <span class="level">PROJECT 05 · ADVANCED</span>
+        <h3>Company Knowledge Chatbot</h3>
+        <p>Build an assistant that retrieves information from approved company documents.</p>
+        <ul><li>Document ingestion</li><li>Vector retrieval</li><li>Grounded responses with sources</li></ul>
+      </div>
+
+      <div class="card project-card">
+        <span class="level">PROJECT 06 · CAPSTONE</span>
+        <h3>AI Educational Assistant</h3>
+        <p>Create an assistant that supports learning and teacher workflows.</p>
+        <ul><li>LLM API integration</li><li>RAG knowledge base</li><li>Quiz and explanation generation</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">08 · LEARNING OUTCOMES</div>
+    <h2 class="section-title">What Will You <span class="gold">Be Able to Do?</span></h2>
+    <p class="section-intro">By completing the modules and projects, you should be able to demonstrate these practical capabilities.</p>
+
+    <div class="outcome-list">
+      <div class="outcome"><span>✓</span><div><strong>Understand Generative AI</strong><p class="muted">Explain how generative systems differ from traditional predictive systems.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Understand LLMs</strong><p class="muted">Explain tokens, context windows, embeddings and Transformer concepts.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Write Effective Prompts</strong><p class="muted">Create clear instructions and structured prompts for different tasks.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Integrate AI APIs</strong><p class="muted">Connect Python applications to supported language model APIs.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Build RAG Applications</strong><p class="muted">Understand document retrieval and grounded question-answering workflows.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Use Vector Search</strong><p class="muted">Understand embeddings, similarity and vector retrieval.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Understand AI Agents</strong><p class="muted">Work with tool calling and supervised multi-step workflows.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Build AI Applications</strong><p class="muted">Create basic AI-powered interfaces using Python frameworks.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">09 · CAREER OPPORTUNITIES</div>
+    <h2 class="section-title">Explore Generative AI <span class="gold">Career Paths</span></h2>
+    <p class="section-intro">These roles require different levels of programming, machine learning and software engineering knowledge.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Job Role</th><th>Typical Responsibilities</th><th>Important Skills</th></tr></thead>
+        <tbody>
+          <tr><td>Generative AI Developer</td><td>Develop applications powered by generative models.</td><td>Python, LLM APIs, Prompting</td></tr>
+          <tr><td>LLM Application Developer</td><td>Build applications using language models.</td><td>Python, APIs, RAG, LLMs</td></tr>
+          <tr><td>AI Engineer</td><td>Design and integrate AI-powered software systems.</td><td>Python, ML, AI APIs, Software Design</td></tr>
+          <tr><td>Prompt Engineer</td><td>Design and evaluate prompts for model-based workflows.</td><td>Prompting, Testing, Domain Knowledge</td></tr>
+          <tr><td>RAG Engineer</td><td>Build document retrieval and grounded generation systems.</td><td>Embeddings, Vector DB, LLMs</td></tr>
+          <tr><td>AI Automation Developer</td><td>Build AI-assisted business process workflows.</td><td>Python, APIs, Automation, Tool Calling</td></tr>
+          <tr><td>AI Research Associate</td><td>Support experimentation and evaluation of AI techniques.</td><td>Python, Mathematics, ML, Research</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="muted" style="font-size:.8rem;margin-top:12px">
+      These are example career paths, not guaranteed outcomes. Some positions require deeper machine learning, mathematics, cloud or software engineering expertise.
+    </p>
+  </div>
+</section>
+
+<!-- INTERVIEW -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">10 · INTERVIEW PREPARATION</div>
+    <h2 class="section-title">25 Generative AI <span class="gold">Interview Questions</span></h2>
+    <p class="section-intro">Practise these foundational questions and explain the concepts with simple examples.</p>
+
+    <div class="faq">
+      <details><summary>1. What is Generative AI?</summary><p>Generative AI is a type of AI that creates new content such as text, images, audio, video or code based on patterns learned from data.</p></details>
+      <details><summary>2. What is the difference between AI and Generative AI?</summary><p>AI is the broader field of intelligent computer systems. Generative AI is a category of AI focused on creating new content.</p></details>
+      <details><summary>3. What is a Large Language Model?</summary><p>An LLM is a language model trained on large amounts of text or other tokenised data to process and generate language.</p></details>
+      <details><summary>4. What is a Transformer?</summary><p>A Transformer is a neural network architecture that uses attention mechanisms to process relationships between tokens.</p></details>
+      <details><summary>5. What is self-attention?</summary><p>Self-attention allows a model to weigh the relevance of different tokens when creating a representation of a sequence.</p></details>
+      <details><summary>6. What is a token?</summary><p>A token is a unit of text processed by a language model. It may represent a word, part of a word, punctuation or another text unit.</p></details>
+      <details><summary>7. What is an embedding?</summary><p>An embedding is a numerical vector representation that can capture useful semantic or structural information about an item.</p></details>
+      <details><summary>8. What is a context window?</summary><p>A context window is the amount of tokenised information a model can consider during a particular interaction or generation request.</p></details>
+      <details><summary>9. What is prompt engineering?</summary><p>Prompt engineering is the process of designing instructions and context to guide a model toward useful outputs.</p></details>
+      <details><summary>10. What is zero-shot prompting?</summary><p>Zero-shot prompting asks a model to perform a task without providing specific examples of the desired task output.</p></details>
+      <details><summary>11. What is few-shot prompting?</summary><p>Few-shot prompting includes a small number of examples in the prompt to demonstrate the desired task or response format.</p></details>
+      <details><summary>12. What is hallucination in Generative AI?</summary><p>A hallucination is an output that may sound convincing but is incorrect, unsupported or fabricated.</p></details>
+      <details><summary>13. What is RAG?</summary><p>Retrieval-Augmented Generation retrieves relevant external information and provides it as context to a generative model.</p></details>
+      <details><summary>14. What is a vector database?</summary><p>A vector database stores and retrieves numerical vector representations, often supporting similarity-based search.</p></details>
+      <details><summary>15. What is cosine similarity?</summary><p>Cosine similarity measures the cosine of the angle between two vectors and is commonly used to compare embedding similarity.</p></details>
+      <details><summary>16. What is fine-tuning?</summary><p>Fine-tuning is additional training performed on a pretrained model to adapt its behaviour to a particular task or dataset.</p></details>
+      <details><summary>17. What is the difference between RAG and fine-tuning?</summary><p>RAG supplies external information during inference. Fine-tuning changes model parameters through additional training.</p></details>
+      <details><summary>18. What is an AI agent?</summary><p>An AI agent is a system that uses a model, instructions and potentially tools to work toward a goal through one or more steps.</p></details>
+      <details><summary>19. What is tool calling?</summary><p>Tool calling allows a model to request an application-defined function or external capability using structured arguments.</p></details>
+      <details><summary>20. What is multimodal AI?</summary><p>Multimodal AI works with multiple information types such as text, images, audio and video.</p></details>
+      <details><summary>21. What is temperature in an LLM?</summary><p>Temperature is a generation parameter that affects the distribution of possible next-token selections. Its behaviour depends on the model and API.</p></details>
+      <details><summary>22. What is an API in Generative AI?</summary><p>An API provides a programmatic interface through which an application can send inputs to an AI service and receive outputs.</p></details>
+      <details><summary>23. How can we reduce hallucinations?</summary><p>Use reliable context, retrieval, constrained outputs, clear instructions, verification and human review. These methods reduce risk but cannot guarantee correctness.</p></details>
+      <details><summary>24. What is prompt injection?</summary><p>Prompt injection is an attack where untrusted input attempts to manipulate a model into ignoring intended instructions or misusing its capabilities.</p></details>
+      <details><summary>25. How do you build a document-based AI chatbot?</summary><p>Extract and clean documents, split them into chunks, generate embeddings, store them, retrieve relevant content for a question and pass that context to an LLM to generate a grounded response.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">11 · BUSINESS CASE STUDIES</div>
+    <h2 class="section-title">Explore Practical <span class="gold">AI Use Cases</span></h2>
+    <p class="section-intro">Understand how Generative AI can be applied to real business and educational problems.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <h3>Case Study 01 – AI Learning Assistant</h3>
+        <p><strong>Problem:</strong> Students need an assistant that explains topics and answers questions from approved course materials.</p>
+        <p style="margin-top:12px"><strong>Approach:</strong> Create a document-based RAG application with subject-specific retrieval, structured explanations and teacher review.</p>
+        <p style="margin-top:12px"><strong>Expected Output:</strong> An educational assistant that gives contextual answers and references relevant learning materials.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🏢</div>
+        <h3>Case Study 02 – Company Knowledge Assistant</h3>
+        <p><strong>Problem:</strong> Employees spend time searching internal policy and process documents.</p>
+        <p style="margin-top:12px"><strong>Approach:</strong> Ingest approved documents, generate embeddings and retrieve relevant sections to support grounded responses.</p>
+        <p style="margin-top:12px"><strong>Expected Output:</strong> A searchable internal knowledge assistant with access controls and source references.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📄</div>
+        <h3>Case Study 03 – Document Processing Assistant</h3>
+        <p><strong>Problem:</strong> A business wants to extract and organise information from large volumes of documents.</p>
+        <p style="margin-top:12px"><strong>Approach:</strong> Use document extraction, structured prompts, validation rules and human review for uncertain results.</p>
+        <p style="margin-top:12px"><strong>Expected Output:</strong> A document-processing workflow that produces structured information for review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPSTONE -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="highlight-box">
+      <div class="section-label">12 · FINAL CAPSTONE PROJECT</div>
+      <h2 class="section-title">Build Your Own <span class="gold">AI Knowledge Assistant</span></h2>
+
+      <p class="muted" style="margin-bottom:20px">
+        Develop a practical AI application that allows users to upload approved
+        documents and ask questions based on their contents.
+      </p>
+
+      <h3 style="margin-bottom:12px">Project: Intelligent Document Question Answering System</h3>
+      <ul class="check-list">
+        <li>Build a Python application structure.</li>
+        <li>Create a secure configuration for the model API.</li>
+        <li>Allow users to upload supported documents.</li>
+        <li>Extract and clean document text.</li>
+        <li>Split documents into manageable chunks.</li>
+        <li>Generate embeddings for document chunks.</li>
+        <li>Store vectors in a suitable vector database.</li>
+        <li>Convert user questions into embeddings.</li>
+        <li>Retrieve relevant document sections.</li>
+        <li>Send retrieved context to an LLM.</li>
+        <li>Generate answers with source references where possible.</li>
+        <li>Evaluate answer relevance and factual grounding.</li>
+        <li>Add privacy controls and error handling.</li>
+        <li>Build a Streamlit interface.</li>
+        <li>Prepare project documentation and demonstration.</li>
+      </ul>
+
+      <div class="code-example" style="margin-top:22px">
+        <pre>ai-knowledge-assistant/
+│
+├── data/
+│   ├── uploads/
+│   └── processed/
+│
+├── app/
+│   ├── document_loader.py
+│   ├── text_chunker.py
+│   ├── embeddings.py
+│   ├── vector_store.py
+│   ├── retriever.py
+│   ├── llm_service.py
+│   └── rag_pipeline.py
+│
+├── tests/
+│
+├── app.py
+├── config.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <div class="section-label">START YOUR AI JOURNEY</div>
+      <h2>Build the Next Generation of <span class="gold">AI Applications.</span></h2>
+      <p>
+        Learn Generative AI through structured concepts, Python programming,
+        LLM integration, RAG systems and practical application development.
+      </p>
+      <a href="contact.html" class="btn btn-primary">Discuss Your Learning Goals →</a>
+      <a href="course.html" class="btn btn-outline" style="margin-left:8px">Explore Other Courses</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">KN</span>
+          <span>KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></span>
+        </a>
+        <p>
+          Building practical technology skills through structured learning,
+          real-world projects and career-focused training.
+        </p>
+        <p class="gold" style="font-weight:800;letter-spacing:2px;margin-top:16px">
+          LEARN. BUILD. SHARE.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="course.html">All Courses</a>
+        <a href="services.html">Services</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Learning Areas</h4>
+        <a href="python-programming.html">Python Programming</a>
+        <a href="data-science.html">Data Science</a>
+        <a href="machine-learning.html">Machine Learning</a>
+        <a href="prompt-engineering.html">Prompt Engineering</a>
+        <a href="ai-application-development.html">AI Applications</a>
+        <a href="python-backend-development.html">Python Backend</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="contact.html">Training Enquiry</a>
+        <a href="contact.html">Online Training</a>
+        <a href="contact.html">Project Guidance</a>
+        <a href="contact.html">Career Support</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+      <span>Designed for Learning. Built for Growth.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+  backTop.classList.toggle("show", window.scrollY > 450);
+});
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Python for Data Analytics with NumPy, Pandas, Matplotlib, Seaborn, data cleaning, EDA, statistics and practical projects.">
+<title>Python for Data Analytics | KN Tech</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#06172e;
+  --navy2:#0a2341;
+  --navy3:#102b4b;
+  --gold:#dcb765;
+  --gold2:#f2d58f;
+  --white:#f7f8fb;
+  --muted:#bac7d8;
+  --line:rgba(220,183,101,.28);
+  --cyan:#5dc9e8;
+  --panel:rgba(255,255,255,.045);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+section{padding:75px 0}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
+h2{font-size:clamp(2rem,4vw,2.8rem);margin:10px 0}
+p{color:var(--muted)}
+.gold{color:var(--gold)}
+.eyebrow{
+  color:var(--gold);font-size:.75rem;
+  font-weight:800;letter-spacing:2.5px;text-transform:uppercase
+}
+.section-heading{margin-bottom:30px}
+.section-heading p{max-width:760px}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(6,23,46,.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line)
+}
+.nav{
+  min-height:76px;display:flex;
+  justify-content:space-between;align-items:center;gap:20px
+}
+.logo{font-size:1.45rem;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.logo small{
+  display:block;color:var(--muted);font-size:.58rem;
+  letter-spacing:2px;font-weight:600
+}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{
+  color:var(--muted);font-size:.87rem;
+  font-weight:600;transition:.25s
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{
+  display:none;background:transparent;color:var(--gold);
+  border:1px solid var(--line);padding:8px 12px;
+  border-radius:8px;cursor:pointer;font-size:1.2rem
+}
+.hero{
+  position:relative;overflow:hidden;padding:85px 0 75px;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(220,183,101,.13),transparent 28%),
+    radial-gradient(circle at 10% 90%,rgba(93,201,232,.09),transparent 30%),
+    linear-gradient(135deg,#06172e,#0b2545)
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.3fr .7fr;
+  gap:45px;align-items:center
+}
+.breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:22px}
+.breadcrumb a{color:var(--gold)}
+.hero h1{
+  font-size:clamp(2.6rem,6vw,4.5rem);
+  margin:15px 0 20px;max-width:760px
+}
+.hero h1 span{color:var(--gold)}
+.hero-copy{font-size:1.05rem;max-width:680px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 22px;border-radius:8px;
+  font-weight:800;font-size:.9rem;transition:.25s
+}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:rgba(220,183,101,.1)}
+.hero-panel{
+  padding:28px;border:1px solid var(--line);
+  border-radius:20px;background:rgba(255,255,255,.045);
+  box-shadow:0 18px 50px rgba(0,0,0,.24)
+}
+.python-icon{
+  width:90px;height:90px;border-radius:22px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#f4cf63,#d59c2b);
+  color:#17243b;font-size:2.4rem;font-weight:900;
+  margin-bottom:20px
+}
+.hero-panel h3{font-size:1.35rem;margin-bottom:10px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.stat{
+  padding:15px;background:rgba(0,0,0,.18);
+  border:1px solid var(--line);border-radius:12px
+}
+.stat strong{display:block;color:var(--gold);font-size:1.3rem}
+.stat span{font-size:.75rem;color:var(--muted)}
+.info-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:15px;margin-top:28px
+}
+.info-card{
+  padding:20px;border:1px solid var(--line);
+  background:var(--panel);border-radius:14px
+}
+.info-card strong{display:block;color:var(--gold)}
+.info-card span{font-size:.82rem;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:25px
+}
+.panel h3{margin-bottom:12px;font-size:1.2rem}
+.check-list{list-style:none;margin-top:15px}
+.check-list li{padding:7px 0;color:var(--muted)}
+.check-list li::before{
+  content:"✓";color:var(--gold);
+  font-weight:900;margin-right:10px
+}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:25px}
+.roadmap-card{
+  padding:18px;border:1px solid var(--line);
+  background:var(--panel);border-radius:13px
+}
+.roadmap-card b{color:var(--gold);font-size:.8rem}
+.roadmap-card h3{font-size:1rem;margin:9px 0}
+.roadmap-card p{font-size:.82rem}
+.module-list{display:grid;gap:12px;margin-top:25px}
+details.module,details.qa{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden
+}
+details summary{
+  list-style:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;padding:18px 20px;font-weight:700
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:1.4rem;color:var(--gold)}
+details[open] summary::after{content:"−"}
+.module-number{color:var(--gold);margin-right:10px}
+.module-content{padding:0 20px 20px;color:var(--muted)}
+.module-content ul{padding-left:22px;margin-top:8px}
+.module-content li{padding:3px 0}
+.code-example{
+  margin:14px 0;padding:17px;background:#031020;
+  border:1px solid rgba(93,201,232,.2);
+  border-radius:10px;overflow-x:auto
+}
+.code-example pre{
+  white-space:pre;color:#bce8f6;
+  font-family:Consolas,monospace;font-size:.83rem;line-height:1.7
+}
+.note{
+  border-left:3px solid var(--gold);
+  background:rgba(220,183,101,.07);
+  padding:13px 16px;border-radius:0 8px 8px 0;
+  margin:15px 0;color:var(--muted);font-size:.88rem
+}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:25px}
+.project{
+  border:1px solid var(--line);background:var(--panel);
+  border-radius:15px;padding:22px
+}
+.project .number{color:var(--gold);font-size:.8rem;font-weight:800}
+.project h3{font-size:1.08rem;margin:10px 0}
+.project p{font-size:.88rem}
+.project small{display:block;color:var(--cyan);margin-top:12px}
+.outcome-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:25px}
+.outcome{
+  padding:17px;border:1px solid var(--line);
+  border-radius:12px;background:var(--panel);
+  color:var(--muted);font-size:.9rem
+}
+.outcome span{color:var(--gold);font-weight:900;margin-right:8px}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font-size:.83rem}
+td{color:var(--muted);font-size:.88rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.table-wrap table{margin:0;min-width:600px}
+.qa-list{display:grid;gap:10px;margin-top:22px}
+.qa summary{font-size:.92rem}
+.qa-answer{padding:0 20px 18px;color:var(--muted);font-size:.9rem}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.case{
+  padding:22px;border:1px solid var(--line);
+  background:var(--panel);border-radius:14px
+}
+.case h3{color:var(--gold);margin-bottom:10px;font-size:1.05rem}
+.case p{font-size:.88rem}
+.cta{
+  background:linear-gradient(120deg,#102b4b,#0a203c);
+  border:1px solid var(--line);border-radius:20px;
+  padding:45px;text-align:center
+}
+.cta h2{margin-bottom:12px}
+.cta p{max-width:680px;margin:0 auto 25px}
+footer{
+  background:#031020;border-top:1px solid var(--line);
+  padding:55px 0 20px
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:30px;margin-bottom:35px
+}
+.footer-grid h3{font-size:1rem;color:var(--gold);margin-bottom:14px}
+.footer-grid p,.footer-grid a{font-size:.84rem;color:var(--muted)}
+.footer-grid a{display:block;margin:7px 0}
+.footer-grid a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid var(--line);padding-top:18px;
+  display:flex;justify-content:space-between;gap:15px;
+  flex-wrap:wrap;color:var(--muted);font-size:.8rem
+}
+.back-top{
+  position:fixed;right:20px;bottom:20px;
+  width:43px;height:43px;border:0;border-radius:50%;
+  background:var(--gold);color:var(--navy);
+  font-size:1.2rem;font-weight:900;cursor:pointer;
+  display:none;z-index:50
+}
+.back-top.show{display:block}
+@media(max-width:950px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-panel{max-width:550px}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .roadmap{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:76px;left:0;right:0;
+    padding:20px 5%;background:var(--navy2);
+    border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:16px
+  }
+  .nav-links.open{display:flex}
+  .two-col{grid-template-columns:1fr}
+  .project-grid,.case-grid{grid-template-columns:1fr 1fr}
+  .outcome-grid{grid-template-columns:1fr 1fr}
+  section{padding:55px 0}
+}
+@media(max-width:520px){
+  .hero{padding:55px 0}
+  .hero h1{font-size:2.5rem}
+  .info-grid,.roadmap,.project-grid,.case-grid,.outcome-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .cta{padding:30px 20px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">KN<span> TECH</span>
+      <small>IT TRAINING & CAREER DEVELOPMENT</small>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="course.html" class="active">Course</a>
+      <a href="services.html">Services</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="breadcrumb">
+        <a href="course.html">Courses</a> / Python for Data Analytics
+      </div>
+      <div class="eyebrow">Course 06 · Python & Data Analytics</div>
+      <h1>Python for <span>Data Analytics</span></h1>
+      <p class="hero-copy">
+        Learn how to transform raw datasets into meaningful business insights.
+        Master NumPy, Pandas, Matplotlib, Seaborn, data cleaning, exploratory
+        data analysis, statistics and practical analytical projects.
+      </p>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-primary">Enquire About This Course →</a>
+        <a href="#syllabus" class="btn btn-outline">Explore Full Syllabus</a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="python-icon">Py</div>
+      <h3>Become a Python Data Analyst</h3>
+      <p>Develop practical skills to collect, clean, analyse and visualise data using Python.</p>
+      <div class="hero-stats">
+        <div class="stat"><strong>16</strong><span>Learning Modules</span></div>
+        <div class="stat"><strong>6+</strong><span>Practical Projects</span></div>
+        <div class="stat"><strong>4</strong><span>Core Libraries</span></div>
+        <div class="stat"><strong>EDA</strong><span>Analytical Skills</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Course Overview</div>
+      <h2>From Raw Data to <span class="gold">Business Insights</span></h2>
+      <p>
+        Python for Data Analytics is a practical course focused on using
+        Python libraries to process datasets, identify patterns, calculate
+        business metrics and communicate findings through visualisations.
+      </p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card"><strong>Course Level</strong><span>Beginner to Advanced</span></div>
+      <div class="info-card"><strong>Learning Mode</strong><span>Practical & Project Based</span></div>
+      <div class="info-card"><strong>Primary Language</strong><span>Python</span></div>
+      <div class="info-card"><strong>Core Libraries</strong><span>NumPy, Pandas, Matplotlib</span></div>
+    </div>
+
+    <div class="two-col" style="margin-top:30px">
+      <div class="panel">
+        <h3>Who Should Learn This Course?</h3>
+        <ul class="check-list">
+          <li>Freshers and college students</li>
+          <li>Aspiring Data Analysts</li>
+          <li>Python programming learners</li>
+          <li>Excel and SQL professionals</li>
+          <li>MIS and reporting executives</li>
+          <li>Professionals entering analytics</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Prerequisites</h3>
+        <ul class="check-list">
+          <li>Basic computer knowledge</li>
+          <li>Basic Python syntax is helpful</li>
+          <li>Understanding of variables and data types</li>
+          <li>Basic mathematical understanding</li>
+          <li>Interest in working with data</li>
+          <li>No previous data analytics experience required</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Learning Journey</div>
+      <h2>Your Python Analytics <span class="gold">Roadmap</span></h2>
+      <p>Follow a structured path from Python foundations to complete data analytics projects.</p>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-card">
+        <b>PHASE 01</b>
+        <h3>Python Foundations</h3>
+        <p>Python basics, collections, functions and working environments.</p>
+      </div>
+      <div class="roadmap-card">
+        <b>PHASE 02</b>
+        <h3>NumPy & Pandas</h3>
+        <p>Arrays, DataFrames, cleaning, transformation and manipulation.</p>
+      </div>
+      <div class="roadmap-card">
+        <b>PHASE 03</b>
+        <h3>EDA & Visualisation</h3>
+        <p>Statistics, exploration, Matplotlib, Seaborn and insights.</p>
+      </div>
+      <div class="roadmap-card">
+        <b>PHASE 04</b>
+        <h3>Projects & Reporting</h3>
+        <p>Real datasets, business analysis and professional presentations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="syllabus">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Complete Curriculum</div>
+      <h2>Detailed Python Data Analytics <span class="gold">Syllabus</span></h2>
+      <p>Explore each module to understand the concepts, functions and practical exercises.</p>
+    </div>
+
+    <div class="module-list">
+
+      <details class="module" open>
+        <summary><span><span class="module-number">01.</span>Introduction to Data Analytics & Python</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>What is data?</li>
+            <li>What is Data Analytics?</li>
+            <li>Types of analytics: Descriptive, Diagnostic, Predictive and Prescriptive</li>
+            <li>Data Analyst roles and responsibilities</li>
+            <li>Understanding structured and unstructured data</li>
+            <li>Data analytics lifecycle</li>
+            <li>Why Python is used in data analytics</li>
+            <li>Python installation and environment setup</li>
+            <li>Jupyter Notebook and Google Colab introduction</li>
+            <li>Installing libraries using pip</li>
+          </ul>
+          <div class="code-example"><pre>pip install numpy pandas matplotlib seaborn openpyxl
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">02.</span>Python Fundamentals for Data Analytics</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Variables and data types</li>
+            <li>Numbers, strings and Boolean values</li>
+            <li>Type conversion</li>
+            <li>Arithmetic and comparison operators</li>
+            <li>Logical operators</li>
+            <li>Conditional statements</li>
+            <li>For and while loops</li>
+            <li>Lists, tuples, sets and dictionaries</li>
+            <li>List and dictionary comprehension</li>
+            <li>Functions and return statements</li>
+            <li>Lambda functions</li>
+            <li>Exception handling</li>
+            <li>Reading and writing files</li>
+            <li>Python modules and packages</li>
+          </ul>
+          <div class="code-example"><pre>sales = [1200, 2500, 1800, 3200, 2100]
+
+total_sales = sum(sales)
+average_sales = total_sales / len(sales)
+
+print("Total:", total_sales)
+print("Average:", average_sales)</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">03.</span>NumPy Introduction & Array Fundamentals</span></summary>
+        <div class="module-content">
+          <p>NumPy is a Python library used for numerical computing and efficient operations on multidimensional arrays.</p>
+          <ul>
+            <li>What is NumPy?</li>
+            <li>NumPy installation and importing</li>
+            <li>Creating arrays using array()</li>
+            <li>One-dimensional and multidimensional arrays</li>
+            <li>Zeros(), ones(), full() and empty()</li>
+            <li>arange() and linspace()</li>
+            <li>Random number generation</li>
+            <li>Array attributes: shape, size, ndim and dtype</li>
+            <li>Array indexing and slicing</li>
+            <li>Reshape and flatten</li>
+            <li>Copy and view</li>
+            <li>Data type conversion</li>
+          </ul>
+          <div class="code-example"><pre>import numpy as np
+
+marks = np.array([75, 82, 91, 68, 88])
+
+print(marks)
+print(marks.ndim)
+print(marks.shape)
+print(marks.mean())
+print(marks.max())
+print(marks.min())</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">04.</span>NumPy Mathematical & Statistical Operations</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Arithmetic operations on arrays</li>
+            <li>Vectorisation</li>
+            <li>Broadcasting</li>
+            <li>Element-wise operations</li>
+            <li>sum(), mean() and median()</li>
+            <li>min(), max() and standard deviation</li>
+            <li>Variance and percentile</li>
+            <li>Sorting arrays</li>
+            <li>Unique values and frequency counts</li>
+            <li>Concatenate and stack</li>
+            <li>Split arrays</li>
+            <li>Boolean indexing</li>
+            <li>Conditional selection using where()</li>
+            <li>Random sampling and reproducibility</li>
+          </ul>
+          <div class="code-example"><pre>import numpy as np
+
+marks = np.array([60, 75, 80, 90, 95])
+
+print("Mean:", np.mean(marks))
+print("Median:", np.median(marks))
+print("Standard Deviation:", np.std(marks))
+print("Variance:", np.var(marks))
+print("Above 75:", marks[marks > 75])</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">05.</span>Pandas Series & DataFrame Fundamentals</span></summary>
+        <div class="module-content">
+          <p>Pandas is one of the most important Python libraries for practical data analysis.</p>
+          <ul>
+            <li>Introduction to Pandas</li>
+            <li>Series and DataFrame</li>
+            <li>Creating Series and DataFrames</li>
+            <li>Reading CSV and Excel files</li>
+            <li>Reading JSON files</li>
+            <li>head(), tail() and sample()</li>
+            <li>info() and describe()</li>
+            <li>shape, columns, index and dtypes</li>
+            <li>Selecting columns and rows</li>
+            <li>loc[] and iloc[]</li>
+            <li>Adding and removing columns</li>
+            <li>Setting and resetting index</li>
+            <li>Exporting CSV and Excel files</li>
+          </ul>
+          <div class="code-example"><pre>import pandas as pd
+
+df = pd.read_csv("sales.csv")
+
+print(df.head())
+print(df.shape)
+print(df.info())
+print(df.describe())
+
+print(df["Sales"])
+print(df[["Product", "Sales"]])</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">06.</span>Pandas Data Selection, Filtering & Sorting</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Selecting single and multiple columns</li>
+            <li>Row selection using loc and iloc</li>
+            <li>Conditional filtering</li>
+            <li>Multiple conditions using AND and OR</li>
+            <li>isin() and between()</li>
+            <li>query() method</li>
+            <li>Sorting using sort_values()</li>
+            <li>Sorting by multiple columns</li>
+            <li>Sorting index using sort_index()</li>
+            <li>Filtering null and non-null values</li>
+            <li>Using nlargest() and nsmallest()</li>
+            <li>Creating subsets of datasets</li>
+          </ul>
+          <div class="code-example"><pre># Sales greater than 5000
+high_sales = df[df["Sales"] > 5000]
+
+# Multiple conditions
+result = df[
+    (df["Sales"] > 5000) &
+    (df["Region"] == "South")
+]
+
+# Sort highest sales first
+df_sorted = df.sort_values(
+    by="Sales",
+    ascending=False
+)
+
+print(result)</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">07.</span>Data Cleaning & Data Preprocessing</span></summary>
+        <div class="module-content">
+          <p>Real-world data is often incomplete, inconsistent or duplicated. Learn to identify and fix common data quality problems.</p>
+          <ul>
+            <li>Understanding data quality</li>
+            <li>Identifying missing values</li>
+            <li>isnull() and notnull()</li>
+            <li>dropna() and fillna()</li>
+            <li>Filling values using mean, median and mode</li>
+            <li>Forward fill and backward fill</li>
+            <li>Removing duplicate records</li>
+            <li>drop_duplicates()</li>
+            <li>Replacing incorrect values</li>
+            <li>String cleaning and standardisation</li>
+            <li>Changing data types</li>
+            <li>Handling invalid dates</li>
+            <li>Detecting inconsistent categories</li>
+            <li>Outlier detection and treatment</li>
+          </ul>
+          <div class="code-example"><pre># Missing values
+print(df.isnull().sum())
+
+# Fill missing sales with median
+df["Sales"] = df["Sales"].fillna(
+    df["Sales"].median()
+)
+
+# Remove duplicates
+df = df.drop_duplicates()
+
+# Standardise text
+df["Region"] = (
+    df["Region"].str.strip().str.title()
+)</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">08.</span>Advanced Pandas Data Transformation</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>apply() and map()</li>
+            <li>applymap() alternatives and DataFrame-level mapping</li>
+            <li>Custom functions</li>
+            <li>Lambda functions with Pandas</li>
+            <li>replace() and where()</li>
+            <li>assign() and rename()</li>
+            <li>astype() and convert_dtypes()</li>
+            <li>String operations using str accessor</li>
+            <li>Extracting and transforming text</li>
+            <li>Working with date columns</li>
+            <li>Creating year, month and day columns</li>
+            <li>Pivot and pivot_table</li>
+            <li>melt() and wide-to-long transformations</li>
+            <li>Exploding list-like values</li>
+          </ul>
+          <div class="code-example"><pre># Convert date column
+df["OrderDate"] = pd.to_datetime(
+    df["OrderDate"],
+    errors="coerce"
+)
+
+# Extract date attributes
+df["Year"] = df["OrderDate"].dt.year
+df["Month"] = df["OrderDate"].dt.month
+
+# Create a calculated column
+df["Revenue"] = (
+    df["Quantity"] * df["UnitPrice"]
+)</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">09.</span>GroupBy, Aggregation & Business Analysis</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Understanding split-apply-combine</li>
+            <li>groupby() fundamentals</li>
+            <li>Grouping by one column</li>
+            <li>Grouping by multiple columns</li>
+            <li>sum(), mean(), min() and max()</li>
+            <li>count() and nunique()</li>
+            <li>agg() with multiple functions</li>
+            <li>Named aggregation</li>
+            <li>transform() and filter()</li>
+            <li>Ranking within groups</li>
+            <li>Percentage contribution</li>
+            <li>Monthly and yearly aggregation</li>
+            <li>Business KPI calculation</li>
+          </ul>
+          <div class="code-example"><pre># Revenue by region
+region_sales = (
+    df.groupby("Region")["Revenue"]
+    .sum()
+    .reset_index()
+)
+
+# Multiple aggregations
+summary = df.groupby("Category").agg(
+    Total_Revenue=("Revenue", "sum"),
+    Average_Revenue=("Revenue", "mean"),
+    Order_Count=("OrderID", "nunique")
+)
+
+print(summary)</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">10.</span>Combining Datasets: Merge, Join & Concatenate</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Understanding multiple datasets</li>
+            <li>concat() function</li>
+            <li>Vertical concatenation</li>
+            <li>Horizontal concatenation</li>
+            <li>merge() function</li>
+            <li>Inner join</li>
+            <li>Left join</li>
+            <li>Right join</li>
+            <li>Outer join</li>
+            <li>Joining on multiple columns</li>
+            <li>DataFrame join() method</li>
+            <li>Identifying unmatched records</li>
+            <li>Validating merged datasets</li>
+          </ul>
+          <div class="code-example"><pre># Merge customer and order tables
+result = pd.merge(
+    orders,
+    customers,
+    on="CustomerID",
+    how="left"
+)
+
+# Append datasets
+combined = pd.concat(
+    [january, february, march],
+    ignore_index=True
+)</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">11.</span>Exploratory Data Analysis (EDA)</span></summary>
+        <div class="module-content">
+          <p>EDA is the process of understanding a dataset before drawing conclusions or building models.</p>
+          <ul>
+            <li>What is Exploratory Data Analysis?</li>
+            <li>Understanding dataset structure</li>
+            <li>Checking dimensions and data types</li>
+            <li>Statistical summaries</li>
+            <li>Missing value analysis</li>
+            <li>Duplicate analysis</li>
+            <li>Unique values and category distribution</li>
+            <li>Univariate analysis</li>
+            <li>Bivariate analysis</li>
+            <li>Multivariate analysis</li>
+            <li>Correlation analysis</li>
+            <li>Outlier identification</li>
+            <li>Trend and pattern identification</li>
+            <li>Writing analytical observations</li>
+          </ul>
+          <div class="code-example"><pre>print(df.shape)
+print(df.info())
+print(df.describe(include="all"))
+
+print(df.isnull().sum())
+print(df.nunique())
+
+print(df.corr(numeric_only=True))</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">12.</span>Statistics for Data Analytics</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Population and sample</li>
+            <li>Mean, median and mode</li>
+            <li>Range and interquartile range</li>
+            <li>Variance and standard deviation</li>
+            <li>Percentiles and quartiles</li>
+            <li>Distribution and skewness</li>
+            <li>Kurtosis overview</li>
+            <li>Correlation and covariance</li>
+            <li>Probability fundamentals</li>
+            <li>Normal distribution</li>
+            <li>Sampling concepts</li>
+            <li>Confidence intervals overview</li>
+            <li>Hypothesis testing introduction</li>
+            <li>Interpreting statistical results</li>
+          </ul>
+          <div class="code-example"><pre>print("Mean:", df["Sales"].mean())
+print("Median:", df["Sales"].median())
+print("Mode:", df["Sales"].mode())
+print("Variance:", df["Sales"].var())
+print("Std Dev:", df["Sales"].std())
+print("25th Percentile:",
+      df["Sales"].quantile(0.25))</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">13.</span>Data Visualisation with Matplotlib</span></summary>
+        <div class="module-content">
+          <p>Matplotlib is a Python plotting library used to create static and customisable charts.</p>
+          <ul>
+            <li>Introduction to Matplotlib</li>
+            <li>Figure and Axes concepts</li>
+            <li>Line charts</li>
+            <li>Bar charts and horizontal bar charts</li>
+            <li>Histograms</li>
+            <li>Pie charts</li>
+            <li>Scatter plots</li>
+            <li>Box plots</li>
+            <li>Subplots</li>
+            <li>Titles, labels and legends</li>
+            <li>Grid and axis formatting</li>
+            <li>Annotations</li>
+            <li>Saving charts as image files</li>
+          </ul>
+          <div class="code-example"><pre>import matplotlib.pyplot as plt
+
+monthly_sales = [12000, 15000, 13500, 18000]
+months = ["Jan", "Feb", "Mar", "Apr"]
+
+plt.figure(figsize=(8, 5))
+plt.plot(months, monthly_sales, marker="o")
+
+plt.title("Monthly Sales")
+plt.xlabel("Month")
+plt.ylabel("Revenue")
+plt.grid(True)
+
+plt.show()</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">14.</span>Data Visualisation with Seaborn</span></summary>
+        <div class="module-content">
+          <p>Seaborn provides a high-level interface for statistical data visualisation.</p>
+          <ul>
+            <li>Introduction to Seaborn</li>
+            <li>Loading sample datasets</li>
+            <li>Count plots</li>
+            <li>Bar plots</li>
+            <li>Histograms and distribution plots</li>
+            <li>Box plots and violin plots</li>
+            <li>Scatter plots</li>
+            <li>Line plots</li>
+            <li>Pair plots</li>
+            <li>Heatmaps</li>
+            <li>Correlation visualisation</li>
+            <li>FacetGrid overview</li>
+            <li>Styling and themes</li>
+          </ul>
+          <div class="code-example"><pre>import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.histplot(
+    data=df,
+    x="Sales",
+    kde=True
+)
+
+plt.title("Sales Distribution")
+plt.show()
+
+sns.heatmap(
+    df.corr(numeric_only=True),
+    annot=True
+)
+
+plt.show()</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">15.</span>Time Series & Real-World Data Analysis</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Introduction to time series data</li>
+            <li>Parsing date and time values</li>
+            <li>DatetimeIndex</li>
+            <li>Sorting by date</li>
+            <li>Resampling data</li>
+            <li>Daily, weekly and monthly analysis</li>
+            <li>Rolling averages</li>
+            <li>Shift and lag operations</li>
+            <li>Percentage change</li>
+            <li>Trend analysis</li>
+            <li>Comparing periods</li>
+            <li>Business seasonality overview</li>
+          </ul>
+          <div class="code-example"><pre>df["OrderDate"] = pd.to_datetime(df["OrderDate"])
+
+df = df.sort_values("OrderDate")
+
+monthly = (
+    df.set_index("OrderDate")
+    .resample("ME")["Revenue"]
+    .sum()
+)
+
+monthly.plot(
+    title="Monthly Revenue Trend"
+)
+
+plt.show()</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">16.</span>End-to-End Analytics Workflow & Reporting</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Understanding business requirements</li>
+            <li>Identifying analytical questions</li>
+            <li>Data collection and loading</li>
+            <li>Data profiling and validation</li>
+            <li>Cleaning and preprocessing</li>
+            <li>Data transformation</li>
+            <li>Exploratory data analysis</li>
+            <li>Statistical interpretation</li>
+            <li>Visualisation and insight generation</li>
+            <li>Preparing analytical reports</li>
+            <li>Exporting results to Excel and CSV</li>
+            <li>Presenting findings to stakeholders</li>
+            <li>Project documentation</li>
+            <li>Git and portfolio introduction</li>
+          </ul>
+          <div class="note">
+            The final objective is not simply to write Python code. It is to understand a business problem, analyse the data and communicate useful findings.
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Practical Training</div>
+      <h2>Python Data Analytics <span class="gold">Projects</span></h2>
+      <p>Work with real-world style datasets and develop an analytical portfolio.</p>
+    </div>
+
+    <div class="project-grid">
+      <div class="project">
+        <div class="number">PROJECT 01</div>
+        <h3>Retail Sales Analysis</h3>
+        <p>Analyse revenue, product performance, regional sales, monthly trends and customer orders.</p>
+        <small>Skills: Pandas · GroupBy · EDA</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 02</div>
+        <h3>E-commerce Customer Analysis</h3>
+        <p>Explore customer purchasing patterns, order values, categories and repeat purchases.</p>
+        <small>Skills: Pandas · NumPy · Visualisation</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 03</div>
+        <h3>Employee Data Analysis</h3>
+        <p>Study employee salaries, department distribution, experience and workforce patterns.</p>
+        <small>Skills: Cleaning · Statistics · EDA</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 04</div>
+        <h3>Student Performance Analysis</h3>
+        <p>Evaluate student marks, attendance, subject performance and pass percentages.</p>
+        <small>Skills: NumPy · Pandas · Charts</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 05</div>
+        <h3>Financial Data Analysis</h3>
+        <p>Analyse income, expenditure, monthly transactions and financial trends.</p>
+        <small>Skills: Time Series · Aggregation</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 06</div>
+        <h3>Amazon Sales Analysis</h3>
+        <p>Analyse product sales, pricing, ratings, order distribution and category performance.</p>
+        <small>Skills: EDA · Correlation · Insights</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Learning Outcomes</div>
+      <h2>What Will You <span class="gold">Be Able to Do?</span></h2>
+    </div>
+
+    <div class="outcome-grid">
+      <div class="outcome"><span>✓</span>Use Python for practical data analysis.</div>
+      <div class="outcome"><span>✓</span>Perform numerical calculations using NumPy.</div>
+      <div class="outcome"><span>✓</span>Load and explore datasets using Pandas.</div>
+      <div class="outcome"><span>✓</span>Clean missing, duplicate and inconsistent data.</div>
+      <div class="outcome"><span>✓</span>Combine multiple datasets using joins and merges.</div>
+      <div class="outcome"><span>✓</span>Perform group-based business analysis.</div>
+      <div class="outcome"><span>✓</span>Conduct exploratory data analysis.</div>
+      <div class="outcome"><span>✓</span>Understand and apply statistical concepts.</div>
+      <div class="outcome"><span>✓</span>Create charts using Matplotlib and Seaborn.</div>
+      <div class="outcome"><span>✓</span>Analyse date-based and time series data.</div>
+      <div class="outcome"><span>✓</span>Generate useful business insights.</div>
+      <div class="outcome"><span>✓</span>Complete end-to-end analytics projects.</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Career Opportunities</div>
+      <h2>Career Paths After <span class="gold">Python Analytics</span></h2>
+      <p>Combine Python analytics with SQL, Excel and Power BI to develop a strong analytics profile.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Job Role</th>
+            <th>Typical Responsibilities</th>
+            <th>Useful Additional Skills</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Python Data Analyst</td>
+            <td>Analyse datasets and generate insights using Python.</td>
+            <td>SQL, Statistics, Power BI</td>
+          </tr>
+          <tr>
+            <td>Data Analyst</td>
+            <td>Prepare reports, identify trends and answer business questions.</td>
+            <td>Excel, SQL, Visualisation</td>
+          </tr>
+          <tr>
+            <td>Business Analyst</td>
+            <td>Understand business requirements and support decisions using data.</td>
+            <td>SQL, Communication, BI</td>
+          </tr>
+          <tr>
+            <td>Reporting Analyst</td>
+            <td>Prepare recurring reports and performance summaries.</td>
+            <td>Excel, Power BI, SQL</td>
+          </tr>
+          <tr>
+            <td>Data Quality Analyst</td>
+            <td>Identify and resolve data quality problems.</td>
+            <td>SQL, Python, Data Validation</td>
+          </tr>
+          <tr>
+            <td>Junior Data Scientist</td>
+            <td>Support statistical analysis and data science workflows.</td>
+            <td>Statistics, Machine Learning</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      Career outcomes depend on analytical ability, project experience, communication, problem-solving and the additional tools required by employers.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Interview Preparation</div>
+      <h2>Top 25 Python Data Analytics <span class="gold">Interview Questions</span></h2>
+      <p>Review these essential questions and answers to strengthen your practical understanding.</p>
+    </div>
+
+    <div class="qa-list">
+
+      <details class="qa">
+        <summary>1. What is Data Analytics?</summary>
+        <div class="qa-answer">Data Analytics is the process of collecting, cleaning, transforming and analysing data to discover patterns, understand performance and support decision-making.</div>
+      </details>
+
+      <details class="qa">
+        <summary>2. Why is Python used in Data Analytics?</summary>
+        <div class="qa-answer">Python has easy-to-use syntax and powerful libraries such as NumPy, Pandas, Matplotlib and Seaborn. These libraries support data processing, numerical analysis and visualisation.</div>
+      </details>
+
+      <details class="qa">
+        <summary>3. What is NumPy?</summary>
+        <div class="qa-answer">NumPy is a Python library for numerical computing. It provides multidimensional arrays and efficient mathematical operations.</div>
+      </details>
+
+      <details class="qa">
+        <summary>4. What is Pandas?</summary>
+        <div class="qa-answer">Pandas is a Python library used for data manipulation and analysis. Its main data structures are Series and DataFrame.</div>
+      </details>
+
+      <details class="qa">
+        <summary>5. What is the difference between Series and DataFrame?</summary>
+        <div class="qa-answer">A Series is a one-dimensional labelled data structure. A DataFrame is a two-dimensional labelled structure containing rows and columns.</div>
+      </details>
+
+      <details class="qa">
+        <summary>6. What is the difference between NumPy array and Python list?</summary>
+        <div class="qa-answer">A NumPy array supports efficient vectorised numerical operations and generally stores elements using a common data type. A Python list is more flexible and can contain different object types.</div>
+      </details>
+
+      <details class="qa">
+        <summary>7. What is the difference between loc and iloc?</summary>
+        <div class="qa-answer">loc selects data using index or column labels. iloc selects data using integer positions.</div>
+      </details>
+
+      <details class="qa">
+        <summary>8. How do you read a CSV file in Pandas?</summary>
+        <div class="qa-answer">Use pd.read_csv("filename.csv"). It loads the CSV data into a Pandas DataFrame.</div>
+      </details>
+
+      <details class="qa">
+        <summary>9. How do you identify missing values?</summary>
+        <div class="qa-answer">Use df.isnull().sum() to calculate the number of missing values in each column.</div>
+      </details>
+
+      <details class="qa">
+        <summary>10. What is the difference between dropna() and fillna()?</summary>
+        <div class="qa-answer">dropna() removes rows or columns containing missing values. fillna() replaces missing values with specified or calculated values.</div>
+      </details>
+
+      <details class="qa">
+        <summary>11. How do you remove duplicate rows?</summary>
+        <div class="qa-answer">Use df.drop_duplicates() to remove duplicate rows. You can specify subset columns to identify duplicates using selected fields.</div>
+      </details>
+
+      <details class="qa">
+        <summary>12. What is groupby() in Pandas?</summary>
+        <div class="qa-answer">groupby() divides data into groups based on one or more columns and allows aggregations such as sum, mean, count and maximum.</div>
+      </details>
+
+      <details class="qa">
+        <summary>13. What is the difference between merge() and concat()?</summary>
+        <div class="qa-answer">merge() combines DataFrames using matching columns or indexes. concat() combines DataFrames along rows or columns.</div>
+      </details>
+
+      <details class="qa">
+        <summary>14. What is EDA?</summary>
+        <div class="qa-answer">Exploratory Data Analysis is the process of examining data using statistics and visualisations to understand its structure, distributions, relationships and potential problems.</div>
+      </details>
+
+      <details class="qa">
+        <summary>15. What is the difference between mean, median and mode?</summary>
+        <div class="qa-answer">Mean is the arithmetic average. Median is the middle value after sorting. Mode is the most frequently occurring value.</div>
+      </details>
+
+      <details class="qa">
+        <summary>16. What is standard deviation?</summary>
+        <div class="qa-answer">Standard deviation measures how spread out values are around the mean. A higher standard deviation indicates greater variability.</div>
+      </details>
+
+      <details class="qa">
+        <summary>17. What is correlation?</summary>
+        <div class="qa-answer">Correlation measures the strength and direction of a relationship between two variables. It does not by itself establish causation.</div>
+      </details>
+
+      <details class="qa">
+        <summary>18. What is an outlier?</summary>
+        <div class="qa-answer">An outlier is a data point that differs substantially from the general pattern of the data. It can be investigated using methods such as the IQR rule or standard scores.</div>
+      </details>
+
+      <details class="qa">
+        <summary>19. What is the difference between apply() and map()?</summary>
+        <div class="qa-answer">Series.map() maps values using a function or mapping object. apply() applies a function along a Series or DataFrame axis.</div>
+      </details>
+
+      <details class="qa">
+        <summary>20. What is a pivot table?</summary>
+        <div class="qa-answer">A pivot table summarises data by grouping values across rows and columns and applying aggregation functions. Pandas provides pivot_table() for this purpose.</div>
+      </details>
+
+      <details class="qa">
+        <summary>21. What is the difference between Matplotlib and Seaborn?</summary>
+        <div class="qa-answer">Matplotlib is a general-purpose plotting library with detailed customisation. Seaborn builds on Matplotlib and provides convenient statistical visualisation functions.</div>
+      </details>
+
+      <details class="qa">
+        <summary>22. How do you handle outliers?</summary>
+        <div class="qa-answer">First investigate why the outliers exist. Depending on the business context, they may be valid observations, data errors or unusual events. Possible treatments include correction, exclusion, transformation or robust analysis.</div>
+      </details>
+
+      <details class="qa">
+        <summary>23. How do you convert a column to datetime?</summary>
+        <div class="qa-answer">Use pd.to_datetime(df["DateColumn"], errors="coerce"). Invalid values become missing datetime values when errors is set to coerce.</div>
+      </details>
+
+      <details class="qa">
+        <summary>24. What is vectorisation in NumPy?</summary>
+        <div class="qa-answer">Vectorisation performs operations on entire arrays without requiring explicit Python loops for each element. It often improves performance and makes numerical code easier to express.</div>
+      </details>
+
+      <details class="qa">
+        <summary>25. Explain a typical data analytics workflow.</summary>
+        <div class="qa-answer">Understand the business problem, collect data, inspect and clean it, transform the data, perform EDA, analyse patterns, create visualisations, communicate insights and document the results.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Business Understanding</div>
+      <h2>Real-World <span class="gold">Case Studies</span></h2>
+      <p>Understand how Python analytics helps organisations solve practical business problems.</p>
+    </div>
+
+    <div class="case-grid">
+      <div class="case">
+        <h3>Case Study 01: Retail Sales</h3>
+        <p><b>Problem:</b> A retail company cannot clearly identify its best-performing products and regions.</p>
+        <p><b>Solution:</b> Clean sales data, group by product and region, calculate revenue and visualise monthly performance.</p>
+        <p><b>Business Value:</b> Supports product and regional performance decisions.</p>
+      </div>
+
+      <div class="case">
+        <h3>Case Study 02: Customer Analysis</h3>
+        <p><b>Problem:</b> An online business wants to understand purchasing behaviour.</p>
+        <p><b>Solution:</b> Analyse order frequency, customer spending, product categories and repeat purchases.</p>
+        <p><b>Business Value:</b> Helps the business understand customer segments and purchasing patterns.</p>
+      </div>
+
+      <div class="case">
+        <h3>Case Study 03: Student Analytics</h3>
+        <p><b>Problem:</b> An institute wants to understand student performance across courses.</p>
+        <p><b>Solution:</b> Analyse marks, attendance, subject averages and pass percentages.</p>
+        <p><b>Business Value:</b> Helps identify learning gaps and improve academic reporting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <div class="eyebrow">Final Capstone Project</div>
+      <h2>Build Your Own <span class="gold">Python Analytics Portfolio</span></h2>
+      <p>
+        Complete an end-to-end project using a real-world dataset.
+        Import the data, clean missing values, remove duplicates,
+        transform columns, perform EDA, calculate statistical metrics,
+        create visualisations and present actionable business insights.
+      </p>
+      <a href="contact.html" class="btn btn-primary">Start Learning Python Analytics →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html">KN<span> TECH</span>
+          <small>IT TRAINING & CAREER DEVELOPMENT</small>
+        </a>
+        <p style="margin-top:17px">
+          Practical technology training designed to develop skills,
+          confidence and career opportunities.
+        </p>
+        <p class="gold" style="margin-top:15px;font-weight:800;letter-spacing:2px">
+          LEARN. BUILD. SHARE.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="course.html">All Courses</a>
+        <a href="services.html">Services</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div>
+        <h3>Learning Areas</h3>
+        <a href="python-programming.html">Python Programming</a>
+        <a href="sql-database-development.html">SQL Development</a>
+        <a href="advanced-excel.html">Advanced Excel</a>
+        <a href="power-bi.html">Power BI</a>
+        <a href="python-data-analytics.html">Python Data Analytics</a>
+      </div>
+
+      <div>
+        <h3>Get in Touch</h3>
+        <p>Interested in learning Python for Data Analytics?</p>
+        <p style="margin-top:10px">Connect with KN Tech for course details and training enquiries.</p>
+        <a class="gold" href="contact.html" style="margin-top:15px;font-weight:800">Send an Enquiry →</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+      <a href="course.html">← Back to All Courses</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+  backTop.classList.toggle("show", window.scrollY > 400);
+});
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

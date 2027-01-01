@@ -1,0 +1,1111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Advanced Python and Object-Oriented Programming course by KN Tech. Learn OOP, decorators, generators, advanced functions and software development through projects.">
+<title>Advanced Python & OOP | KN Tech</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#06172e;
+ --navy2:#0a2341;
+ --navy3:#102b4b;
+ --gold:#dcb765;
+ --gold2:#f2d58f;
+ --white:#f7f8fb;
+ --muted:#bac7d8;
+ --line:rgba(220,183,101,.25);
+ --cyan:#5dc9e8;
+ --card:rgba(255,255,255,.045);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1180px,92%);margin:auto}
+section{padding:85px 0}
+.section-tag{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font:700 clamp(30px,4vw,43px)/1.2 'Playfair Display',serif;margin-bottom:15px}
+.section-desc{color:var(--muted);max-width:750px}
+.gold{color:var(--gold)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:13px 22px;border-radius:8px;font-weight:800;border:1px solid var(--gold);transition:.25s}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-3px)}
+.btn-outline{color:var(--gold)}
+.btn-outline:hover{background:var(--gold);color:var(--navy)}
+header{position:sticky;top:0;z-index:100;background:rgba(6,23,46,.96);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:900;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:13px;color:var(--muted);font-weight:700}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 12px;border-radius:6px;font-size:20px;cursor:pointer}
+
+/* HERO */
+.hero{
+ position:relative;overflow:hidden;padding:100px 0 85px;
+ background:
+ radial-gradient(circle at 85% 25%,rgba(93,201,232,.12),transparent 30%),
+ radial-gradient(circle at 10% 90%,rgba(220,183,101,.12),transparent 35%),
+ linear-gradient(135deg,#06172e,#0b2848);
+}
+.hero:after{content:"OOP";position:absolute;right:0;bottom:-85px;font-size:clamp(150px,25vw,320px);font-weight:900;color:rgba(255,255,255,.025);pointer-events:none}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:30px}
+.breadcrumb a{color:var(--gold)}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center;position:relative;z-index:2}
+.course-number{display:inline-block;color:var(--gold);border:1px solid var(--line);padding:7px 13px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:20px}
+.hero h1{font:800 clamp(42px,6vw,65px)/1.12 'Playfair Display',serif;margin-bottom:22px}
+.hero h1 span{color:var(--gold)}
+.hero-text{color:var(--muted);font-size:16px;max-width:650px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-card{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.python-icon{width:90px;height:90px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#ffd76a,#4a9bd5);color:#071a32;font-size:35px;font-weight:900;margin-bottom:22px}
+.hero-card h3{font-size:22px;margin-bottom:12px}
+.hero-card p{color:var(--muted);font-size:14px}
+.quick-info{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+.info-item{border-top:1px solid var(--line);padding-top:12px}
+.info-item strong{display:block;color:var(--gold);font-size:17px}
+.info-item span{font-size:11px;color:var(--muted)}
+
+/* COMMON CONTENT */
+.overview-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;margin-top:35px}
+.content-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:28px}
+.content-card h3{font-size:20px;margin-bottom:15px}
+.content-card p{color:var(--muted);font-size:14px;margin-bottom:12px}
+.check-list{list-style:none;margin-top:17px}
+.check-list li{color:var(--muted);font-size:14px;margin:10px 0}
+.check-list li:before{content:"✓";color:var(--gold);font-weight:900;margin-right:10px}
+.audience-list{display:grid;gap:12px}
+.audience-item{padding:14px;background:rgba(255,255,255,.035);border-radius:8px;border-left:3px solid var(--gold);font-size:13px;color:var(--muted)}
+.roadmap{margin-top:35px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.roadmap-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:23px}
+.roadmap-card .num{font-size:30px;color:var(--gold);font-weight:900}
+.roadmap-card h3{font-size:17px;margin:8px 0}
+.roadmap-card p{font-size:13px;color:var(--muted)}
+
+/* SYLLABUS */
+.syllabus{margin-top:35px;display:grid;gap:13px}
+.module{background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.module summary{cursor:pointer;list-style:none;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;font-weight:800}
+.module summary::-webkit-details-marker{display:none}
+.module summary:after{content:"＋";color:var(--gold);font-size:22px}
+.module[open] summary:after{content:"−"}
+.module-title{display:flex;align-items:center;gap:13px}
+.module-number{color:var(--gold);font-size:12px;white-space:nowrap}
+.module-body{padding:0 25px 23px;color:var(--muted);font-size:14px}
+.module-body ul{padding-left:20px;margin:12px 0}
+.module-body li{margin:6px 0}
+.module-body h4{color:var(--gold);margin-top:15px}
+
+/* CODE */
+.code-box{background:#030c18;border:1px solid rgba(93,201,232,.2);border-radius:12px;overflow:hidden;margin-top:25px}
+.code-head{padding:10px 16px;background:#0c2038;color:var(--muted);font-size:12px}
+pre{padding:20px;overflow-x:auto;color:#b9e4ff;font-size:13px;line-height:1.8}
+.code-note{padding:0 20px 20px;color:var(--muted);font-size:13px}
+
+/* GRIDS */
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+.project-card{border:1px solid var(--line);background:var(--card);padding:24px;border-radius:13px}
+.project-icon{font-size:27px;margin-bottom:14px}
+.project-card h3{font-size:17px;margin-bottom:9px}
+.project-card p{font-size:13px;color:var(--muted)}
+.project-card span{display:inline-block;color:var(--gold);font-size:11px;font-weight:800;margin-top:15px}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.case-card{padding:25px;border-radius:13px;background:linear-gradient(145deg,#0c2948,#091b34);border:1px solid var(--line)}
+.case-card h3{color:var(--gold);font-size:17px;margin-bottom:12px}
+.case-card p{font-size:13px;color:var(--muted);margin-bottom:10px}
+.case-card strong{color:var(--white)}
+.career-table{width:100%;border-collapse:collapse;margin-top:30px;font-size:13px;min-width:650px}
+.career-table th,.career-table td{padding:15px;text-align:left;border-bottom:1px solid var(--line)}
+.career-table th{color:var(--gold);background:rgba(220,183,101,.07)}
+.career-table td{color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.interview-list{display:grid;gap:12px;margin-top:30px}
+.interview-item{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.interview-item summary{cursor:pointer;list-style:none;padding:17px 20px;font-size:14px;font-weight:800}
+.interview-item summary::-webkit-details-marker{display:none}
+.interview-item summary:before{content:"Q.";color:var(--gold);margin-right:10px}
+.answer{padding:0 20px 18px;color:var(--muted);font-size:13px}
+.cta{background:linear-gradient(120deg,#102b4b,#07182e);border:1px solid var(--line);border-radius:20px;padding:55px;text-align:center}
+.cta h2{font:700 36px 'Playfair Display',serif;margin-bottom:15px}
+.cta p{color:var(--muted);margin:0 auto 25px;max-width:650px}
+footer{border-top:1px solid var(--line);padding:55px 0 20px;background:#041020}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px;margin-bottom:40px}
+.footer-brand p{color:var(--muted);font-size:13px;margin-top:15px;max-width:300px}
+.footer-col h4{color:var(--gold);font-size:14px;margin-bottom:15px}
+.footer-col a{display:block;color:var(--muted);font-size:12px;margin:9px 0}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:11px;flex-wrap:wrap}
+.back-top{position:fixed;bottom:20px;right:20px;width:43px;height:43px;border-radius:50%;border:1px solid var(--gold);background:var(--gold);color:var(--navy);font-size:20px;font-weight:900;cursor:pointer;display:none;z-index:80}
+
+@media(max-width:900px){
+ .hero-grid,.overview-grid{grid-template-columns:1fr}
+ .hero-card{max-width:550px}
+ .roadmap,.project-grid,.case-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+ section{padding:65px 0}
+ .menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:76px;left:0;width:100%;background:#071a32;padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+ .nav-links.show{display:flex}
+ .hero{padding:65px 0}
+ .roadmap,.project-grid,.case-grid{grid-template-columns:1fr}
+ .cta{padding:35px 20px}
+ .cta h2{font-size:28px}
+}
+@media(max-width:480px){
+ .footer-grid{grid-template-columns:1fr}
+ .hero h1{font-size:40px}
+ .hero-buttons .btn{width:100%}
+ .quick-info{grid-template-columns:1fr 1fr}
+ .module summary{padding:16px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="index.html" class="logo">KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="about.html">About Me</a>
+   <a href="course.html" class="active">Courses</a>
+   <a href="services.html">Services</a>
+   <a href="blogs.html">Blogs</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="container">
+  <div class="breadcrumb">
+   <a href="index.html">Home</a> /
+   <a href="course.html">Courses</a> /
+   Advanced Python & OOP
+  </div>
+
+  <div class="hero-grid">
+   <div>
+    <div class="course-number">COURSE 02 · ADVANCED PROGRAMMING</div>
+    <h1>Advanced Python <span>& OOP</span></h1>
+    <p class="hero-text">
+     Move beyond basic Python programming. Master object-oriented design,
+     advanced functions, decorators, generators, iterators, exception handling
+     and professional coding practices through practical application development.
+    </p>
+    <div class="hero-buttons">
+     <a href="#syllabus" class="btn btn-primary">Explore Full Syllabus →</a>
+     <a href="#enquiry" class="btn btn-outline">Enquire About Course</a>
+    </div>
+   </div>
+
+   <div class="hero-card">
+    <div class="python-icon">Py+</div>
+    <h3>Advanced Python & OOP</h3>
+    <p>Learn to design structured, reusable, maintainable and scalable Python applications.</p>
+    <div class="quick-info">
+     <div class="info-item"><strong>Intermediate</strong><span>Skill Level</span></div>
+     <div class="info-item"><strong>15 Modules</strong><span>Learning Structure</span></div>
+     <div class="info-item"><strong>Advanced</strong><span>Programming Concepts</span></div>
+     <div class="info-item"><strong>Projects</strong><span>Practical Training</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- OVERVIEW -->
+<section>
+ <div class="container">
+  <div class="section-tag">COURSE OVERVIEW</div>
+  <h2 class="section-title">Write Better Python. Build Better Applications.</h2>
+  <p class="section-desc">
+   This course develops your ability to design and implement software using
+   advanced Python programming techniques and object-oriented principles.
+  </p>
+
+  <div class="overview-grid">
+   <div class="content-card">
+    <h3>What will you learn?</h3>
+    <p>Understand how professional Python applications are structured and how to write code that is easier to reuse, test and maintain.</p>
+    <ul class="check-list">
+     <li>Master classes, objects and constructors.</li>
+     <li>Understand the four pillars of OOP.</li>
+     <li>Implement inheritance and polymorphism.</li>
+     <li>Use encapsulation and abstraction appropriately.</li>
+     <li>Understand method overriding and overloading concepts.</li>
+     <li>Work with decorators and generators.</li>
+     <li>Understand iterators and context managers.</li>
+     <li>Use advanced exception handling.</li>
+     <li>Organise projects using modules and packages.</li>
+     <li>Write and test reusable application components.</li>
+    </ul>
+   </div>
+
+   <div class="content-card">
+    <h3>Who should join?</h3>
+    <div class="audience-list">
+     <div class="audience-item">Learners who have completed Python fundamentals.</div>
+     <div class="audience-item">Aspiring Python software developers.</div>
+     <div class="audience-item">Students preparing for technical interviews.</div>
+     <div class="audience-item">Developers who want to improve code quality.</div>
+     <div class="audience-item">Learners preparing for backend and application development.</div>
+    </div>
+    <h3 style="margin-top:25px">Prerequisites</h3>
+    <p>Basic knowledge of Python variables, conditions, loops, functions, collections and file handling is recommended.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ROADMAP -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="section-tag">ADVANCED LEARNING ROADMAP</div>
+  <h2 class="section-title">From Python Coder to Application Developer</h2>
+  <div class="roadmap">
+   <div class="roadmap-card">
+    <div class="num">01</div>
+    <h3>Object-Oriented Foundation</h3>
+    <p>Classes, objects, constructors, instance attributes, class attributes and methods.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">02</div>
+    <h3>Advanced OOP Design</h3>
+    <p>Inheritance, polymorphism, abstraction, encapsulation, composition and special methods.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">03</div>
+    <h3>Advanced Python Features</h3>
+    <p>Decorators, generators, iterators, context managers, modules and exception handling.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">04</div>
+    <h3>Professional Development</h3>
+    <p>Type hints, testing, debugging, logging and clean code practices.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">05</div>
+    <h3>Application Architecture</h3>
+    <p>Project structure, reusable components, design principles and application organisation.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">06</div>
+    <h3>Industry Project</h3>
+    <p>Develop and demonstrate a complete Python application using OOP principles.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SYLLABUS -->
+<section id="syllabus">
+ <div class="container">
+  <div class="section-tag">DETAILED CURRICULUM</div>
+  <h2 class="section-title">Advanced Python & OOP Syllabus</h2>
+  <p class="section-desc">Explore each module to understand the topics and practical exercises.</p>
+
+  <div class="syllabus">
+
+   <details class="module" open>
+    <summary><span class="module-title"><span class="module-number">MODULE 01</span> Advanced Python Revision</span></summary>
+    <div class="module-body">
+     <p>Revise important Python fundamentals before moving into advanced programming.</p>
+     <ul>
+      <li>Python execution model and object references.</li>
+      <li>Mutable and immutable objects.</li>
+      <li>Variable scope and namespaces.</li>
+      <li>Advanced list and dictionary operations.</li>
+      <li>Comprehensions and unpacking.</li>
+      <li>Functions as first-class objects.</li>
+      <li>Shallow copy and deep copy.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Explore object references, mutable lists and the difference between shallow and deep copies.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 02</span> Introduction to OOP</span></summary>
+    <div class="module-body">
+     <p>Understand the object-oriented approach to designing software.</p>
+     <ul>
+      <li>Procedural programming vs object-oriented programming.</li>
+      <li>What is a class?</li>
+      <li>What is an object?</li>
+      <li>Class definition and object creation.</li>
+      <li>Attributes and methods.</li>
+      <li>Instance attributes and class attributes.</li>
+      <li>Understanding self.</li>
+      <li>Constructors using __init__().</li>
+      <li>Object identity and references.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Create an Employee class with employee ID, name, department and salary details.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 03</span> Encapsulation</span></summary>
+    <div class="module-body">
+     <p>Understand how classes organise and control access to their data.</p>
+     <ul>
+      <li>Meaning and purpose of encapsulation.</li>
+      <li>Public attributes and methods.</li>
+      <li>Single underscore naming convention.</li>
+      <li>Double underscore name mangling.</li>
+      <li>Getters and setters.</li>
+      <li>Property decorator.</li>
+      <li>Data validation inside classes.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Create a BankAccount class that validates deposits and withdrawals and protects its internal balance from accidental direct modification.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 04</span> Inheritance</span></summary>
+    <div class="module-body">
+     <p>Learn how one class can reuse and extend the behaviour of another class.</p>
+     <ul>
+      <li>Parent class and child class.</li>
+      <li>Single inheritance.</li>
+      <li>Multiple inheritance.</li>
+      <li>Multilevel inheritance.</li>
+      <li>Hierarchical inheritance.</li>
+      <li>Hybrid inheritance.</li>
+      <li>super() function.</li>
+      <li>Method overriding.</li>
+      <li>Method Resolution Order (MRO).</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Design an employee hierarchy with Manager, Developer and Analyst classes inheriting from Employee.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 05</span> Polymorphism</span></summary>
+    <div class="module-body">
+     <p>Understand how different objects can provide a common interface with different behaviours.</p>
+     <ul>
+      <li>Meaning of polymorphism.</li>
+      <li>Method overriding.</li>
+      <li>Duck typing.</li>
+      <li>Operator overloading.</li>
+      <li>Special methods and dunder methods.</li>
+      <li>__str__() and __repr__().</li>
+      <li>__add__(), __eq__() and __len__().</li>
+      <li>Polymorphism through common interfaces.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Create a payment system where different payment classes implement their own process_payment() method.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 06</span> Abstraction</span></summary>
+    <div class="module-body">
+     <p>Learn how to define essential behaviour while hiding implementation details.</p>
+     <ul>
+      <li>Meaning and purpose of abstraction.</li>
+      <li>Abstract classes.</li>
+      <li>Abstract methods.</li>
+      <li>abc module.</li>
+      <li>ABC base class.</li>
+      <li>@abstractmethod decorator.</li>
+      <li>Implementing abstract classes.</li>
+      <li>Interfaces and protocols: introductory concepts.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Create an abstract Notification class and implement EmailNotification and SMSNotification subclasses.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 07</span> Class Methods and Static Methods</span></summary>
+    <div class="module-body">
+     <p>Understand different types of methods and when to use them.</p>
+     <ul>
+      <li>Instance methods.</li>
+      <li>Class methods.</li>
+      <li>@classmethod decorator.</li>
+      <li>Static methods.</li>
+      <li>@staticmethod decorator.</li>
+      <li>Factory methods.</li>
+      <li>Alternative constructors.</li>
+      <li>Choosing the correct method type.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Create a Student class with a class method to create an object from a formatted string.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 08</span> Composition and Aggregation</span></summary>
+    <div class="module-body">
+     <p>Understand how objects can be connected to build larger systems.</p>
+     <ul>
+      <li>Object relationships.</li>
+      <li>Composition: has-a relationship.</li>
+      <li>Aggregation.</li>
+      <li>Composition vs inheritance.</li>
+      <li>Dependency between objects.</li>
+      <li>Designing classes with responsibilities.</li>
+      <li>Reducing tight coupling.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Build a Department and Employee model where a department manages employee objects.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 09</span> Decorators</span></summary>
+    <div class="module-body">
+     <p>Learn how decorators extend or modify the behaviour of functions and methods.</p>
+     <ul>
+      <li>Functions as objects.</li>
+      <li>Nested functions.</li>
+      <li>Returning functions.</li>
+      <li>Closures.</li>
+      <li>Decorator fundamentals.</li>
+      <li>Writing custom decorators.</li>
+      <li>Decorators with arguments.</li>
+      <li>functools.wraps.</li>
+      <li>Common built-in decorators: property, classmethod and staticmethod.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Create a logging decorator that records when a function starts and finishes.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 10</span> Iterators and Generators</span></summary>
+    <div class="module-body">
+     <p>Understand how Python produces values one at a time.</p>
+     <ul>
+      <li>Iterable vs iterator.</li>
+      <li>iter() and next().</li>
+      <li>Iterator protocol.</li>
+      <li>Creating custom iterators.</li>
+      <li>Generator functions.</li>
+      <li>yield keyword.</li>
+      <li>Generator expressions.</li>
+      <li>yield from.</li>
+      <li>Lazy evaluation and memory efficiency.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Create a generator that produces a sequence of numbers and another that reads records one at a time.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 11</span> Context Managers</span></summary>
+    <div class="module-body">
+     <p>Learn to manage resources safely and automatically.</p>
+     <ul>
+      <li>What is a context manager?</li>
+      <li>with statement.</li>
+      <li>Resource management.</li>
+      <li>__enter__() and __exit__().</li>
+      <li>Creating custom context managers.</li>
+      <li>contextlib module.</li>
+      <li>contextmanager decorator.</li>
+      <li>Managing files and other resources.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Create a custom context manager that records the start and completion of an operation.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 12</span> Advanced Exception Handling</span></summary>
+    <div class="module-body">
+     <p>Build applications that handle failures in a controlled and understandable way.</p>
+     <ul>
+      <li>Exception hierarchy.</li>
+      <li>Built-in exception types.</li>
+      <li>Multiple except blocks.</li>
+      <li>Exception chaining.</li>
+      <li>raise and assert.</li>
+      <li>Custom exception classes.</li>
+      <li>finally block and resource cleanup.</li>
+      <li>Designing meaningful error messages.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Develop custom exceptions for invalid account balance, invalid age and insufficient funds.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 13</span> Modules, Packages and Project Structure</span></summary>
+    <div class="module-body">
+     <p>Organise code into professional, reusable project structures.</p>
+     <ul>
+      <li>Module creation and imports.</li>
+      <li>Packages and subpackages.</li>
+      <li>Absolute and relative imports.</li>
+      <li>__init__.py.</li>
+      <li>if __name__ == "__main__".</li>
+      <li>Virtual environments.</li>
+      <li>Dependency management with pip.</li>
+      <li>requirements.txt.</li>
+      <li>Project folder organisation.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Divide a student management application into models, services, utilities and main application modules.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 14</span> Testing, Debugging and Clean Code</span></summary>
+    <div class="module-body">
+     <p>Learn techniques that improve application reliability and maintainability.</p>
+     <ul>
+      <li>Debugging and tracing errors.</li>
+      <li>Using Python debugger (pdb).</li>
+      <li>Introduction to logging.</li>
+      <li>Unit testing concepts.</li>
+      <li>unittest framework.</li>
+      <li>Introduction to pytest.</li>
+      <li>Assertions and test cases.</li>
+      <li>Type hints and annotations.</li>
+      <li>Docstrings and code documentation.</li>
+      <li>PEP 8 coding conventions.</li>
+     </ul>
+     <h4>Practical Exercise</h4>
+     <p>Write unit tests for a calculator and validate expected results and error conditions.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 15</span> Design Principles and Final Project</span></summary>
+    <div class="module-body">
+     <p>Apply software design concepts to create maintainable Python applications.</p>
+     <ul>
+      <li>Introduction to SOLID principles.</li>
+      <li>Single Responsibility Principle.</li>
+      <li>Open/Closed Principle.</li>
+      <li>Liskov Substitution Principle.</li>
+      <li>Interface Segregation Principle.</li>
+      <li>Dependency Inversion Principle.</li>
+      <li>Introduction to common design patterns.</li>
+      <li>Factory and Singleton pattern concepts.</li>
+      <li>Application design and code organisation.</li>
+     </ul>
+     <h4>Final Practical Activity</h4>
+     <p>Develop a complete management application using OOP, validation, file or database persistence and testing.</p>
+    </div>
+   </details>
+
+  </div>
+ </div>
+</section>
+
+<!-- OOP EXAMPLE -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="section-tag">UNDERSTAND OOP THROUGH CODE</div>
+  <h2 class="section-title">Practical Example: Class and Object</h2>
+  <p class="section-desc">A simple employee example demonstrates how a class defines a structure and an object uses it.</p>
+
+  <div class="code-box">
+   <div class="code-head">employee.py · Class and Object Example</div>
+   <pre><code>class Employee:
+
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def display_details(self):
+        print("Employee:", self.name)
+        print("Salary:", self.salary)
+
+
+# Creating objects
+emp1 = Employee("Ravi", 45000)
+emp2 = Employee("Priya", 55000)
+
+emp1.display_details()
+emp2.display_details()</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong><br>
+    <strong>class Employee:</strong> Defines the class.<br>
+    <strong>__init__():</strong> Initialises the object's attributes.<br>
+    <strong>self:</strong> Refers to the current instance.<br>
+    <strong>emp1 and emp2:</strong> Two separate Employee objects.<br>
+    <strong>display_details():</strong> A method that displays the object's information.
+   </div>
+  </div>
+
+  <div class="code-box">
+   <div class="code-head">inheritance.py · Inheritance Example</div>
+   <pre><code>class Employee:
+
+    def work(self):
+        print("Employee is working")
+
+
+class Developer(Employee):
+
+    def write_code(self):
+        print("Developer is writing Python code")
+
+
+dev = Developer()
+
+dev.work()
+dev.write_code()</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong>
+    Developer inherits from Employee. Therefore, a Developer object can use both
+    the inherited work() method and its own write_code() method.
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section>
+ <div class="container">
+  <div class="section-tag">PROJECT-BASED LEARNING</div>
+  <h2 class="section-title">Advanced Python Projects</h2>
+  <p class="section-desc">Build applications that demonstrate your understanding of OOP and advanced Python concepts.</p>
+
+  <div class="project-grid">
+   <div class="project-card">
+    <div class="project-icon">🏦</div>
+    <h3>1. Banking Management System</h3>
+    <p>Manage accounts, deposits, withdrawals, transaction records and balance validation using OOP.</p>
+    <span>LEVEL: INTERMEDIATE</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">🏫</div>
+    <h3>2. College Management System</h3>
+    <p>Manage students, teachers, courses and departments using classes and object relationships.</p>
+    <span>LEVEL: INTERMEDIATE</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">🛒</div>
+    <h3>3. E-Commerce Application</h3>
+    <p>Implement products, shopping carts, orders and payment behaviour using OOP.</p>
+    <span>LEVEL: ADVANCED</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">🚗</div>
+    <h3>4. Vehicle Rental System</h3>
+    <p>Manage vehicles, customers, rental bookings and pricing using inheritance and polymorphism.</p>
+    <span>LEVEL: INTERMEDIATE</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">📦</div>
+    <h3>5. Inventory Management</h3>
+    <p>Track products, stock, categories, purchase records and inventory operations.</p>
+    <span>LEVEL: ADVANCED</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">🔔</div>
+    <h3>6. Notification Framework</h3>
+    <p>Design reusable email, SMS and application notification classes using abstraction and polymorphism.</p>
+    <span>LEVEL: ADVANCED</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- LEARNING OUTCOMES -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="section-tag">LEARNING OUTCOMES</div>
+  <h2 class="section-title">What Will You Be Able to Do?</h2>
+  <div class="overview-grid">
+   <div class="content-card">
+    <h3>Advanced Technical Skills</h3>
+    <ul class="check-list">
+     <li>Design classes and object relationships.</li>
+     <li>Implement all four OOP principles.</li>
+     <li>Use inheritance and polymorphism effectively.</li>
+     <li>Create decorators and generators.</li>
+     <li>Build custom iterators and context managers.</li>
+     <li>Handle exceptions and resources correctly.</li>
+     <li>Organise multi-module Python applications.</li>
+     <li>Write and execute unit tests.</li>
+    </ul>
+   </div>
+   <div class="content-card">
+    <h3>Professional Development Skills</h3>
+    <ul class="check-list">
+     <li>Write reusable and maintainable code.</li>
+     <li>Understand application architecture.</li>
+     <li>Apply basic software design principles.</li>
+     <li>Debug and test application components.</li>
+     <li>Explain OOP concepts in interviews.</li>
+     <li>Build a portfolio of Python projects.</li>
+     <li>Prepare for specialised Python development training.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CAREER -->
+<section>
+ <div class="container">
+  <div class="section-tag">CAREER OPPORTUNITIES</div>
+  <h2 class="section-title">Career Paths After Advanced Python</h2>
+  <p class="section-desc">Advanced Python is a foundation for software development roles. The additional skills listed below are also important.</p>
+
+  <div class="table-wrap">
+   <table class="career-table">
+    <thead>
+     <tr>
+      <th>Career Role</th>
+      <th>Additional Skills</th>
+      <th>Typical Responsibilities</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td>Python Developer</td>
+      <td>APIs, databases, testing, frameworks</td>
+      <td>Develop and maintain Python applications.</td>
+     </tr>
+     <tr>
+      <td>Backend Developer</td>
+      <td>FastAPI, Flask, Django, SQL, REST APIs</td>
+      <td>Develop server-side application logic.</td>
+     </tr>
+     <tr>
+      <td>Software Developer</td>
+      <td>Data structures, algorithms, Git, testing</td>
+      <td>Design, implement and test software.</td>
+     </tr>
+     <tr>
+      <td>Automation Developer</td>
+      <td>OS, APIs, scripting, automation tools</td>
+      <td>Automate workflows and repetitive processes.</td>
+     </tr>
+     <tr>
+      <td>QA Automation Engineer</td>
+      <td>Pytest, Selenium, Playwright, testing</td>
+      <td>Develop and execute automated tests.</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+  <p style="color:var(--muted);font-size:12px;margin-top:12px">
+   Career outcomes depend on project experience, interview performance, additional technical skills and employer requirements.
+  </p>
+ </div>
+</section>
+
+<!-- INTERVIEW QUESTIONS -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="section-tag">INTERVIEW PREPARATION</div>
+  <h2 class="section-title">Advanced Python Interview Questions</h2>
+  <p class="section-desc">Practise these important questions to strengthen your understanding of advanced Python and OOP.</p>
+
+  <div class="interview-list">
+
+   <details class="interview-item">
+    <summary>What is object-oriented programming?</summary>
+    <div class="answer">Object-oriented programming is a programming paradigm that organises code around objects containing data and behaviour. Python supports OOP through classes and objects.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between a class and an object?</summary>
+    <div class="answer">A class is a blueprint defining attributes and methods. An object is an instance created from that class.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What are the four pillars of OOP?</summary>
+    <div class="answer">Encapsulation, inheritance, polymorphism and abstraction are commonly described as the four pillars of OOP.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the purpose of self?</summary>
+    <div class="answer">self refers to the current instance of a class. It is used in instance methods to access the instance's attributes and other methods.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between instance and class variables?</summary>
+    <div class="answer">Instance variables belong to individual objects. Class variables are defined on the class and are shared through the class unless an instance shadows them with its own attribute.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is inheritance?</summary>
+    <div class="answer">Inheritance allows a child class to reuse and extend attributes and methods from a parent class.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is method overriding?</summary>
+    <div class="answer">Method overriding occurs when a subclass provides its own implementation of a method already defined in its parent class.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>Does Python support method overloading?</summary>
+    <div class="answer">Python does not support traditional signature-based method overloading in the same way as some languages. Similar behaviour can be implemented using default arguments, variable-length arguments or dispatch techniques.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is polymorphism?</summary>
+    <div class="answer">Polymorphism allows different objects to respond to a common operation in their own ways. Python supports it through overriding, duck typing and operator overloading.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is encapsulation?</summary>
+    <div class="answer">Encapsulation groups data and methods inside a class and provides controlled ways to interact with that data. Python uses naming conventions and properties to support this.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is abstraction?</summary>
+    <div class="answer">Abstraction exposes essential behaviour while hiding implementation details. Python provides abstract base classes through the abc module.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between @staticmethod and @classmethod?</summary>
+    <div class="answer">A static method does not automatically receive the instance or class. A class method receives the class as its first argument, commonly named cls.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a decorator?</summary>
+    <div class="answer">A decorator is a callable that takes another function or class and returns a modified or wrapped version of it.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a generator?</summary>
+    <div class="answer">A generator is an iterator-producing function or expression that yields values on demand. Generator functions use the yield keyword.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between an iterator and an iterable?</summary>
+    <div class="answer">An iterable can provide an iterator. An iterator produces values one at a time using next() and follows the iterator protocol.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the purpose of super()?</summary>
+    <div class="answer">super() provides a way to access methods from a parent or next class in the method resolution order, commonly used in inheritance.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is MRO in Python?</summary>
+    <div class="answer">Method Resolution Order defines the order in which Python searches classes for a method or attribute, particularly when inheritance is involved.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between shallow copy and deep copy?</summary>
+    <div class="answer">A shallow copy creates a new outer object but keeps references to nested objects. A deep copy recursively copies nested objects as well.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a context manager?</summary>
+    <div class="answer">A context manager manages setup and cleanup around a block of code. It is commonly used with the with statement for files and other resources.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between composition and inheritance?</summary>
+    <div class="answer">Inheritance models an is-a relationship. Composition models a has-a relationship in which an object contains or uses other objects to provide functionality.</div>
+   </details>
+
+  </div>
+ </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section>
+ <div class="container">
+  <div class="section-tag">INDUSTRY-STYLE CASE STUDIES</div>
+  <h2 class="section-title">Apply Advanced Python to Real Problems</h2>
+  <div class="case-grid">
+   <div class="case-card">
+    <h3>Case Study 01: Banking System</h3>
+    <p><strong>Problem:</strong> A bank needs a structured way to manage different types of accounts.</p>
+    <p><strong>Solution:</strong> Create an account hierarchy with separate savings and current account behaviours.</p>
+    <p><strong>Concepts:</strong> Classes, encapsulation, inheritance, polymorphism and exceptions.</p>
+   </div>
+   <div class="case-card">
+    <h3>Case Study 02: E-Commerce Platform</h3>
+    <p><strong>Problem:</strong> An online store needs to manage products, carts, orders and payment methods.</p>
+    <p><strong>Solution:</strong> Design independent classes for products, customers, orders and payment services.</p>
+    <p><strong>Concepts:</strong> Composition, abstraction, decorators and modular design.</p>
+   </div>
+   <div class="case-card">
+    <h3>Case Study 03: Notification System</h3>
+    <p><strong>Problem:</strong> An application must send notifications through different channels.</p>
+    <p><strong>Solution:</strong> Define a common notification interface and implement email, SMS and in-app services.</p>
+    <p><strong>Concepts:</strong> Abstraction, polymorphism, inheritance and clean architecture.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CAPSTONE -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="content-card">
+   <div class="section-tag">FINAL CAPSTONE PROJECT</div>
+   <h2 class="section-title">Build an Employee Management Application</h2>
+   <p>Develop a structured Python application to manage employee information and business operations.</p>
+   <div class="overview-grid">
+    <div>
+     <h3>Application Features</h3>
+     <ul class="check-list">
+      <li>Add and manage employee records.</li>
+      <li>Assign employees to departments.</li>
+      <li>Manage different employee roles.</li>
+      <li>Calculate salary and bonus information.</li>
+      <li>Search and update employee details.</li>
+      <li>Validate data and handle errors.</li>
+      <li>Store and retrieve records.</li>
+      <li>Generate employee reports.</li>
+     </ul>
+    </div>
+    <div>
+     <h3>Technical Implementation</h3>
+     <ul class="check-list">
+      <li>Class-based application design.</li>
+      <li>Inheritance and polymorphism.</li>
+      <li>Encapsulation and abstraction.</li>
+      <li>Composition and object relationships.</li>
+      <li>Custom exception classes.</li>
+      <li>Separate modules and packages.</li>
+      <li>Logging and unit testing.</li>
+      <li>Maintainable project structure.</li>
+     </ul>
+    </div>
+   </div>
+
+   <div class="code-box">
+    <div class="code-head">Suggested Project Structure</div>
+    <pre><code>employee_management/
+│
+├── main.py
+├── models/
+│   ├── employee.py
+│   └── department.py
+│
+├── services/
+│   └── employee_service.py
+│
+├── exceptions/
+│   └── custom_errors.py
+│
+├── utils/
+│   └── validators.py
+│
+├── tests/
+│   └── test_employee.py
+│
+└── data/
+    └── employees.json</code></pre>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<section id="enquiry">
+ <div class="container">
+  <div class="cta">
+   <div class="section-tag">TAKE THE NEXT STEP</div>
+   <h2>Ready to Become an <span class="gold">Advanced Python Developer?</span></h2>
+   <p>
+    Strengthen your Python knowledge, master OOP and learn to develop
+    structured applications through practical projects.
+   </p>
+   <a href="contact.html" class="btn btn-primary">Enquire About This Course →</a>
+  </div>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-brand">
+    <a href="index.html" class="logo">KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></a>
+    <p>Empowering learners with practical IT knowledge, professional skills and project-based learning.</p>
+    <p class="gold" style="font-weight:800;letter-spacing:2px">LEARN. BUILD. GROW.</p>
+   </div>
+
+   <div class="footer-col">
+    <h4>Quick Links</h4>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="course.html">All Courses</a>
+    <a href="services.html">Services</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Related Courses</h4>
+    <a href="python-programming.html">Python Programming</a>
+    <a href="python-backend-development.html">Python Backend Development</a>
+    <a href="python-data-analytics.html">Python Data Analytics</a>
+    <a href="data-science.html">Data Science</a>
+    <a href="machine-learning.html">Machine Learning</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Get in Touch</h4>
+    <a href="contact.html">Course Enquiry</a>
+    <a href="contact.html">Training Support</a>
+    <a href="contact.html">Career Guidance</a>
+    <a href="https://kesineninaveen.in">Website</a>
+   </div>
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+   <span>Designed for Learning. Built for Growth.</span>
+  </div>
+ </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+ navLinks.classList.toggle("show");
+ menuBtn.textContent=navLinks.classList.contains("show")?"✕":"☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.classList.remove("show");
+  menuBtn.textContent="☰";
+ });
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const backTop=document.getElementById("backTop");
+
+window.addEventListener("scroll",()=>{
+ backTop.style.display=window.scrollY>400?"block":"none";
+});
+
+backTop.addEventListener("click",()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,862 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Ethical Hacking fundamentals, penetration testing methodology, networking, Linux, vulnerability assessment and security reporting in authorised labs.">
+<title>Ethical Hacking | KN Tech Institute</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#06172e;--navy2:#0a2341;--navy3:#102b4b;
+ --gold:#dcb765;--gold2:#f2d58f;--white:#f7f8fb;
+ --muted:#bac7d8;--line:rgba(220,183,101,.25);
+ --cyan:#5dc9e8;--green:#65d6a4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.container{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:1000;background:rgba(6,23,46,.96);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:22px;font-weight:800;color:var(--gold)}
+.logo span{display:block;font-size:10px;letter-spacing:3px;color:var(--muted)}
+.nav-links{display:flex;gap:23px;align-items:center}
+.nav-links a{font-size:13px;color:var(--muted);font-weight:600}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 12px;border-radius:8px;font-size:20px}
+.hero{padding:85px 0 75px;background:radial-gradient(circle at 85% 20%,rgba(93,201,232,.10),transparent 28%),radial-gradient(circle at 10% 80%,rgba(220,183,101,.12),transparent 30%),linear-gradient(135deg,var(--navy),var(--navy2));border-bottom:1px solid var(--line)}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:25px}
+.breadcrumb a{color:var(--gold)}
+.eyebrow{display:inline-block;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:17px}
+h1,h2,h3{line-height:1.2}
+h1{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,68px);max-width:850px;margin-bottom:22px}
+h1 span{color:var(--gold)}
+.hero-desc{max-width:760px;color:var(--muted);font-size:17px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:13px 22px;border-radius:8px;font-weight:800;font-size:13px;transition:.25s}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-3px)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:rgba(220,183,101,.1)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:48px}
+.stat{padding:20px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px}
+.stat strong{display:block;font-size:24px;color:var(--gold)}
+.stat small{color:var(--muted);font-size:12px}
+section{padding:75px 0}
+.section-tag{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,43px);margin-bottom:18px}
+.section-desc{color:var(--muted);max-width:760px;margin-bottom:35px}
+.alt{background:var(--navy2)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+.panel{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:15px;padding:27px}
+.panel h3{font-size:20px;color:var(--gold);margin-bottom:15px}
+.check-list{list-style:none}
+.check-list li{padding:9px 0;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.06)}
+.check-list li::before{content:"✓";color:var(--gold);font-weight:800;margin-right:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:23px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card .number{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:2px}
+.card h3{font-size:18px;margin:12px 0;color:var(--white)}
+.card p{font-size:13px;color:var(--muted)}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.roadmap-item{padding:20px;border-left:3px solid var(--gold);background:rgba(255,255,255,.035);border-radius:0 10px 10px 0}
+.roadmap-item strong{display:block;color:var(--gold);margin-bottom:7px}
+.roadmap-item p{font-size:12px;color:var(--muted)}
+.module{margin-bottom:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.025)}
+.module summary{cursor:pointer;padding:17px 20px;list-style:none;display:flex;justify-content:space-between;gap:15px;font-weight:700;font-size:14px}
+.module summary::-webkit-details-marker{display:none}
+.module summary::after{content:"+";color:var(--gold);font-size:20px}
+.module[open] summary::after{content:"−"}
+.module summary span{color:var(--gold);margin-right:10px}
+.module-content{padding:0 20px 20px;color:var(--muted);font-size:13px}
+.module-content ul{padding-left:20px;margin-top:10px}
+.module-content li{margin:6px 0}
+.codebox{background:#030d1c;border:1px solid rgba(93,201,232,.2);border-radius:10px;padding:20px;margin:18px 0;overflow-x:auto}
+.codebox small{display:block;color:var(--cyan);margin-bottom:10px;font-weight:800}
+pre{color:#d8e8f5;font-size:12px;line-height:1.8;white-space:pre}
+.project-card{border-top:3px solid var(--gold)}
+.project-card h3{color:var(--gold)}
+.pill{display:inline-block;border:1px solid var(--line);color:var(--gold);border-radius:20px;padding:4px 10px;font-size:10px;margin:5px 4px 0 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:14px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--gold);background:rgba(220,183,101,.06)}
+td{color:var(--muted)}
+.qa{margin-bottom:12px}
+.qa summary{color:var(--white)}
+.qa p{padding-top:12px}
+.notice{border-left:4px solid var(--gold);padding:18px 20px;background:rgba(220,183,101,.06);border-radius:0 10px 10px 0;color:var(--muted);font-size:13px;margin:25px 0}
+.cta{background:linear-gradient(120deg,#102b4b,#183b5d);border:1px solid var(--line);border-radius:18px;padding:45px;text-align:center}
+.cta h2{font-family:'Playfair Display',serif;font-size:35px;margin-bottom:15px}
+.cta p{color:var(--muted);max-width:650px;margin:0 auto 25px}
+footer{padding:55px 0 20px;background:#030e1e;border-top:1px solid var(--line)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+footer h3{color:var(--gold);font-size:15px;margin-bottom:16px}
+footer p,footer a{color:var(--muted);font-size:12px}
+footer a{display:block;margin:8px 0}
+footer a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px;gap:15px;flex-wrap:wrap}
+.top-btn{position:fixed;bottom:22px;right:22px;background:var(--gold);color:var(--navy);border:0;border-radius:50%;width:42px;height:42px;font-size:19px;cursor:pointer;display:none}
+@media(max-width:950px){
+ .nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:var(--navy2);padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+ .nav-links.open{display:flex}.menu-btn{display:block}
+ .cards{grid-template-columns:repeat(2,1fr)}.roadmap{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .hero{padding:55px 0}section{padding:55px 0}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid-2,.cards{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr}
+ .cta{padding:30px 20px}.cta h2{font-size:28px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:400px){.footer-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:14px}}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a class="logo" href="index.html">KN TECH <span>LEARN. BUILD. GROW.</span></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="about.html">About Me</a>
+   <a href="course.html" class="active">Courses</a>
+   <a href="services.html">Services</a>
+   <a href="blogs.html">Blogs</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+ </div>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="container">
+  <div class="breadcrumb">
+   <a href="index.html">Home</a> / <a href="course.html">Courses</a> / Ethical Hacking
+  </div>
+  <div class="eyebrow">Course 20 · Advanced Cybersecurity Track</div>
+  <h1>Ethical <span>Hacking</span></h1>
+  <p class="hero-desc">
+   Learn how authorised security professionals assess systems, identify
+   weaknesses and recommend improvements. Understand penetration testing
+   methodology, security tools, web application security and professional reporting
+   through controlled laboratory exercises.
+  </p>
+  <div class="hero-actions">
+   <a href="contact.html" class="btn btn-gold">Enquire About This Course →</a>
+   <a href="#syllabus" class="btn btn-outline">Explore Complete Syllabus</a>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong>16</strong><small>Learning Modules</small></div>
+   <div class="stat"><strong>6+</strong><small>Practical Projects</small></div>
+   <div class="stat"><strong>Lab Based</strong><small>Practical Learning</small></div>
+   <div class="stat"><strong>Beginner</strong><small>Starting Level</small></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">Course Overview</div>
+  <h2 class="section-title">Think like a security professional. Work ethically.</h2>
+  <p class="section-desc">
+   Ethical hacking is an authorised security assessment process in which
+   professionals examine systems, applications and networks to identify
+   security weaknesses before they can be misused.
+  </p>
+  <div class="grid-2">
+   <div class="panel">
+    <h3>What is Ethical Hacking?</h3>
+    <p style="color:var(--muted);font-size:14px">
+     Organisations hire authorised security professionals to assess their
+     systems, identify vulnerabilities, document findings and help improve
+     their security. Ethical hacking requires written permission and a clearly
+     defined testing scope.
+    </p>
+    <div class="codebox">
+     <small>ETHICAL SECURITY ASSESSMENT CYCLE</small>
+     <pre>Authorisation
+      ↓
+Scope Definition
+      ↓
+Information Gathering
+      ↓
+Security Assessment
+      ↓
+Controlled Validation
+      ↓
+Documentation
+      ↓
+Remediation Recommendations
+      ↓
+Retesting</pre>
+    </div>
+   </div>
+   <div class="panel">
+    <h3>Who Should Learn This?</h3>
+    <ul class="check-list">
+     <li>Students and fresh graduates</li>
+     <li>Cybersecurity beginners</li>
+     <li>Networking and Linux learners</li>
+     <li>Aspiring penetration testers</li>
+     <li>Security operations professionals</li>
+     <li>Developers interested in application security</li>
+    </ul>
+   </div>
+  </div>
+  <div class="notice">
+   <strong style="color:var(--gold)">Important ethical and legal requirement:</strong>
+   All practical activities must be performed only on systems you own or have
+   explicit permission to assess. This course uses isolated lab environments,
+   intentionally vulnerable training applications and authorised test targets.
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="section-tag">Learning Journey</div>
+  <h2 class="section-title">Your path into ethical hacking</h2>
+  <div class="roadmap">
+   <div class="roadmap-item"><strong>01 · Foundations</strong><p>Networking, Linux, security principles and testing ethics.</p></div>
+   <div class="roadmap-item"><strong>02 · Assessment</strong><p>Information gathering, asset discovery and vulnerability assessment.</p></div>
+   <div class="roadmap-item"><strong>03 · Application Security</strong><p>Web technologies, common weaknesses and defensive validation.</p></div>
+   <div class="roadmap-item"><strong>04 · Professional Practice</strong><p>Evidence, risk rating, reporting, remediation and retesting.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="syllabus">
+ <div class="container">
+  <div class="section-tag">Complete Curriculum</div>
+  <h2 class="section-title">16 Detailed Learning Modules</h2>
+  <p class="section-desc">Expand each module to explore the topics and practical learning objectives.</p>
+
+  <details class="module">
+   <summary><span>MODULE 01</span> Introduction to Ethical Hacking</summary>
+   <div class="module-content">
+    <ul>
+     <li>What is ethical hacking?</li>
+     <li>Ethical hacker responsibilities</li>
+     <li>Ethical hacking versus malicious activity</li>
+     <li>Security assessment fundamentals</li>
+     <li>Penetration testing overview</li>
+     <li>Security testing types</li>
+     <li>Rules of engagement</li>
+     <li>Written permission and scope definition</li>
+     <li>Responsible disclosure</li>
+     <li>Professional ethics and legal awareness</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 02</span> Networking for Ethical Hacking</summary>
+   <div class="module-content">
+    <ul>
+     <li>Network architecture</li>
+     <li>OSI and TCP/IP models</li>
+     <li>IP addressing and subnetting</li>
+     <li>TCP and UDP</li>
+     <li>DNS and DHCP</li>
+     <li>HTTP and HTTPS</li>
+     <li>Common network protocols</li>
+     <li>Ports and services concepts</li>
+     <li>Routers, switches and firewalls</li>
+     <li>Network traffic fundamentals</li>
+    </ul>
+    <div class="codebox">
+     <small>NETWORK INFORMATION COMMANDS</small>
+     <pre>ip addr
+ip route
+ping example.com
+nslookup example.com
+traceroute example.com</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 03</span> Linux and Kali Linux Fundamentals</summary>
+   <div class="module-content">
+    <ul>
+     <li>Linux operating system overview</li>
+     <li>Kali Linux and security lab setup</li>
+     <li>Linux filesystem navigation</li>
+     <li>Users, groups and permissions</li>
+     <li>Processes and services</li>
+     <li>Package management</li>
+     <li>Network configuration</li>
+     <li>Terminal and shell fundamentals</li>
+     <li>System logs and troubleshooting</li>
+     <li>Virtual machines and snapshots</li>
+    </ul>
+    <div class="codebox">
+     <small>LINUX PRACTICE COMMANDS</small>
+     <pre>pwd
+ls -la
+whoami
+uname -a
+ip addr
+ps aux
+df -h
+free -h
+sudo systemctl status ssh</pre>
+    </div>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 04</span> Ethical Hacking Methodology</summary>
+   <div class="module-content">
+    <ul>
+     <li>Planning and authorisation</li>
+     <li>Defining in-scope and out-of-scope assets</li>
+     <li>Information gathering concepts</li>
+     <li>Asset discovery</li>
+     <li>Service and configuration assessment</li>
+     <li>Vulnerability identification</li>
+     <li>Controlled validation principles</li>
+     <li>Evidence collection</li>
+     <li>Risk assessment</li>
+     <li>Reporting and retesting</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 05</span> Information Gathering and Reconnaissance</summary>
+   <div class="module-content">
+    <ul>
+     <li>What is reconnaissance?</li>
+     <li>Passive and active information gathering</li>
+     <li>Understanding public information sources</li>
+     <li>Domain and DNS information concepts</li>
+     <li>Asset inventory</li>
+     <li>Technology identification</li>
+     <li>Documenting discovered information</li>
+     <li>Understanding assessment boundaries</li>
+     <li>Information accuracy and verification</li>
+     <li>Reconnaissance reporting</li>
+    </ul>
+    <p>Exercises use approved sample domains and lab assets. Do not gather information against third-party targets without authorisation.</p>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 06</span> Network Discovery and Security Assessment</summary>
+   <div class="module-content">
+    <ul>
+     <li>Network discovery fundamentals</li>
+     <li>Understanding host availability</li>
+     <li>Service identification concepts</li>
+     <li>Network mapping</li>
+     <li>Understanding Nmap output</li>
+     <li>Reviewing exposed services in a lab</li>
+     <li>Identifying unnecessary services</li>
+     <li>Firewall behaviour and filtering</li>
+     <li>Documenting network observations</li>
+     <li>Recommending network hardening</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 07</span> Vulnerability Assessment</summary>
+   <div class="module-content">
+    <ul>
+     <li>Vulnerability assessment fundamentals</li>
+     <li>Difference between vulnerability assessment and penetration testing</li>
+     <li>Understanding CVE identifiers</li>
+     <li>CVSS severity concepts</li>
+     <li>Configuration weakness identification</li>
+     <li>Software and patch review</li>
+     <li>Vulnerability scanner concepts</li>
+     <li>False positives and verification</li>
+     <li>Risk prioritisation</li>
+     <li>Remediation recommendations</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 08</span> Web Application Fundamentals</summary>
+   <div class="module-content">
+    <ul>
+     <li>How web applications work</li>
+     <li>Frontend and backend architecture</li>
+     <li>HTTP requests and responses</li>
+     <li>Cookies and sessions</li>
+     <li>Authentication and authorisation</li>
+     <li>HTML, CSS and JavaScript security context</li>
+     <li>REST API fundamentals</li>
+     <li>Database communication</li>
+     <li>Input validation and output encoding</li>
+     <li>Secure application design</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 09</span> OWASP Web Security Fundamentals</summary>
+   <div class="module-content">
+    <ul>
+     <li>Introduction to OWASP</li>
+     <li>Understanding the OWASP Top 10</li>
+     <li>Broken access control</li>
+     <li>Cryptographic failures</li>
+     <li>Injection weaknesses</li>
+     <li>Security misconfiguration</li>
+     <li>Authentication failures</li>
+     <li>Software integrity and dependency risks</li>
+     <li>Security logging and monitoring failures</li>
+     <li>Secure coding and prevention</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 10</span> Web Security Testing Tools</summary>
+   <div class="module-content">
+    <ul>
+     <li>Introduction to Burp Suite</li>
+     <li>Understanding browser proxy concepts</li>
+     <li>Request and response inspection</li>
+     <li>HTTP headers and cookies</li>
+     <li>Repeating and comparing lab requests</li>
+     <li>Introduction to OWASP ZAP</li>
+     <li>Understanding automated scan findings</li>
+     <li>Manual verification in training applications</li>
+     <li>False positive identification</li>
+     <li>Preparing web assessment notes</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 11</span> Authentication and Session Security</summary>
+   <div class="module-content">
+    <ul>
+     <li>Authentication mechanisms</li>
+     <li>Password security fundamentals</li>
+     <li>Multi-factor authentication</li>
+     <li>Session management</li>
+     <li>Cookie security attributes</li>
+     <li>Access control testing principles</li>
+     <li>Role-based permissions</li>
+     <li>Account lockout and rate limiting</li>
+     <li>Secure password reset workflows</li>
+     <li>Security recommendations</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 12</span> Wireless and Network Security</summary>
+   <div class="module-content">
+    <ul>
+     <li>Wireless network fundamentals</li>
+     <li>Wi-Fi security standards</li>
+     <li>Wireless encryption concepts</li>
+     <li>Secure router configuration</li>
+     <li>Guest network isolation</li>
+     <li>Network segmentation</li>
+     <li>VPN security</li>
+     <li>Firewall configuration review</li>
+     <li>Wireless security risks</li>
+     <li>Defensive network recommendations</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 13</span> System Security and Hardening</summary>
+   <div class="module-content">
+    <ul>
+     <li>Windows and Linux hardening principles</li>
+     <li>Secure user and permission management</li>
+     <li>Disabling unnecessary services</li>
+     <li>Patch and update management</li>
+     <li>Endpoint protection</li>
+     <li>Host firewall configuration</li>
+     <li>Secure configuration baselines</li>
+     <li>Log monitoring</li>
+     <li>Backup and recovery planning</li>
+     <li>Security checklist preparation</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 14</span> Security Tools and Lab Practice</summary>
+   <div class="module-content">
+    <ul>
+     <li>Kali Linux tool categories</li>
+     <li>Nmap for authorised network assessment</li>
+     <li>Wireshark for traffic analysis</li>
+     <li>Burp Suite for web request inspection</li>
+     <li>OWASP ZAP for web security assessment</li>
+     <li>Security scanner output interpretation</li>
+     <li>Log analysis utilities</li>
+     <li>Virtual lab management</li>
+     <li>Evidence documentation</li>
+     <li>Responsible tool usage</li>
+    </ul>
+    <p>Tool exercises focus on safe configuration review, packet analysis, sample data and intentionally vulnerable local training applications.</p>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 15</span> Penetration Testing Reports and Professional Practice</summary>
+   <div class="module-content">
+    <ul>
+     <li>Purpose of a penetration testing report</li>
+     <li>Executive summary</li>
+     <li>Assessment scope and limitations</li>
+     <li>Methodology documentation</li>
+     <li>Evidence and finding descriptions</li>
+     <li>Severity and business impact</li>
+     <li>Remediation recommendations</li>
+     <li>Retesting and closure</li>
+     <li>Responsible disclosure</li>
+     <li>Professional communication</li>
+    </ul>
+   </div>
+  </details>
+
+  <details class="module">
+   <summary><span>MODULE 16</span> Final Ethical Hacking Capstone</summary>
+   <div class="module-content">
+    <ul>
+     <li>Set up an isolated lab environment</li>
+     <li>Document the authorised assessment scope</li>
+     <li>Identify lab assets</li>
+     <li>Review network and service information</li>
+     <li>Assess sample application security</li>
+     <li>Review system configuration weaknesses</li>
+     <li>Validate findings safely</li>
+     <li>Assign risk and severity</li>
+     <li>Prepare remediation recommendations</li>
+     <li>Deliver a professional security assessment report</li>
+    </ul>
+   </div>
+  </details>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="section-tag">Practical Learning</div>
+  <h2 class="section-title">Projects you will build</h2>
+  <p class="section-desc">Apply security assessment methods using authorised lab systems and safe training data.</p>
+  <div class="cards">
+   <div class="card project-card">
+    <div class="number">PROJECT 01</div>
+    <h3>Personal Cybersecurity Lab</h3>
+    <p>Create an isolated virtual lab with a security workstation and intentionally vulnerable training target.</p>
+    <span class="pill">VirtualBox / VMware</span><span class="pill">Linux</span><span class="pill">Lab Setup</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 02</div>
+    <h3>Network Assessment Report</h3>
+    <p>Document the assets and services in a permitted lab network and recommend security improvements.</p>
+    <span class="pill">Networking</span><span class="pill">Nmap</span><span class="pill">Reporting</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 03</div>
+    <h3>Web Application Security Review</h3>
+    <p>Review an intentionally vulnerable training application and document security weaknesses and mitigations.</p>
+    <span class="pill">OWASP</span><span class="pill">Burp Suite</span><span class="pill">Web Security</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 04</div>
+    <h3>Wireshark Traffic Analysis</h3>
+    <p>Examine sample network captures and explain protocols, communication patterns and security observations.</p>
+    <span class="pill">Wireshark</span><span class="pill">TCP/IP</span><span class="pill">Analysis</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 05</div>
+    <h3>System Hardening Checklist</h3>
+    <p>Review a lab machine's security configuration and create a practical hardening checklist.</p>
+    <span class="pill">Linux</span><span class="pill">Windows</span><span class="pill">Hardening</span>
+   </div>
+   <div class="card project-card">
+    <div class="number">PROJECT 06</div>
+    <h3>Penetration Testing Report</h3>
+    <p>Prepare a professional report covering scope, evidence, risk, findings and remediation recommendations.</p>
+    <span class="pill">Assessment</span><span class="pill">Risk</span><span class="pill">Documentation</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">Learning Outcomes</div>
+  <h2 class="section-title">What will you be able to do?</h2>
+  <div class="grid-2">
+   <div class="panel">
+    <h3>Technical Skills</h3>
+    <ul class="check-list">
+     <li>Understand ethical hacking methodology</li>
+     <li>Explain networking and security protocols</li>
+     <li>Work with Linux and Kali Linux fundamentals</li>
+     <li>Understand reconnaissance and asset discovery</li>
+     <li>Interpret vulnerability assessment findings</li>
+     <li>Understand OWASP web security risks</li>
+     <li>Use security tools in controlled labs</li>
+     <li>Review network traffic with Wireshark</li>
+     <li>Prepare professional assessment reports</li>
+    </ul>
+   </div>
+   <div class="panel">
+    <h3>Professional Skills</h3>
+    <ul class="check-list">
+     <li>Define assessment scope and boundaries</li>
+     <li>Follow legal and ethical requirements</li>
+     <li>Document evidence accurately</li>
+     <li>Evaluate security risk</li>
+     <li>Recommend practical remediation</li>
+     <li>Communicate findings clearly</li>
+     <li>Understand responsible disclosure</li>
+     <li>Work with authorised lab environments</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="section-tag">Career Opportunities</div>
+  <h2 class="section-title">Career paths after learning</h2>
+  <p class="section-desc">These are possible career directions. Many employers require additional experience, certifications and practical assessment skills.</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Job Role</th><th>Typical Responsibilities</th><th>Important Skills</th></tr></thead>
+    <tbody>
+     <tr><td>Junior Penetration Tester</td><td>Support authorised security assessments</td><td>Networking, Linux, assessment methodology</td></tr>
+     <tr><td>Vulnerability Assessment Analyst</td><td>Review vulnerabilities and track remediation</td><td>CVSS, security scanners, reporting</td></tr>
+     <tr><td>Junior Security Analyst</td><td>Investigate security events and alerts</td><td>Logs, networking, security fundamentals</td></tr>
+     <tr><td>Web Application Security Tester</td><td>Assess application security weaknesses</td><td>HTTP, OWASP, web security tools</td></tr>
+     <tr><td>Security Consultant Associate</td><td>Support security reviews and assessments</td><td>Risk assessment, documentation, communication</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">Interview Preparation</div>
+  <h2 class="section-title">25 Important Ethical Hacking Interview Questions</h2>
+  <p class="section-desc">Click each question to reveal a beginner-friendly answer.</p>
+
+  <details class="module qa"><summary>1. What is ethical hacking?</summary><div class="module-content"><p>Ethical hacking is the authorised assessment of systems, networks and applications to identify security weaknesses and recommend improvements.</p></div></details>
+  <details class="module qa"><summary>2. What is penetration testing?</summary><div class="module-content"><p>Penetration testing is a planned security assessment in which authorised testers validate whether weaknesses can affect a system's security, within an agreed scope.</p></div></details>
+  <details class="module qa"><summary>3. What is the difference between vulnerability assessment and penetration testing?</summary><div class="module-content"><p>Vulnerability assessment focuses on identifying and prioritising weaknesses. Penetration testing goes further by safely validating selected security risks within an authorised scope.</p></div></details>
+  <details class="module qa"><summary>4. What is reconnaissance?</summary><div class="module-content"><p>Reconnaissance is the process of gathering information about authorised assessment targets before conducting further security evaluation.</p></div></details>
+  <details class="module qa"><summary>5. What is the difference between passive and active reconnaissance?</summary><div class="module-content"><p>Passive reconnaissance uses existing information sources without directly interacting with the target systems. Active reconnaissance involves direct interaction with authorised targets.</p></div></details>
+  <details class="module qa"><summary>6. What is Kali Linux?</summary><div class="module-content"><p>Kali Linux is a Linux distribution designed for security professionals and includes tools for security assessment, digital forensics and related activities.</p></div></details>
+  <details class="module qa"><summary>7. What is Nmap?</summary><div class="module-content"><p>Nmap is a network discovery and security auditing tool used to understand hosts, services and network characteristics within authorised environments.</p></div></details>
+  <details class="module qa"><summary>8. What is Wireshark?</summary><div class="module-content"><p>Wireshark is a network protocol analyser used to capture and inspect network traffic.</p></div></details>
+  <details class="module qa"><summary>9. What is Burp Suite?</summary><div class="module-content"><p>Burp Suite is a web security testing platform used to inspect and assess web application traffic in authorised testing environments.</p></div></details>
+  <details class="module qa"><summary>10. What is OWASP?</summary><div class="module-content"><p>OWASP is an organisation and community that provides resources and guidance for improving software and web application security.</p></div></details>
+  <details class="module qa"><summary>11. What is the OWASP Top 10?</summary><div class="module-content"><p>It is an awareness document highlighting important categories of web application security risks. The published edition should be checked when conducting a current assessment.</p></div></details>
+  <details class="module qa"><summary>12. What is SQL injection?</summary><div class="module-content"><p>SQL injection is a vulnerability where untrusted input affects database queries. Parameterised queries and safe ORM practices help prevent it.</p></div></details>
+  <details class="module qa"><summary>13. What is cross-site scripting?</summary><div class="module-content"><p>Cross-site scripting occurs when untrusted content is rendered as executable script in a user's browser. Output encoding and safe content handling help prevent it.</p></div></details>
+  <details class="module qa"><summary>14. What is broken access control?</summary><div class="module-content"><p>Broken access control occurs when an application fails to properly enforce which users can access particular resources or perform specific actions.</p></div></details>
+  <details class="module qa"><summary>15. What is a zero-day vulnerability?</summary><div class="module-content"><p>A zero-day vulnerability is a security weakness for which a fix or mitigation may not yet be available when exploitation is discovered.</p></div></details>
+  <details class="module qa"><summary>16. What is CVE?</summary><div class="module-content"><p>Common Vulnerabilities and Exposures provides standard identifiers for publicly known cybersecurity vulnerabilities.</p></div></details>
+  <details class="module qa"><summary>17. What is CVSS?</summary><div class="module-content"><p>Common Vulnerability Scoring System provides a standard way to describe vulnerability severity characteristics.</p></div></details>
+  <details class="module qa"><summary>18. What is a firewall?</summary><div class="module-content"><p>A firewall controls network traffic based on defined security rules to help prevent unauthorised communication.</p></div></details>
+  <details class="module qa"><summary>19. What is the difference between IDS and IPS?</summary><div class="module-content"><p>An IDS primarily detects and alerts on suspicious activity. An IPS can also take configured actions to block or prevent certain traffic.</p></div></details>
+  <details class="module qa"><summary>20. What is a security misconfiguration?</summary><div class="module-content"><p>Security misconfiguration occurs when systems, applications or services are deployed with insecure settings, unnecessary exposure or incorrect permissions.</p></div></details>
+  <details class="module qa"><summary>21. What is a reverse proxy?</summary><div class="module-content"><p>A reverse proxy sits in front of backend servers and forwards client requests. It can support traffic routing, TLS termination and additional security controls.</p></div></details>
+  <details class="module qa"><summary>22. What is a security assessment scope?</summary><div class="module-content"><p>Scope defines the systems, applications, methods, timeframes and boundaries that are approved for a security assessment.</p></div></details>
+  <details class="module qa"><summary>23. Why is written permission important?</summary><div class="module-content"><p>Written permission establishes legal authorisation, agreed boundaries and responsibilities before any security testing begins.</p></div></details>
+  <details class="module qa"><summary>24. What should a penetration testing report contain?</summary><div class="module-content"><p>A report should include the executive summary, scope, methodology, findings, evidence, severity, business impact, remediation recommendations and retest results where applicable.</p></div></details>
+  <details class="module qa"><summary>25. What is responsible disclosure?</summary><div class="module-content"><p>Responsible disclosure is the process of reporting a discovered vulnerability to the appropriate owner or security team in a careful and coordinated manner.</p></div></details>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="section-tag">Real-World Practice</div>
+  <h2 class="section-title">Three Practical Case Studies</h2>
+  <div class="cards">
+   <div class="card">
+    <div class="number">CASE STUDY 01</div>
+    <h3>Website Security Assessment</h3>
+    <p><strong style="color:var(--gold)">Problem:</strong> A business wants to understand the security of its website.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Solution:</strong> Review an authorised training application, identify security weaknesses and prepare remediation recommendations.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Skills:</strong> OWASP, HTTP and web security testing.</p>
+   </div>
+   <div class="card">
+    <div class="number">CASE STUDY 02</div>
+    <h3>Internal Network Review</h3>
+    <p><strong style="color:var(--gold)">Problem:</strong> An organisation wants to understand unnecessary network exposure.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Solution:</strong> Review an authorised lab network, document exposed services and recommend network hardening.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Skills:</strong> Networking, Nmap and reporting.</p>
+   </div>
+   <div class="card">
+    <div class="number">CASE STUDY 03</div>
+    <h3>Linux Security Review</h3>
+    <p><strong style="color:var(--gold)">Problem:</strong> A server needs a security configuration review.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Solution:</strong> Review users, permissions, services, updates and logs on a lab machine.</p>
+    <p style="margin-top:10px"><strong style="color:var(--gold)">Skills:</strong> Linux, hardening and security assessment.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-tag">Final Capstone</div>
+  <h2 class="section-title">Perform an Authorised Security Assessment</h2>
+  <p class="section-desc">Demonstrate the complete assessment lifecycle on a deliberately vulnerable local training environment.</p>
+  <div class="grid-2">
+   <div class="panel">
+    <h3>Capstone Requirements</h3>
+    <ul class="check-list">
+     <li>Set up an isolated lab</li>
+     <li>Document written lab authorisation and scope</li>
+     <li>Map approved lab assets</li>
+     <li>Review network and service information</li>
+     <li>Assess an intentionally vulnerable application</li>
+     <li>Record evidence and observations</li>
+     <li>Prioritise findings by risk</li>
+     <li>Prepare remediation recommendations</li>
+     <li>Retest approved fixes</li>
+     <li>Present a professional report</li>
+    </ul>
+   </div>
+   <div class="panel">
+    <h3>Suggested Project Structure</h3>
+    <div class="codebox">
+     <pre>ethical-hacking-project/
+│
+├── scope/
+│   └── authorisation.md
+│
+├── reconnaissance/
+│   └── asset-inventory.md
+│
+├── assessment/
+│   └── observations.md
+│
+├── evidence/
+│   └── screenshots/
+│
+├── findings/
+│   └── findings-register.csv
+│
+├── reports/
+│   ├── executive-summary.md
+│   └── final-report.md
+│
+└── remediation/
+    └── recommendations.md</pre>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="container">
+  <div class="cta">
+   <div class="section-tag">Start Your Learning Journey</div>
+   <h2>Ready to Learn Ethical Hacking?</h2>
+   <p>Build a strong foundation in security assessment, learn professional testing methodology and practise safely in authorised lab environments.</p>
+   <a href="contact.html" class="btn btn-gold">Contact KN Tech Institute →</a>
+   <a href="course.html" class="btn btn-outline">Explore All Courses</a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <h3>KN TECH INSTITUTE</h3>
+    <p>Practical IT training and career development. Learn technology through structured lessons, real-world examples and hands-on projects.</p>
+    <p style="color:var(--gold);margin-top:15px;font-weight:800;letter-spacing:2px">LEARN. BUILD. SHARE.</p>
+   </div>
+   <div>
+    <h3>Quick Links</h3>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="course.html">All Courses</a>
+    <a href="services.html">Services</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+   </div>
+   <div>
+    <h3>Learning Areas</h3>
+    <a href="python-programming.html">Python Programming</a>
+    <a href="sql-database-development.html">SQL Development</a>
+    <a href="power-bi.html">Power BI</a>
+    <a href="python-data-analytics.html">Data Analytics</a>
+    <a href="cybersecurity.html">Cybersecurity</a>
+    <a href="python-backend-development.html">Python Backend</a>
+   </div>
+   <div>
+    <h3>Start Learning</h3>
+    <p>Have questions about the course or learning path?</p>
+    <a href="contact.html" style="color:var(--gold);margin-top:15px">Send an Enquiry →</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> KN Tech Institute. All Rights Reserved.</span>
+   <span>Designed for Learning · Built for Growth</span>
+  </div>
+ </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+ navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+ link.addEventListener("click", () => {
+  navLinks.classList.remove("open");
+ });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+ topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+});
+
+topBtn.addEventListener("click", () => {
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Advanced Microsoft Excel with formulas, functions, PivotTables, dashboards, Power Query and practical business projects at KN Tech.">
+<title>Advanced Microsoft Excel | KN Tech</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#06172e;
+ --navy2:#0a2341;
+ --navy3:#102b4b;
+ --gold:#dcb765;
+ --gold2:#f2d58f;
+ --white:#f7f8fb;
+ --muted:#bac7d8;
+ --line:rgba(220,183,101,.25);
+ --cyan:#5dc9e8;
+ --card:rgba(255,255,255,.045);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1180px,92%);margin:auto}
+section{padding:85px 0}
+.section-tag{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font:700 clamp(30px,4vw,43px)/1.2 'Playfair Display',serif;margin-bottom:15px}
+.section-desc{color:var(--muted);max-width:750px}
+.gold{color:var(--gold)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:13px 22px;border-radius:8px;font-weight:800;border:1px solid var(--gold);transition:.25s}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-3px)}
+.btn-outline{color:var(--gold)}
+.btn-outline:hover{background:var(--gold);color:var(--navy)}
+
+header{position:sticky;top:0;z-index:100;background:rgba(6,23,46,.96);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:900;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:13px;color:var(--muted);font-weight:700}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 12px;border-radius:6px;font-size:20px;cursor:pointer}
+
+/* HERO */
+.hero{
+ position:relative;overflow:hidden;padding:100px 0 85px;
+ background:
+ radial-gradient(circle at 85% 25%,rgba(93,201,232,.12),transparent 30%),
+ radial-gradient(circle at 10% 90%,rgba(220,183,101,.12),transparent 35%),
+ linear-gradient(135deg,#06172e,#0b2848);
+}
+.hero:after{content:"EXCEL";position:absolute;right:-15px;bottom:-85px;font-size:clamp(110px,20vw,260px);font-weight:900;color:rgba(255,255,255,.025);pointer-events:none}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:30px}
+.breadcrumb a{color:var(--gold)}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center;position:relative;z-index:2}
+.course-number{display:inline-block;color:var(--gold);border:1px solid var(--line);padding:7px 13px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:20px}
+.hero h1{font:800 clamp(42px,6vw,65px)/1.12 'Playfair Display',serif;margin-bottom:22px}
+.hero h1 span{color:var(--gold)}
+.hero-text{color:var(--muted);font-size:16px;max-width:650px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-card{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.excel-icon{width:90px;height:90px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#78d5a1,#0b714d);color:white;font-size:35px;font-weight:900;margin-bottom:22px}
+.hero-card h3{font-size:22px;margin-bottom:12px}
+.hero-card p{color:var(--muted);font-size:14px}
+.quick-info{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+.info-item{border-top:1px solid var(--line);padding-top:12px}
+.info-item strong{display:block;color:var(--gold);font-size:17px}
+.info-item span{font-size:11px;color:var(--muted)}
+
+/* CONTENT */
+.overview-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;margin-top:35px}
+.content-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:28px}
+.content-card h3{font-size:20px;margin-bottom:15px}
+.content-card p{color:var(--muted);font-size:14px;margin-bottom:12px}
+.check-list{list-style:none;margin-top:17px}
+.check-list li{color:var(--muted);font-size:14px;margin:10px 0}
+.check-list li:before{content:"✓";color:var(--gold);font-weight:900;margin-right:10px}
+.audience-list{display:grid;gap:12px}
+.audience-item{padding:14px;background:rgba(255,255,255,.035);border-radius:8px;border-left:3px solid var(--gold);font-size:13px;color:var(--muted)}
+.roadmap{margin-top:35px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.roadmap-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:23px}
+.roadmap-card .num{font-size:30px;color:var(--gold);font-weight:900}
+.roadmap-card h3{font-size:17px;margin:8px 0}
+.roadmap-card p{font-size:13px;color:var(--muted)}
+
+/* SYLLABUS */
+.syllabus{margin-top:35px;display:grid;gap:13px}
+.module{background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.module summary{cursor:pointer;list-style:none;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;font-weight:800}
+.module summary::-webkit-details-marker{display:none}
+.module summary:after{content:"＋";color:var(--gold);font-size:22px}
+.module[open] summary:after{content:"−"}
+.module-title{display:flex;align-items:center;gap:13px}
+.module-number{color:var(--gold);font-size:12px;white-space:nowrap}
+.module-body{padding:0 25px 23px;color:var(--muted);font-size:14px}
+.module-body ul{padding-left:20px;margin:12px 0}
+.module-body li{margin:6px 0}
+.module-body h4{color:var(--gold);margin-top:15px}
+
+/* CODE */
+.code-box{background:#030c18;border:1px solid rgba(93,201,232,.2);border-radius:12px;overflow:hidden;margin-top:25px}
+.code-head{padding:10px 16px;background:#0c2038;color:var(--muted);font-size:12px}
+pre{padding:20px;overflow-x:auto;color:#b9e4ff;font-size:13px;line-height:1.8}
+.code-note{padding:0 20px 20px;color:var(--muted);font-size:13px}
+
+/* PROJECTS */
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+.project-card{border:1px solid var(--line);background:var(--card);padding:24px;border-radius:13px}
+.project-icon{font-size:27px;margin-bottom:14px}
+.project-card h3{font-size:17px;margin-bottom:9px}
+.project-card p{font-size:13px;color:var(--muted)}
+.project-card span{display:inline-block;color:var(--gold);font-size:11px;font-weight:800;margin-top:15px}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.case-card{padding:25px;border-radius:13px;background:linear-gradient(145deg,#0c2948,#091b34);border:1px solid var(--line)}
+.case-card h3{color:var(--gold);font-size:17px;margin-bottom:12px}
+.case-card p{font-size:13px;color:var(--muted);margin-bottom:10px}
+.case-card strong{color:var(--white)}
+.career-table{width:100%;border-collapse:collapse;margin-top:30px;font-size:13px;min-width:650px}
+.career-table th,.career-table td{padding:15px;text-align:left;border-bottom:1px solid var(--line)}
+.career-table th{color:var(--gold);background:rgba(220,183,101,.07)}
+.career-table td{color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.interview-list{display:grid;gap:12px;margin-top:30px}
+.interview-item{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.interview-item summary{cursor:pointer;list-style:none;padding:17px 20px;font-size:14px;font-weight:800}
+.interview-item summary::-webkit-details-marker{display:none}
+.interview-item summary:before{content:"Q.";color:var(--gold);margin-right:10px}
+.answer{padding:0 20px 18px;color:var(--muted);font-size:13px}
+.cta{background:linear-gradient(120deg,#102b4b,#07182e);border:1px solid var(--line);border-radius:20px;padding:55px;text-align:center}
+.cta h2{font:700 36px 'Playfair Display',serif;margin-bottom:15px}
+.cta p{color:var(--muted);margin:0 auto 25px;max-width:650px}
+footer{border-top:1px solid var(--line);padding:55px 0 20px;background:#041020}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px;margin-bottom:40px}
+.footer-brand p{color:var(--muted);font-size:13px;margin-top:15px;max-width:300px}
+.footer-col h4{color:var(--gold);font-size:14px;margin-bottom:15px}
+.footer-col a{display:block;color:var(--muted);font-size:12px;margin:9px 0}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:11px;flex-wrap:wrap}
+.back-top{position:fixed;bottom:20px;right:20px;width:43px;height:43px;border-radius:50%;border:1px solid var(--gold);background:var(--gold);color:var(--navy);font-size:20px;font-weight:900;cursor:pointer;display:none;z-index:80}
+
+@media(max-width:900px){
+ .hero-grid,.overview-grid{grid-template-columns:1fr}
+ .hero-card{max-width:550px}
+ .roadmap,.project-grid,.case-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+ section{padding:65px 0}
+ .menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:76px;left:0;width:100%;background:#071a32;padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+ .nav-links.show{display:flex}
+ .hero{padding:65px 0}
+ .roadmap,.project-grid,.case-grid{grid-template-columns:1fr}
+ .cta{padding:35px 20px}
+ .cta h2{font-size:28px}
+}
+@media(max-width:480px){
+ .footer-grid{grid-template-columns:1fr}
+ .hero h1{font-size:40px}
+ .hero-buttons .btn{width:100%}
+ .quick-info{grid-template-columns:1fr 1fr}
+ .module summary{padding:16px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="index.html" class="logo">KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="about.html">About Me</a>
+   <a href="course.html" class="active">Courses</a>
+   <a href="services.html">Services</a>
+   <a href="blogs.html">Blogs</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="container">
+  <div class="breadcrumb">
+   <a href="index.html">Home</a> /
+   <a href="course.html">Courses</a> /
+   Advanced Microsoft Excel
+  </div>
+
+  <div class="hero-grid">
+   <div>
+    <div class="course-number">COURSE 04 · DATA & PRODUCTIVITY</div>
+    <h1>Advanced <span>Microsoft Excel</span></h1>
+    <p class="hero-text">
+     Transform raw data into meaningful business insights. Master Excel formulas,
+     advanced functions, data cleaning, PivotTables, interactive dashboards,
+     Power Query and professional reporting techniques.
+    </p>
+    <div class="hero-buttons">
+     <a href="#syllabus" class="btn btn-primary">Explore Full Syllabus →</a>
+     <a href="#enquiry" class="btn btn-outline">Enquire About Course</a>
+    </div>
+   </div>
+
+   <div class="hero-card">
+    <div class="excel-icon">X</div>
+    <h3>Advanced Microsoft Excel</h3>
+    <p>Learn to manage data, automate calculations and develop interactive business reports using Excel.</p>
+    <div class="quick-info">
+     <div class="info-item"><strong>Beginner</strong><span>Starting Level</span></div>
+     <div class="info-item"><strong>16 Modules</strong><span>Learning Structure</span></div>
+     <div class="info-item"><strong>Hands-on</strong><span>Practical Training</span></div>
+     <div class="info-item"><strong>Dashboards</strong><span>Final Applications</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- OVERVIEW -->
+<section>
+ <div class="container">
+  <div class="section-tag">COURSE OVERVIEW</div>
+  <h2 class="section-title">From Excel Basics to Business Intelligence</h2>
+  <p class="section-desc">
+   Microsoft Excel is widely used for data management, calculations, analysis,
+   financial modelling and reporting. This course develops practical skills
+   for working confidently with business data.
+  </p>
+
+  <div class="overview-grid">
+   <div class="content-card">
+    <h3>What will you learn?</h3>
+    <p>Learn how to work with spreadsheets, analyse information and build professional reporting solutions.</p>
+    <ul class="check-list">
+     <li>Understand Excel interface and workbook management.</li>
+     <li>Format cells, rows, columns and tables.</li>
+     <li>Work with relative, absolute and mixed references.</li>
+     <li>Use mathematical and statistical formulas.</li>
+     <li>Master IF, SUMIF, COUNTIF and logical functions.</li>
+     <li>Use VLOOKUP, HLOOKUP, XLOOKUP and INDEX-MATCH.</li>
+     <li>Clean and transform raw data.</li>
+     <li>Work with sorting, filtering and data validation.</li>
+     <li>Create PivotTables and PivotCharts.</li>
+     <li>Build interactive Excel dashboards.</li>
+     <li>Use Power Query for data transformation.</li>
+     <li>Automate repetitive tasks using macros and VBA fundamentals.</li>
+    </ul>
+   </div>
+
+   <div class="content-card">
+    <h3>Who should join?</h3>
+    <div class="audience-list">
+     <div class="audience-item">Students preparing for office and IT careers.</div>
+     <div class="audience-item">Fresh graduates looking for data skills.</div>
+     <div class="audience-item">Data analysts and reporting professionals.</div>
+     <div class="audience-item">Finance, HR and operations professionals.</div>
+     <div class="audience-item">Business owners and entrepreneurs.</div>
+    </div>
+    <h3 style="margin-top:25px">Prerequisites</h3>
+    <p>Basic computer knowledge is helpful. No advanced Excel experience is required.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ROADMAP -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="section-tag">LEARNING ROADMAP</div>
+  <h2 class="section-title">Your Journey to Advanced Excel</h2>
+  <div class="roadmap">
+   <div class="roadmap-card">
+    <div class="num">01</div>
+    <h3>Excel Foundation</h3>
+    <p>Understand workbooks, worksheets, data entry, formatting and cell references.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">02</div>
+    <h3>Formulas and Functions</h3>
+    <p>Learn logical, mathematical, statistical, text, date and lookup functions.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">03</div>
+    <h3>Data Management</h3>
+    <p>Clean, validate, sort, filter and organise business data efficiently.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">04</div>
+    <h3>Data Analysis</h3>
+    <p>Use PivotTables, PivotCharts, conditional formatting and What-If Analysis.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">05</div>
+    <h3>Dashboard Development</h3>
+    <p>Create visual reports, KPI cards, charts, slicers and interactive dashboards.</p>
+   </div>
+   <div class="roadmap-card">
+    <div class="num">06</div>
+    <h3>Automation</h3>
+    <p>Use Power Query and introductory VBA to automate repetitive operations.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SYLLABUS -->
+<section id="syllabus">
+ <div class="container">
+  <div class="section-tag">DETAILED CURRICULUM</div>
+  <h2 class="section-title">Complete Advanced Excel Syllabus</h2>
+  <p class="section-desc">Expand every module to explore the topics and practical exercises.</p>
+
+  <div class="syllabus">
+
+   <details class="module" open>
+    <summary><span class="module-title"><span class="module-number">MODULE 01</span> Introduction to Microsoft Excel</span></summary>
+    <div class="module-body">
+     <p>Understand the Excel environment and its role in managing information.</p>
+     <ul>
+      <li>Introduction to spreadsheets.</li>
+      <li>What is Microsoft Excel?</li>
+      <li>Excel applications in business.</li>
+      <li>Workbook and worksheet concepts.</li>
+      <li>Excel interface and ribbon tabs.</li>
+      <li>Rows, columns, cells and ranges.</li>
+      <li>Creating, opening and saving workbooks.</li>
+      <li>Entering and editing data.</li>
+      <li>AutoFill and Flash Fill.</li>
+      <li>Basic keyboard shortcuts.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Create a student information workbook with names, roll numbers, subjects and marks.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 02</span> Formatting and Workbook Management</span></summary>
+    <div class="module-body">
+     <p>Learn to present spreadsheet information professionally.</p>
+     <ul>
+      <li>Font formatting and cell alignment.</li>
+      <li>Number, currency, percentage and date formats.</li>
+      <li>Borders and fill colours.</li>
+      <li>Wrap Text and Merge & Center.</li>
+      <li>Row height and column width.</li>
+      <li>Format Painter.</li>
+      <li>Cell styles and themes.</li>
+      <li>Format as Table.</li>
+      <li>Freeze Panes and Split.</li>
+      <li>Page layout and print settings.</li>
+      <li>Headers, footers and print areas.</li>
+      <li>Protecting worksheets and workbooks.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Design a professional monthly attendance and marks report.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 03</span> Formula Fundamentals and Cell References</span></summary>
+    <div class="module-body">
+     <p>Understand how formulas calculate and reference spreadsheet data.</p>
+     <ul>
+      <li>What is a formula?</li>
+      <li>Formula syntax and operators.</li>
+      <li>Relative cell references.</li>
+      <li>Absolute cell references.</li>
+      <li>Mixed cell references.</li>
+      <li>Reference between worksheets.</li>
+      <li>Reference between workbooks.</li>
+      <li>Named ranges.</li>
+      <li>Formula auditing.</li>
+      <li>Common formula errors: #VALUE!, #REF!, #DIV/0! and #N/A.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Calculate student totals and percentages using relative and absolute references.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 04</span> Mathematical and Statistical Functions</span></summary>
+    <div class="module-body">
+     <p>Perform calculations and summarise numerical information.</p>
+     <h4>Mathematical Functions</h4>
+     <ul>
+      <li>SUM(), PRODUCT() and SUMPRODUCT().</li>
+      <li>ROUND(), ROUNDUP() and ROUNDDOWN().</li>
+      <li>INT(), TRUNC(), ABS().</li>
+      <li>MOD(), POWER() and SQRT().</li>
+      <li>SUBTOTAL() and AGGREGATE().</li>
+     </ul>
+     <h4>Statistical Functions</h4>
+     <ul>
+      <li>AVERAGE(), MEDIAN() and MODE.SNGL().</li>
+      <li>MIN() and MAX().</li>
+      <li>COUNT(), COUNTA() and COUNTBLANK().</li>
+      <li>LARGE() and SMALL().</li>
+      <li>RANK.EQ() and RANK.AVG().</li>
+      <li>STDEV.S() and STDEV.P().</li>
+      <li>VAR.S() and VAR.P().</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Analyse student marks and calculate average, highest, lowest and rank values.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 05</span> Logical and Conditional Functions</span></summary>
+    <div class="module-body">
+     <p>Make decisions and calculate results based on conditions.</p>
+     <ul>
+      <li>IF function.</li>
+      <li>Nested IF.</li>
+      <li>IFS function.</li>
+      <li>AND and OR.</li>
+      <li>NOT function.</li>
+      <li>SWITCH function.</li>
+      <li>IFERROR and IFNA.</li>
+      <li>SUMIF and SUMIFS.</li>
+      <li>COUNTIF and COUNTIFS.</li>
+      <li>AVERAGEIF and AVERAGEIFS.</li>
+      <li>Combining logical and statistical functions.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Create an employee performance report with grades, bonus eligibility and department-based calculations.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 06</span> Text Functions</span></summary>
+    <div class="module-body">
+     <p>Clean, extract, combine and transform text data.</p>
+     <ul>
+      <li>LEFT(), RIGHT() and MID().</li>
+      <li>LEN() and TRIM().</li>
+      <li>UPPER(), LOWER() and PROPER().</li>
+      <li>CONCAT() and TEXTJOIN().</li>
+      <li>FIND() and SEARCH().</li>
+      <li>SUBSTITUTE() and REPLACE().</li>
+      <li>TEXT() and VALUE().</li>
+      <li>CLEAN() and EXACT().</li>
+      <li>TEXTBEFORE() and TEXTAFTER() in supported Excel versions.</li>
+      <li>Combining multiple text functions.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Clean customer names, extract email usernames and separate full names into columns.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 07</span> Date and Time Functions</span></summary>
+    <div class="module-body">
+     <p>Work with dates, time periods and business schedules.</p>
+     <ul>
+      <li>TODAY() and NOW().</li>
+      <li>DATE() and TIME().</li>
+      <li>DAY(), MONTH() and YEAR().</li>
+      <li>HOUR(), MINUTE() and SECOND().</li>
+      <li>DATEDIF().</li>
+      <li>EDATE() and EOMONTH().</li>
+      <li>WEEKDAY() and WEEKNUM().</li>
+      <li>WORKDAY() and NETWORKDAYS().</li>
+      <li>YEARFRAC().</li>
+      <li>Date formatting and date calculations.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Calculate employee tenure, project duration and working days between two dates.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 08</span> Lookup and Reference Functions</span></summary>
+    <div class="module-body">
+     <p>Find and retrieve matching information from large datasets.</p>
+     <ul>
+      <li>Understanding lookup operations.</li>
+      <li>VLOOKUP().</li>
+      <li>HLOOKUP().</li>
+      <li>XLOOKUP().</li>
+      <li>LOOKUP().</li>
+      <li>INDEX() and MATCH().</li>
+      <li>INDEX with MATCH combination.</li>
+      <li>Two-way lookup.</li>
+      <li>Approximate and exact match.</li>
+      <li>Handling missing lookup results.</li>
+      <li>Dynamic array lookup concepts.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Create an employee lookup system that retrieves department, salary and designation using employee ID.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 09</span> Dynamic Array Functions</span></summary>
+    <div class="module-body">
+     <p>Explore modern Excel functions that return arrays of values.</p>
+     <ul>
+      <li>Dynamic array fundamentals.</li>
+      <li>FILTER().</li>
+      <li>SORT() and SORTBY().</li>
+      <li>UNIQUE().</li>
+      <li>SEQUENCE().</li>
+      <li>RANDARRAY().</li>
+      <li>CHOOSECOLS() and CHOOSEROWS().</li>
+      <li>TAKE() and DROP().</li>
+      <li>VSTACK() and HSTACK().</li>
+      <li>Spill ranges and # operator.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Create an automatically updating report that displays unique departments and filtered employee records.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 10</span> Data Cleaning and Data Validation</span></summary>
+    <div class="module-body">
+     <p>Prepare raw information for accurate calculations and reporting.</p>
+     <ul>
+      <li>Identifying missing values.</li>
+      <li>Removing duplicates.</li>
+      <li>Text to Columns.</li>
+      <li>Flash Fill.</li>
+      <li>Find and Replace.</li>
+      <li>TRIM and CLEAN techniques.</li>
+      <li>Handling inconsistent text formats.</li>
+      <li>Data Validation rules.</li>
+      <li>Drop-down lists.</li>
+      <li>Input messages and error alerts.</li>
+      <li>Conditional formatting.</li>
+      <li>Highlighting duplicates and exceptions.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Clean a raw customer dataset and create controlled drop-down lists for data entry.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 11</span> Sorting, Filtering and Excel Tables</span></summary>
+    <div class="module-body">
+     <p>Organise and explore structured data efficiently.</p>
+     <ul>
+      <li>Basic sorting.</li>
+      <li>Multi-level sorting.</li>
+      <li>Custom sorting.</li>
+      <li>Text, number and date filters.</li>
+      <li>Advanced Filter.</li>
+      <li>Excel Tables.</li>
+      <li>Structured references.</li>
+      <li>Table totals row.</li>
+      <li>Table expansion and formatting.</li>
+      <li>Removing duplicates from tables.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Organise a large sales dataset by region, date, product and revenue.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 12</span> Charts and Data Visualisation</span></summary>
+    <div class="module-body">
+     <p>Present business data through meaningful visualisations.</p>
+     <ul>
+      <li>Understanding chart types.</li>
+      <li>Column and bar charts.</li>
+      <li>Line charts.</li>
+      <li>Pie and doughnut charts.</li>
+      <li>Area charts.</li>
+      <li>Scatter charts.</li>
+      <li>Combo charts.</li>
+      <li>Histogram and Pareto charts.</li>
+      <li>Waterfall and funnel charts in supported versions.</li>
+      <li>Chart formatting and labels.</li>
+      <li>Sparklines.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Create a monthly sales report using column, line and doughnut charts.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 13</span> PivotTables and PivotCharts</span></summary>
+    <div class="module-body">
+     <p>Summarise large datasets without writing complex formulas for every calculation.</p>
+     <ul>
+      <li>Introduction to PivotTables.</li>
+      <li>Creating a PivotTable.</li>
+      <li>Rows, Columns, Values and Filters areas.</li>
+      <li>Changing aggregation methods.</li>
+      <li>Grouping dates and numbers.</li>
+      <li>Calculated fields where supported.</li>
+      <li>Show Values As.</li>
+      <li>Sorting and filtering PivotTables.</li>
+      <li>Report filters.</li>
+      <li>Slicers and timelines.</li>
+      <li>PivotCharts.</li>
+      <li>Refreshing PivotTable data.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Build a regional sales summary showing revenue, quantity and product performance.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 14</span> What-If Analysis and Financial Tools</span></summary>
+    <div class="module-body">
+     <p>Explore scenarios and evaluate business decisions using Excel tools.</p>
+     <ul>
+      <li>Goal Seek.</li>
+      <li>Scenario Manager.</li>
+      <li>Data Tables.</li>
+      <li>Solver add-in introduction.</li>
+      <li>PMT() and loan calculations.</li>
+      <li>PV() and FV().</li>
+      <li>NPV() and IRR().</li>
+      <li>EMI calculations.</li>
+      <li>Break-even analysis.</li>
+      <li>Budget and forecast models.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Develop a loan repayment calculator and a monthly budget forecasting model.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 15</span> Power Query for Excel</span></summary>
+    <div class="module-body">
+     <p>Learn to import, clean and transform data using Power Query.</p>
+     <ul>
+      <li>Introduction to Power Query.</li>
+      <li>Get Data from Excel and CSV.</li>
+      <li>Import data from folders.</li>
+      <li>Power Query Editor interface.</li>
+      <li>Changing data types.</li>
+      <li>Removing rows and columns.</li>
+      <li>Replacing values.</li>
+      <li>Splitting and merging columns.</li>
+      <li>Append Queries.</li>
+      <li>Merge Queries.</li>
+      <li>Grouping and aggregation.</li>
+      <li>Unpivoting columns.</li>
+      <li>Applied Steps.</li>
+      <li>Refresh and load transformed data.</li>
+     </ul>
+     <h4>Practical Activity</h4>
+     <p>Combine multiple monthly sales files from a folder and create one clean reporting dataset.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-number">MODULE 16</span> Excel Dashboards, Macros and Automation</span></summary>
+    <div class="module-body">
+     <p>Bring together Excel analysis and reporting techniques to create professional solutions.</p>
+
+     <h4>Dashboard Development</h4>
+     <ul>
+      <li>Dashboard design principles.</li>
+      <li>Choosing appropriate KPIs.</li>
+      <li>KPI cards and summary metrics.</li>
+      <li>Combining multiple charts.</li>
+      <li>Interactive slicers.</li>
+      <li>Timeline controls.</li>
+      <li>Dynamic titles and chart ranges.</li>
+      <li>Dashboard layout and formatting.</li>
+     </ul>
+
+     <h4>Macros and VBA Fundamentals</h4>
+     <ul>
+      <li>Introduction to macros.</li>
+      <li>Recording a macro.</li>
+      <li>Running and managing macros.</li>
+      <li>Introduction to VBA Editor.</li>
+      <li>Variables and data types in VBA.</li>
+      <li>Sub procedures and functions.</li>
+      <li>Working with worksheets and ranges.</li>
+      <li>Simple automation examples.</li>
+      <li>Saving macro-enabled workbooks.</li>
+     </ul>
+
+     <h4>Final Practical Activity</h4>
+     <p>Build an interactive sales dashboard and automate a repetitive reporting task.</p>
+    </div>
+   </details>
+
+  </div>
+ </div>
+</section>
+
+<!-- EXCEL EXAMPLES -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="section-tag">LEARN EXCEL THROUGH EXAMPLES</div>
+  <h2 class="section-title">Practical Excel Formulas</h2>
+  <p class="section-desc">Understand commonly used Excel functions with simple business examples.</p>
+
+  <div class="code-box">
+   <div class="code-head">01 · SUM Function</div>
+   <pre><code>=SUM(B2:B10)</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong>
+    Adds all numeric values from cells B2 to B10. Useful for total sales, expenses and marks.
+   </div>
+  </div>
+
+  <div class="code-box">
+   <div class="code-head">02 · IF Function</div>
+   <pre><code>=IF(C2>=40,"Pass","Fail")</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong>
+    Checks whether the value in C2 is at least 40. Returns Pass if true and Fail otherwise.
+   </div>
+  </div>
+
+  <div class="code-box">
+   <div class="code-head">03 · SUMIFS Function</div>
+   <pre><code>=SUMIFS(D2:D100,B2:B100,"Hyderabad",C2:C100,"Laptop")</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong>
+    Adds sales values in column D where the city is Hyderabad and the product is Laptop.
+   </div>
+  </div>
+
+  <div class="code-box">
+   <div class="code-head">04 · XLOOKUP Function</div>
+   <pre><code>=XLOOKUP(F2,A2:A100,C2:C100,"Not Found")</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong>
+    Searches for the value in F2 within A2:A100 and returns the corresponding value from C2:C100.
+   </div>
+  </div>
+
+  <div class="code-box">
+   <div class="code-head">05 · INDEX and MATCH</div>
+   <pre><code>=INDEX(C2:C100,MATCH(F2,A2:A100,0))</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong>
+    MATCH finds the position of F2 in the lookup column. INDEX returns the corresponding value from column C.
+   </div>
+  </div>
+
+  <div class="code-box">
+   <div class="code-head">06 · FILTER Function</div>
+   <pre><code>=FILTER(A2:D100,D2:D100="Hyderabad","No Records")</code></pre>
+   <div class="code-note">
+    <strong class="gold">Explanation:</strong>
+    Returns all rows where the city column contains Hyderabad. Available in supported Microsoft 365 and Excel versions.
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section>
+ <div class="container">
+  <div class="section-tag">PROJECT-BASED LEARNING</div>
+  <h2 class="section-title">Real-World Excel Projects</h2>
+  <p class="section-desc">Build practical business reports and spreadsheet solutions.</p>
+
+  <div class="project-grid">
+   <div class="project-card">
+    <div class="project-icon">🎓</div>
+    <h3>1. Student Result Management</h3>
+    <p>Calculate marks, percentages, grades, ranks and pass/fail results for students.</p>
+    <span>LEVEL: BEGINNER</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">👥</div>
+    <h3>2. Employee Management Report</h3>
+    <p>Manage employee records, salaries, departments and joining dates using formulas and lookups.</p>
+    <span>LEVEL: INTERMEDIATE</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">💰</div>
+    <h3>3. Personal Expense Tracker</h3>
+    <p>Record daily spending, categorise expenses and calculate monthly budgets.</p>
+    <span>LEVEL: BEGINNER</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">📦</div>
+    <h3>4. Inventory Management</h3>
+    <p>Track stock quantities, reorder levels, product prices and inventory value.</p>
+    <span>LEVEL: INTERMEDIATE</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">📊</div>
+    <h3>5. Sales Performance Dashboard</h3>
+    <p>Analyse revenue, profit, product performance and regional sales using PivotTables and charts.</p>
+    <span>LEVEL: ADVANCED</span>
+   </div>
+   <div class="project-card">
+    <div class="project-icon">📈</div>
+    <h3>6. Business Financial Dashboard</h3>
+    <p>Monitor revenue, expenses, profit, budgets and business KPIs through an interactive dashboard.</p>
+    <span>LEVEL: ADVANCED</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- LEARNING OUTCOMES -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="section-tag">LEARNING OUTCOMES</div>
+  <h2 class="section-title">What Will You Be Able to Do?</h2>
+  <div class="overview-grid">
+   <div class="content-card">
+    <h3>Technical Skills</h3>
+    <ul class="check-list">
+     <li>Build advanced spreadsheet formulas.</li>
+     <li>Use lookup and conditional functions.</li>
+     <li>Clean and organise business datasets.</li>
+     <li>Analyse large datasets with PivotTables.</li>
+     <li>Create professional charts and dashboards.</li>
+     <li>Transform data using Power Query.</li>
+     <li>Perform financial and scenario analysis.</li>
+     <li>Understand basic macro and VBA automation.</li>
+    </ul>
+   </div>
+   <div class="content-card">
+    <h3>Professional Skills</h3>
+    <ul class="check-list">
+     <li>Prepare accurate business reports.</li>
+     <li>Analyse business performance.</li>
+     <li>Present data clearly to stakeholders.</li>
+     <li>Automate repetitive spreadsheet tasks.</li>
+     <li>Improve data accuracy and consistency.</li>
+     <li>Prepare for Excel technical interviews.</li>
+     <li>Build a portfolio of Excel projects.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CAREER -->
+<section>
+ <div class="container">
+  <div class="section-tag">CAREER OPPORTUNITIES</div>
+  <h2 class="section-title">Career Paths with Advanced Excel</h2>
+  <p class="section-desc">Excel is a valuable skill across data, finance, operations and business reporting roles.</p>
+
+  <div class="table-wrap">
+   <table class="career-table">
+    <thead>
+     <tr>
+      <th>Career Role</th>
+      <th>Additional Skills</th>
+      <th>Typical Responsibilities</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td>MIS Executive</td>
+      <td>Advanced Excel, reporting, data management</td>
+      <td>Prepare regular business reports and MIS summaries.</td>
+     </tr>
+     <tr>
+      <td>Data Analyst</td>
+      <td>SQL, Power BI, Python, statistics</td>
+      <td>Analyse business data and communicate insights.</td>
+     </tr>
+     <tr>
+      <td>Financial Analyst</td>
+      <td>Accounting, financial modelling, forecasting</td>
+      <td>Analyse budgets, financial performance and forecasts.</td>
+     </tr>
+     <tr>
+      <td>Reporting Analyst</td>
+      <td>Excel, SQL, Power BI</td>
+      <td>Develop recurring reports and dashboards.</td>
+     </tr>
+     <tr>
+      <td>Operations Analyst</td>
+      <td>Process analysis, reporting, statistics</td>
+      <td>Monitor operational performance and efficiency.</td>
+     </tr>
+     <tr>
+      <td>Business Analyst</td>
+      <td>Excel, SQL, requirements analysis, BI</td>
+      <td>Analyse business requirements and performance data.</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+  <p style="color:var(--muted);font-size:12px;margin-top:12px">
+   Note: Excel alone does not guarantee eligibility for these roles. Employers may expect additional tools, business knowledge and practical experience.
+  </p>
+ </div>
+</section>
+
+<!-- INTERVIEW QUESTIONS -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="section-tag">INTERVIEW PREPARATION</div>
+  <h2 class="section-title">Advanced Excel Interview Questions</h2>
+  <p class="section-desc">Practise these common questions and understand how Excel works in business reporting.</p>
+
+  <div class="interview-list">
+
+   <details class="interview-item">
+    <summary>What is Microsoft Excel?</summary>
+    <div class="answer">Microsoft Excel is a spreadsheet application used to store, organise, calculate, analyse and visualise data.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between a workbook and a worksheet?</summary>
+    <div class="answer">A workbook is an Excel file. A worksheet is an individual spreadsheet tab inside that workbook.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between relative and absolute references?</summary>
+    <div class="answer">A relative reference changes when copied to another location. An absolute reference, such as $A$1, remains fixed when copied.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between COUNT, COUNTA and COUNTBLANK?</summary>
+    <div class="answer">COUNT counts numeric cells, COUNTA counts non-empty cells and COUNTBLANK counts blank cells in a range.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between SUMIF and SUMIFS?</summary>
+    <div class="answer">SUMIF calculates a sum using one condition. SUMIFS supports multiple conditions.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between COUNTIF and COUNTIFS?</summary>
+    <div class="answer">COUNTIF counts cells matching one condition. COUNTIFS counts records satisfying multiple conditions.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is VLOOKUP?</summary>
+    <div class="answer">VLOOKUP searches for a value in the first column of a selected table range and returns a value from a specified column in the same row.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is XLOOKUP?</summary>
+    <div class="answer">XLOOKUP searches a lookup array and returns a corresponding value from another array. It supports exact matching by default and can search in different directions.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between VLOOKUP and XLOOKUP?</summary>
+    <div class="answer">VLOOKUP searches the first column of a table range and returns a value by column index. XLOOKUP separates the lookup and return arrays and supports more flexible lookup directions.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is INDEX-MATCH?</summary>
+    <div class="answer">INDEX returns a value from a specified position in a range, while MATCH finds a position. Together, they provide a flexible lookup method.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is conditional formatting?</summary>
+    <div class="answer">Conditional formatting changes cell appearance based on specified rules, such as highlighting values above a threshold or identifying duplicate records.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is data validation?</summary>
+    <div class="answer">Data validation controls what users can enter into cells. It can create drop-down lists and restrict entries based on rules.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a PivotTable?</summary>
+    <div class="answer">A PivotTable summarises and analyses data by grouping records and calculating totals, counts, averages and other aggregations.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a PivotChart?</summary>
+    <div class="answer">A PivotChart is a chart connected to a PivotTable that visually represents summarised data and can respond to PivotTable filtering.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a slicer?</summary>
+    <div class="answer">A slicer is a visual filtering control that lets users filter PivotTables, PivotCharts and supported Excel tables.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is Power Query?</summary>
+    <div class="answer">Power Query is a data connection and transformation technology used to import, clean, reshape and combine data from different sources.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between Merge and Append in Power Query?</summary>
+    <div class="answer">Merge combines queries using matching columns, similar to a database join. Append stacks rows from multiple queries with compatible columns.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is a macro?</summary>
+    <div class="answer">A macro is a recorded or programmed sequence of actions that automates tasks in Excel. VBA is commonly used to create and customise macros.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is Goal Seek?</summary>
+    <div class="answer">Goal Seek finds an input value that produces a specified result in a formula cell.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between a formula and a function?</summary>
+    <div class="answer">A formula is an expression that performs a calculation. A function is a predefined calculation that can be used inside a formula, such as SUM or AVERAGE.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between a table and a normal range?</summary>
+    <div class="answer">An Excel Table provides structured references, automatic expansion, built-in filtering and consistent formatting. A normal range does not provide all these table-specific features automatically.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>How can you remove duplicate records?</summary>
+    <div class="answer">Use Data → Remove Duplicates. Select the columns that determine whether records are duplicates, then confirm the operation.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between a chart and a dashboard?</summary>
+    <div class="answer">A chart visualises a particular dataset or metric. A dashboard combines multiple charts, KPIs and filters into one view to communicate overall performance.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the purpose of IFERROR?</summary>
+    <div class="answer">IFERROR returns a specified alternative result when a formula produces an error. It helps create cleaner reports and handle expected errors.</div>
+   </details>
+
+   <details class="interview-item">
+    <summary>What is the difference between PivotTable and Power Query?</summary>
+    <div class="answer">Power Query imports and transforms data. PivotTables summarise and analyse the resulting dataset.</div>
+   </details>
+
+  </div>
+ </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section>
+ <div class="container">
+  <div class="section-tag">INDUSTRY-STYLE CASE STUDIES</div>
+  <h2 class="section-title">Solve Business Problems Using Excel</h2>
+
+  <div class="case-grid">
+   <div class="case-card">
+    <h3>Case Study 01: Sales Performance</h3>
+    <p><strong>Problem:</strong> Management wants to understand sales across products and regions.</p>
+    <p><strong>Solution:</strong> Clean the dataset, calculate revenue and build PivotTables and charts.</p>
+    <p><strong>Concepts:</strong> SUMIFS, PivotTables, charts and slicers.</p>
+   </div>
+   <div class="case-card">
+    <h3>Case Study 02: Employee Analysis</h3>
+    <p><strong>Problem:</strong> HR wants to track employee distribution and salary information.</p>
+    <p><strong>Solution:</strong> Use lookup formulas, conditional calculations and summary reports.</p>
+    <p><strong>Concepts:</strong> XLOOKUP, IF, COUNTIFS and conditional formatting.</p>
+   </div>
+   <div class="case-card">
+    <h3>Case Study 03: Financial Budgeting</h3>
+    <p><strong>Problem:</strong> A business wants to compare budgeted and actual expenditure.</p>
+    <p><strong>Solution:</strong> Build a monthly budget report with variance calculations and visual summaries.</p>
+    <p><strong>Concepts:</strong> SUMIFS, IFERROR, charts and What-If Analysis.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CAPSTONE -->
+<section style="background:#081c35">
+ <div class="container">
+  <div class="content-card">
+   <div class="section-tag">FINAL CAPSTONE PROJECT</div>
+   <h2 class="section-title">Build an Interactive Sales Dashboard in Excel</h2>
+   <p>Develop a complete reporting workbook that transforms raw sales records into an interactive business dashboard.</p>
+
+   <div class="overview-grid">
+    <div>
+     <h3>Dashboard Components</h3>
+     <ul class="check-list">
+      <li>Total sales KPI.</li>
+      <li>Total profit KPI.</li>
+      <li>Total orders KPI.</li>
+      <li>Average order value.</li>
+      <li>Monthly sales trend.</li>
+      <li>Regional performance.</li>
+      <li>Top-selling products.</li>
+      <li>Category-wise sales.</li>
+      <li>Interactive slicers.</li>
+     </ul>
+    </div>
+    <div>
+     <h3>Technical Requirements</h3>
+     <ul class="check-list">
+      <li>Import raw sales data.</li>
+      <li>Clean data using Power Query.</li>
+      <li>Build calculated columns.</li>
+      <li>Use lookup and conditional functions.</li>
+      <li>Create PivotTables.</li>
+      <li>Build PivotCharts.</li>
+      <li>Connect slicers to reports.</li>
+      <li>Design a professional dashboard.</li>
+      <li>Refresh the report with new data.</li>
+     </ul>
+    </div>
+   </div>
+
+   <div class="code-box">
+    <div class="code-head">Suggested Workbook Structure</div>
+    <pre><code>Excel_Sales_Dashboard.xlsx
+│
+├── Raw_Data
+├── Cleaned_Data
+├── Lookup_Tables
+├── Calculations
+├── Pivot_Analysis
+├── Dashboard
+└── Instructions</code></pre>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<section id="enquiry">
+ <div class="container">
+  <div class="cta">
+   <div class="section-tag">TAKE THE NEXT STEP</div>
+   <h2>Ready to Master <span class="gold">Microsoft Excel?</span></h2>
+   <p>
+    Develop professional spreadsheet skills, analyse business information
+    and build interactive dashboards through practical training.
+   </p>
+   <a href="contact.html" class="btn btn-primary">Enquire About This Course →</a>
+  </div>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-brand">
+    <a href="index.html" class="logo">KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></a>
+    <p>Empowering learners with practical IT knowledge, professional skills and project-based learning.</p>
+    <p class="gold" style="font-weight:800;letter-spacing:2px">LEARN. BUILD. GROW.</p>
+   </div>
+
+   <div class="footer-col">
+    <h4>Quick Links</h4>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="course.html">All Courses</a>
+    <a href="services.html">Services</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Related Courses</h4>
+    <a href="sql-database-development.html">SQL & Database</a>
+    <a href="power-bi.html">Power BI</a>
+    <a href="python-data-analytics.html">Python Data Analytics</a>
+    <a href="statistics-for-data-analytics.html">Statistics</a>
+    <a href="tableau.html">Tableau</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Get in Touch</h4>
+    <a href="contact.html">Course Enquiry</a>
+    <a href="contact.html">Training Support</a>
+    <a href="contact.html">Career Guidance</a>
+    <a href="https://kesineninaveen.in">Website</a>
+   </div>
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+   <span>Designed for Learning. Built for Growth.</span>
+  </div>
+ </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+ navLinks.classList.toggle("show");
+ menuBtn.textContent=navLinks.classList.contains("show")?"✕":"☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.classList.remove("show");
+  menuBtn.textContent="☰";
+ });
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const backTop=document.getElementById("backTop");
+
+window.addEventListener("scroll",()=>{
+ backTop.style.display=window.scrollY>400?"block":"none";
+});
+
+backTop.addEventListener("click",()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

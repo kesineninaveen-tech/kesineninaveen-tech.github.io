@@ -1,0 +1,1313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Statistics for Data Analytics including descriptive statistics, probability, distributions, hypothesis testing, correlation, regression and practical projects.">
+<title>Statistics for Data Analytics | KN Tech</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#06172e;
+  --navy2:#0a2341;
+  --navy3:#102b4b;
+  --gold:#dcb765;
+  --gold2:#f2d58f;
+  --white:#f7f8fb;
+  --muted:#bac7d8;
+  --line:rgba(220,183,101,.28);
+  --cyan:#5dc9e8;
+  --panel:rgba(255,255,255,.045);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+section{padding:75px 0}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
+h2{font-size:clamp(2rem,4vw,2.8rem);margin:10px 0}
+p{color:var(--muted)}
+.gold{color:var(--gold)}
+.eyebrow{
+  color:var(--gold);font-size:.75rem;
+  font-weight:800;letter-spacing:2.5px;text-transform:uppercase
+}
+.section-heading{margin-bottom:30px}
+.section-heading p{max-width:760px}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(6,23,46,.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line)
+}
+.nav{
+  min-height:76px;display:flex;
+  justify-content:space-between;align-items:center;gap:20px
+}
+.logo{font-size:1.45rem;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.logo small{
+  display:block;color:var(--muted);font-size:.58rem;
+  letter-spacing:2px;font-weight:600
+}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{
+  color:var(--muted);font-size:.87rem;
+  font-weight:600;transition:.25s
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{
+  display:none;background:transparent;color:var(--gold);
+  border:1px solid var(--line);padding:8px 12px;
+  border-radius:8px;cursor:pointer;font-size:1.2rem
+}
+.hero{
+  position:relative;overflow:hidden;padding:85px 0 75px;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(220,183,101,.13),transparent 28%),
+    radial-gradient(circle at 10% 90%,rgba(93,201,232,.09),transparent 30%),
+    linear-gradient(135deg,#06172e,#0b2545)
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.3fr .7fr;
+  gap:45px;align-items:center
+}
+.breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:22px}
+.breadcrumb a{color:var(--gold)}
+.hero h1{
+  font-size:clamp(2.6rem,6vw,4.5rem);
+  margin:15px 0 20px;max-width:760px
+}
+.hero h1 span{color:var(--gold)}
+.hero-copy{font-size:1.05rem;max-width:680px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 22px;border-radius:8px;
+  font-weight:800;font-size:.9rem;transition:.25s
+}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:rgba(220,183,101,.1)}
+.hero-panel{
+  padding:28px;border:1px solid var(--line);
+  border-radius:20px;background:rgba(255,255,255,.045);
+  box-shadow:0 18px 50px rgba(0,0,0,.24)
+}
+.stats-icon{
+  width:90px;height:90px;border-radius:22px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#f4cf63,#d59c2b);
+  color:#17243b;font-size:2.5rem;font-weight:900;
+  margin-bottom:20px
+}
+.hero-panel h3{font-size:1.35rem;margin-bottom:10px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.stat{
+  padding:15px;background:rgba(0,0,0,.18);
+  border:1px solid var(--line);border-radius:12px
+}
+.stat strong{display:block;color:var(--gold);font-size:1.3rem}
+.stat span{font-size:.75rem;color:var(--muted)}
+.info-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:15px;margin-top:28px
+}
+.info-card{
+  padding:20px;border:1px solid var(--line);
+  background:var(--panel);border-radius:14px
+}
+.info-card strong{display:block;color:var(--gold)}
+.info-card span{font-size:.82rem;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:25px
+}
+.panel h3{margin-bottom:12px;font-size:1.2rem}
+.check-list{list-style:none;margin-top:15px}
+.check-list li{padding:7px 0;color:var(--muted)}
+.check-list li::before{
+  content:"✓";color:var(--gold);
+  font-weight:900;margin-right:10px
+}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:25px}
+.roadmap-card{
+  padding:18px;border:1px solid var(--line);
+  background:var(--panel);border-radius:13px
+}
+.roadmap-card b{color:var(--gold);font-size:.8rem}
+.roadmap-card h3{font-size:1rem;margin:9px 0}
+.roadmap-card p{font-size:.82rem}
+.module-list{display:grid;gap:12px;margin-top:25px}
+details.module,details.qa{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden
+}
+details summary{
+  list-style:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;padding:18px 20px;font-weight:700
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:1.4rem;color:var(--gold)}
+details[open] summary::after{content:"−"}
+.module-number{color:var(--gold);margin-right:10px}
+.module-content{padding:0 20px 20px;color:var(--muted)}
+.module-content ul{padding-left:22px;margin-top:8px}
+.module-content li{padding:3px 0}
+.code-example{
+  margin:14px 0;padding:17px;background:#031020;
+  border:1px solid rgba(93,201,232,.2);
+  border-radius:10px;overflow-x:auto
+}
+.code-example pre{
+  white-space:pre;color:#bce8f6;
+  font-family:Consolas,monospace;font-size:.83rem;line-height:1.7
+}
+.note{
+  border-left:3px solid var(--gold);
+  background:rgba(220,183,101,.07);
+  padding:13px 16px;border-radius:0 8px 8px 0;
+  margin:15px 0;color:var(--muted);font-size:.88rem
+}
+.formula{
+  background:#031020;border:1px solid rgba(93,201,232,.2);
+  border-radius:10px;padding:17px;margin:14px 0;
+  overflow-x:auto;color:var(--gold2);
+  font-family:Consolas,monospace;font-size:.9rem
+}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:25px}
+.project{
+  border:1px solid var(--line);background:var(--panel);
+  border-radius:15px;padding:22px
+}
+.project .number{color:var(--gold);font-size:.8rem;font-weight:800}
+.project h3{font-size:1.08rem;margin:10px 0}
+.project p{font-size:.88rem}
+.project small{display:block;color:var(--cyan);margin-top:12px}
+.outcome-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:25px}
+.outcome{
+  padding:17px;border:1px solid var(--line);
+  border-radius:12px;background:var(--panel);
+  color:var(--muted);font-size:.9rem
+}
+.outcome span{color:var(--gold);font-weight:900;margin-right:8px}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font-size:.83rem}
+td{color:var(--muted);font-size:.88rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.table-wrap table{margin:0;min-width:600px}
+.qa-list{display:grid;gap:10px;margin-top:22px}
+.qa summary{font-size:.92rem}
+.qa-answer{padding:0 20px 18px;color:var(--muted);font-size:.9rem}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.case{
+  padding:22px;border:1px solid var(--line);
+  background:var(--panel);border-radius:14px
+}
+.case h3{color:var(--gold);margin-bottom:10px;font-size:1.05rem}
+.case p{font-size:.88rem}
+.cta{
+  background:linear-gradient(120deg,#102b4b,#0a203c);
+  border:1px solid var(--line);border-radius:20px;
+  padding:45px;text-align:center
+}
+.cta h2{margin-bottom:12px}
+.cta p{max-width:680px;margin:0 auto 25px}
+footer{
+  background:#031020;border-top:1px solid var(--line);
+  padding:55px 0 20px
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:30px;margin-bottom:35px
+}
+.footer-grid h3{font-size:1rem;color:var(--gold);margin-bottom:14px}
+.footer-grid p,.footer-grid a{font-size:.84rem;color:var(--muted)}
+.footer-grid a{display:block;margin:7px 0}
+.footer-grid a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid var(--line);padding-top:18px;
+  display:flex;justify-content:space-between;gap:15px;
+  flex-wrap:wrap;color:var(--muted);font-size:.8rem
+}
+.back-top{
+  position:fixed;right:20px;bottom:20px;
+  width:43px;height:43px;border:0;border-radius:50%;
+  background:var(--gold);color:var(--navy);
+  font-size:1.2rem;font-weight:900;cursor:pointer;
+  display:none;z-index:50
+}
+.back-top.show{display:block}
+@media(max-width:950px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-panel{max-width:550px}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .roadmap{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:76px;left:0;right:0;
+    padding:20px 5%;background:var(--navy2);
+    border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:16px
+  }
+  .nav-links.open{display:flex}
+  .two-col{grid-template-columns:1fr}
+  .project-grid,.case-grid{grid-template-columns:1fr 1fr}
+  .outcome-grid{grid-template-columns:1fr 1fr}
+  section{padding:55px 0}
+}
+@media(max-width:520px){
+  .hero{padding:55px 0}
+  .hero h1{font-size:2.5rem}
+  .info-grid,.roadmap,.project-grid,.case-grid,.outcome-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .cta{padding:30px 20px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">KN<span> TECH</span>
+      <small>IT TRAINING & CAREER DEVELOPMENT</small>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="course.html" class="active">Course</a>
+      <a href="services.html">Services</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="breadcrumb">
+        <a href="course.html">Courses</a> / Statistics for Data Analytics
+      </div>
+      <div class="eyebrow">Course 07 · Statistics & Business Analytics</div>
+      <h1>Statistics for <span>Data Analytics</span></h1>
+      <p class="hero-copy">
+        Learn how to understand data using statistical thinking.
+        Master descriptive statistics, probability, distributions,
+        sampling, hypothesis testing, correlation, regression and
+        practical statistical analysis using Python.
+      </p>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-primary">Enquire About This Course →</a>
+        <a href="#syllabus" class="btn btn-outline">Explore Full Syllabus</a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="stats-icon">Σ</div>
+      <h3>Think Like a Data Analyst</h3>
+      <p>Understand what data tells you, how reliable the evidence is and how to make better decisions.</p>
+      <div class="hero-stats">
+        <div class="stat"><strong>16</strong><span>Learning Modules</span></div>
+        <div class="stat"><strong>6+</strong><span>Practical Projects</span></div>
+        <div class="stat"><strong>20+</strong><span>Statistical Concepts</span></div>
+        <div class="stat"><strong>EDA</strong><span>Applied Analysis</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Course Overview</div>
+      <h2>Understand the <span class="gold">Story Behind Data</span></h2>
+      <p>
+        Statistics is the foundation of data analytics. It helps analysts
+        summarise information, measure uncertainty, identify relationships,
+        test assumptions and make evidence-based business decisions.
+      </p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card"><strong>Course Level</strong><span>Beginner to Advanced</span></div>
+      <div class="info-card"><strong>Learning Mode</strong><span>Concepts & Practical Exercises</span></div>
+      <div class="info-card"><strong>Primary Focus</strong><span>Statistical Analysis</span></div>
+      <div class="info-card"><strong>Practical Tools</strong><span>Excel, Python, NumPy, Pandas</span></div>
+    </div>
+
+    <div class="two-col" style="margin-top:30px">
+      <div class="panel">
+        <h3>Who Should Learn This Course?</h3>
+        <ul class="check-list">
+          <li>Freshers and college students</li>
+          <li>Aspiring Data Analysts</li>
+          <li>Python and Power BI learners</li>
+          <li>Business and financial analysts</li>
+          <li>Research and reporting professionals</li>
+          <li>Professionals preparing for analytics roles</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Prerequisites</h3>
+        <ul class="check-list">
+          <li>Basic arithmetic knowledge</li>
+          <li>Understanding of percentages</li>
+          <li>Basic knowledge of tables and datasets</li>
+          <li>Interest in problem-solving</li>
+          <li>Basic Excel or Python is helpful</li>
+          <li>No advanced mathematics required to begin</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Learning Journey</div>
+      <h2>Your Statistics <span class="gold">Learning Roadmap</span></h2>
+      <p>Build your understanding step by step, from basic statistical concepts to practical business experiments.</p>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-card">
+        <b>PHASE 01</b>
+        <h3>Statistical Foundations</h3>
+        <p>Data types, descriptive statistics, averages and dispersion.</p>
+      </div>
+      <div class="roadmap-card">
+        <b>PHASE 02</b>
+        <h3>Probability & Distributions</h3>
+        <p>Probability, conditional probability and common distributions.</p>
+      </div>
+      <div class="roadmap-card">
+        <b>PHASE 03</b>
+        <h3>Inference & Relationships</h3>
+        <p>Sampling, confidence intervals, hypothesis tests and regression.</p>
+      </div>
+      <div class="roadmap-card">
+        <b>PHASE 04</b>
+        <h3>Business Applications</h3>
+        <p>A/B testing, interpretation and practical statistical projects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="syllabus">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Complete Curriculum</div>
+      <h2>Detailed Statistics <span class="gold">Syllabus</span></h2>
+      <p>Open each module to explore the concepts, formulas, examples and practical applications.</p>
+    </div>
+
+    <div class="module-list">
+
+      <details class="module" open>
+        <summary><span><span class="module-number">01.</span>Introduction to Statistics & Data</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>What is Statistics?</li>
+            <li>Importance of statistics in Data Analytics</li>
+            <li>Descriptive and Inferential Statistics</li>
+            <li>Population and Sample</li>
+            <li>Parameter and Statistic</li>
+            <li>Qualitative and Quantitative Data</li>
+            <li>Nominal and Ordinal Data</li>
+            <li>Discrete and Continuous Data</li>
+            <li>Primary and Secondary Data</li>
+            <li>Cross-sectional and Time Series Data</li>
+            <li>Data collection methods</li>
+            <li>Statistical analysis workflow</li>
+          </ul>
+          <div class="note">
+            Simple example: A college has 5,000 students. Studying all students is a population study. Studying 200 selected students is a sample study.
+          </div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">02.</span>Measures of Central Tendency</span></summary>
+        <div class="module-content">
+          <p>Central tendency identifies a representative or central value in a dataset.</p>
+          <ul>
+            <li>Arithmetic Mean</li>
+            <li>Weighted Mean</li>
+            <li>Median</li>
+            <li>Mode</li>
+            <li>Grouped data mean overview</li>
+            <li>Choosing the appropriate average</li>
+            <li>Effect of outliers on averages</li>
+            <li>Business applications of central tendency</li>
+          </ul>
+          <div class="formula">Mean = Sum of all values / Number of values</div>
+          <div class="formula">Median = Middle value after sorting the data</div>
+          <div class="formula">Mode = Most frequently occurring value</div>
+          <div class="code-example"><pre>import numpy as np
+from statistics import mode
+
+marks = [60, 70, 70, 80, 90]
+
+print("Mean:", np.mean(marks))
+print("Median:", np.median(marks))
+print("Mode:", mode(marks))</pre></div>
+          <div class="note">If employee salaries are 20,000, 25,000, 30,000, 35,000 and 2,00,000, the mean is strongly affected by the high salary. The median may better represent a typical employee salary.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">03.</span>Measures of Dispersion & Variability</span></summary>
+        <div class="module-content">
+          <p>Dispersion explains how spread out the observations are.</p>
+          <ul>
+            <li>Range</li>
+            <li>Interquartile Range (IQR)</li>
+            <li>Quartiles and Percentiles</li>
+            <li>Variance</li>
+            <li>Population and Sample Variance</li>
+            <li>Standard Deviation</li>
+            <li>Coefficient of Variation</li>
+            <li>Understanding spread and consistency</li>
+            <li>Comparing variability across datasets</li>
+          </ul>
+          <div class="formula">Range = Maximum Value − Minimum Value</div>
+          <div class="formula">Variance = Average squared deviation from the mean</div>
+          <div class="formula">Standard Deviation = Square root of Variance</div>
+          <div class="code-example"><pre>import numpy as np
+
+sales = [100, 120, 130, 150, 200]
+
+print("Range:", max(sales) - min(sales))
+print("Population Variance:", np.var(sales))
+print("Population Std Dev:", np.std(sales))
+print("Sample Variance:", np.var(sales, ddof=1))
+print("Sample Std Dev:", np.std(sales, ddof=1))</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">04.</span>Position, Quartiles & Percentiles</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Minimum and maximum observations</li>
+            <li>Quartile concepts</li>
+            <li>First quartile (Q1)</li>
+            <li>Second quartile (Q2)</li>
+            <li>Third quartile (Q3)</li>
+            <li>Percentile interpretation</li>
+            <li>Interquartile Range</li>
+            <li>Five-number summary</li>
+            <li>Box plot interpretation</li>
+            <li>Outlier detection using IQR</li>
+          </ul>
+          <div class="formula">IQR = Q3 − Q1</div>
+          <div class="formula">Lower Fence = Q1 − 1.5 × IQR</div>
+          <div class="formula">Upper Fence = Q3 + 1.5 × IQR</div>
+          <div class="code-example"><pre>import numpy as np
+
+salary = [20000, 25000, 30000, 35000, 40000, 150000]
+
+q1 = np.percentile(salary, 25)
+q3 = np.percentile(salary, 75)
+
+iqr = q3 - q1
+
+lower = q1 - 1.5 * iqr
+upper = q3 + 1.5 * iqr
+
+print("Q1:", q1)
+print("Q3:", q3)
+print("IQR:", iqr)
+print("Outlier boundaries:", lower, upper)</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">05.</span>Data Distribution, Skewness & Kurtosis</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Understanding frequency distributions</li>
+            <li>Frequency tables</li>
+            <li>Histograms</li>
+            <li>Symmetric distributions</li>
+            <li>Positive skewness</li>
+            <li>Negative skewness</li>
+            <li>Understanding skewness</li>
+            <li>Introduction to kurtosis</li>
+            <li>Mesokurtic, leptokurtic and platykurtic distributions</li>
+            <li>Distribution comparison</li>
+            <li>Interpreting distribution charts</li>
+          </ul>
+          <div class="note">
+            Positive skew: the longer tail is on the right. Negative skew: the longer tail is on the left. Always inspect the actual distribution rather than relying only on its average.
+          </div>
+          <div class="code-example"><pre>import pandas as pd
+
+data = pd.Series([10, 12, 14, 15, 18, 20, 80])
+
+print("Skewness:", data.skew())
+print("Kurtosis:", data.kurt())</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">06.</span>Probability Fundamentals</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>What is Probability?</li>
+            <li>Random experiments</li>
+            <li>Sample space</li>
+            <li>Events and outcomes</li>
+            <li>Favourable outcomes</li>
+            <li>Equally likely events</li>
+            <li>Complementary events</li>
+            <li>Mutually exclusive events</li>
+            <li>Independent and dependent events</li>
+            <li>Addition rule of probability</li>
+            <li>Multiplication rule of probability</li>
+            <li>Conditional probability</li>
+          </ul>
+          <div class="formula">P(A) = Number of favourable outcomes / Total equally likely outcomes</div>
+          <div class="formula">P(A') = 1 − P(A)</div>
+          <div class="code-example"><pre># Probability of getting an even
+# number on a fair six-sided die
+
+favourable = 3
+total = 6
+
+probability = favourable / total
+
+print("Probability:", probability)</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">07.</span>Conditional Probability & Bayes' Theorem</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Conditional probability definition</li>
+            <li>Understanding P(A | B)</li>
+            <li>Joint probability</li>
+            <li>Marginal probability</li>
+            <li>Independent event testing</li>
+            <li>Dependent event examples</li>
+            <li>Law of total probability</li>
+            <li>Bayes' Theorem</li>
+            <li>Business applications</li>
+            <li>Fraud detection probability examples</li>
+            <li>Customer conversion examples</li>
+          </ul>
+          <div class="formula">P(A | B) = P(A ∩ B) / P(B), when P(B) &gt; 0</div>
+          <div class="formula">P(A | B) = [P(B | A) × P(A)] / P(B)</div>
+          <div class="note">
+            Example: A fraud alert does not automatically mean a transaction is fraudulent. Bayes' Theorem helps combine prior fraud probability with the evidence from an alert.
+          </div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">08.</span>Probability Distributions</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>What is a probability distribution?</li>
+            <li>Discrete and continuous distributions</li>
+            <li>Probability Mass Function (PMF)</li>
+            <li>Probability Density Function (PDF)</li>
+            <li>Cumulative Distribution Function (CDF)</li>
+            <li>Expected value</li>
+            <li>Variance of a random variable</li>
+            <li>Uniform distribution</li>
+            <li>Bernoulli distribution</li>
+            <li>Binomial distribution</li>
+            <li>Poisson distribution</li>
+            <li>Normal distribution</li>
+            <li>Exponential distribution overview</li>
+          </ul>
+          <div class="note">
+            PMF gives probabilities for discrete values. PDF describes density for continuous values; probability is found over an interval by integrating the density.
+          </div>
+          <div class="code-example"><pre>import numpy as np
+
+# Simulate a binomial experiment
+results = np.random.binomial(
+    n=10,
+    p=0.5,
+    size=1000
+)
+
+print("Average successes:", results.mean())</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">09.</span>Normal Distribution & Z-Scores</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Understanding the normal curve</li>
+            <li>Properties of normal distribution</li>
+            <li>Mean and standard deviation</li>
+            <li>68–95–99.7 empirical rule</li>
+            <li>Standard normal distribution</li>
+            <li>Z-score calculation</li>
+            <li>Positive and negative Z-scores</li>
+            <li>Standardisation</li>
+            <li>Probability using Z-scores</li>
+            <li>Normal distribution applications</li>
+          </ul>
+          <div class="formula">Z = (X − Mean) / Standard Deviation</div>
+          <div class="code-example"><pre>score = 85
+mean = 70
+std_dev = 10
+
+z_score = (score - mean) / std_dev
+
+print("Z-score:", z_score)</pre></div>
+          <div class="note">A Z-score tells you how many standard deviations an observation is above or below the mean. The empirical rule applies approximately to normally distributed data.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">10.</span>Sampling Techniques & Sampling Distributions</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Why sampling is required</li>
+            <li>Population versus sample</li>
+            <li>Simple random sampling</li>
+            <li>Systematic sampling</li>
+            <li>Stratified sampling</li>
+            <li>Cluster sampling</li>
+            <li>Convenience sampling</li>
+            <li>Sampling bias</li>
+            <li>Sampling error</li>
+            <li>Sampling distribution</li>
+            <li>Central Limit Theorem</li>
+            <li>Sample size concepts</li>
+            <li>Standard error</li>
+          </ul>
+          <div class="formula">Standard Error of Mean = Sample Standard Deviation / √Sample Size</div>
+          <div class="note">The Central Limit Theorem describes how the sampling distribution of the sample mean approaches normality under suitable conditions as sample size increases.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">11.</span>Confidence Intervals & Statistical Estimation</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Point estimation</li>
+            <li>Interval estimation</li>
+            <li>What is a confidence interval?</li>
+            <li>Confidence level</li>
+            <li>Margin of error</li>
+            <li>Standard error and confidence intervals</li>
+            <li>Z-based confidence intervals</li>
+            <li>T-based confidence intervals</li>
+            <li>Confidence intervals for means</li>
+            <li>Confidence intervals for proportions</li>
+            <li>Interpreting confidence intervals</li>
+            <li>Factors affecting interval width</li>
+          </ul>
+          <div class="formula">Confidence Interval = Estimate ± Margin of Error</div>
+          <div class="note">
+            A 95% confidence level describes the long-run success rate of the interval-building method across repeated samples, not a 95% probability that one fixed interval contains the fixed population parameter.
+          </div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">12.</span>Hypothesis Testing Fundamentals</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>What is hypothesis testing?</li>
+            <li>Null hypothesis (H0)</li>
+            <li>Alternative hypothesis (H1)</li>
+            <li>Significance level (Alpha)</li>
+            <li>Test statistic</li>
+            <li>Critical value</li>
+            <li>P-value</li>
+            <li>One-tailed and two-tailed tests</li>
+            <li>Decision-making in hypothesis testing</li>
+            <li>Statistical significance</li>
+            <li>Practical significance</li>
+            <li>Type I error</li>
+            <li>Type II error</li>
+            <li>Statistical power</li>
+          </ul>
+          <div class="note">
+            Common decision rule: if the p-value is less than or equal to the chosen significance level, reject the null hypothesis. This does not prove that the alternative hypothesis is certainly true.
+          </div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">13.</span>Statistical Tests & Their Applications</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>One-sample t-test</li>
+            <li>Independent two-sample t-test</li>
+            <li>Paired t-test</li>
+            <li>One-sample proportion test</li>
+            <li>Two-proportion comparison</li>
+            <li>Chi-square goodness-of-fit test</li>
+            <li>Chi-square test of independence</li>
+            <li>One-way ANOVA</li>
+            <li>Correlation significance testing</li>
+            <li>Non-parametric test introduction</li>
+            <li>Mann–Whitney U test overview</li>
+            <li>Wilcoxon signed-rank test overview</li>
+            <li>Choosing an appropriate test</li>
+          </ul>
+          <div class="code-example"><pre>from scipy import stats
+
+group_a = [70, 75, 80, 85, 90]
+group_b = [65, 70, 72, 78, 82]
+
+result = stats.ttest_ind(
+    group_a,
+    group_b,
+    equal_var=False
+)
+
+print("T-statistic:", result.statistic)
+print("P-value:", result.pvalue)</pre></div>
+          <div class="note">Test selection depends on the research question, data type, independence, distributional assumptions and study design.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">14.</span>Correlation & Regression Analysis</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Understanding relationships between variables</li>
+            <li>Positive and negative correlation</li>
+            <li>Pearson correlation coefficient</li>
+            <li>Spearman rank correlation</li>
+            <li>Correlation matrix</li>
+            <li>Simple linear regression</li>
+            <li>Independent and dependent variables</li>
+            <li>Slope and intercept</li>
+            <li>Residuals</li>
+            <li>R-squared</li>
+            <li>Multiple linear regression overview</li>
+            <li>Regression assumptions</li>
+            <li>Interpreting regression output</li>
+          </ul>
+          <div class="formula">y = a + bx</div>
+          <div class="code-example"><pre>from scipy.stats import pearsonr
+import numpy as np
+
+advertising = np.array([10, 20, 30, 40, 50])
+sales = np.array([15, 25, 35, 45, 55])
+
+correlation, p_value = pearsonr(
+    advertising,
+    sales
+)
+
+print("Correlation:", correlation)
+print("P-value:", p_value)</pre></div>
+          <div class="note">Correlation does not prove causation. A strong relationship between two variables does not automatically mean one causes the other.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">15.</span>A/B Testing & Business Statistics</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>What is A/B testing?</li>
+            <li>Control and treatment groups</li>
+            <li>Random assignment</li>
+            <li>Conversion rate</li>
+            <li>Absolute and relative lift</li>
+            <li>Hypothesis formulation</li>
+            <li>Choosing sample size</li>
+            <li>Statistical significance in experiments</li>
+            <li>Practical significance</li>
+            <li>Experiment duration and stopping rules</li>
+            <li>Common A/B testing mistakes</li>
+            <li>Business decision interpretation</li>
+          </ul>
+          <div class="formula">Conversion Rate = Conversions / Total Visitors × 100</div>
+          <div class="formula">Relative Lift = (B Rate − A Rate) / A Rate × 100</div>
+          <div class="note">
+            A/B testing should use an appropriate experiment design, sufficient sample size and a predefined evaluation plan. Avoid repeatedly checking results and stopping simply when a favourable p-value appears.
+          </div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">16.</span>Practical Statistics Using Python & Reporting</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>NumPy statistical functions</li>
+            <li>Pandas descriptive statistics</li>
+            <li>Matplotlib distribution charts</li>
+            <li>Seaborn statistical plots</li>
+            <li>SciPy statistical tests</li>
+            <li>Statsmodels introduction</li>
+            <li>Descriptive statistics reports</li>
+            <li>Correlation analysis with Python</li>
+            <li>Confidence interval calculations</li>
+            <li>Hypothesis testing workflows</li>
+            <li>Regression interpretation</li>
+            <li>Communicating statistical findings</li>
+            <li>Reporting limitations and assumptions</li>
+            <li>Final practical project presentation</li>
+          </ul>
+          <div class="code-example"><pre>import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("sales.csv")
+
+print(df.describe())
+
+print(
+    df.corr(numeric_only=True)
+)
+
+sns.histplot(data=df, x="Sales", kde=True)
+plt.title("Sales Distribution")
+plt.show()</pre></div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Practical Training</div>
+      <h2>Statistics <span class="gold">Projects</span></h2>
+      <p>Apply statistical techniques to realistic datasets and business questions.</p>
+    </div>
+
+    <div class="project-grid">
+      <div class="project">
+        <div class="number">PROJECT 01</div>
+        <h3>Student Marks Statistical Analysis</h3>
+        <p>Calculate averages, medians, standard deviations, quartiles and subject-wise performance.</p>
+        <small>Skills: Descriptive Statistics · Distribution</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 02</div>
+        <h3>Employee Salary Analysis</h3>
+        <p>Study salary distributions, department differences, variability and unusual observations.</p>
+        <small>Skills: Mean · Median · IQR</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 03</div>
+        <h3>Retail Sales Correlation Study</h3>
+        <p>Investigate relationships between advertising expenditure, sales and other business variables.</p>
+        <small>Skills: Correlation · Regression</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 04</div>
+        <h3>Customer Conversion A/B Test</h3>
+        <p>Compare conversion rates between two website designs using an appropriate experiment analysis.</p>
+        <small>Skills: Probability · Hypothesis Testing</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 05</div>
+        <h3>Product Quality Analysis</h3>
+        <p>Analyse defects, production variation and quality measurements using statistical methods.</p>
+        <small>Skills: Distribution · Sampling</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 06</div>
+        <h3>Business Performance Study</h3>
+        <p>Analyse business KPIs, compare periods and communicate statistical findings to management.</p>
+        <small>Skills: Inference · Reporting</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Learning Outcomes</div>
+      <h2>What Will You <span class="gold">Be Able to Do?</span></h2>
+    </div>
+
+    <div class="outcome-grid">
+      <div class="outcome"><span>✓</span>Understand statistical concepts used in analytics.</div>
+      <div class="outcome"><span>✓</span>Calculate mean, median and mode.</div>
+      <div class="outcome"><span>✓</span>Measure variance and standard deviation.</div>
+      <div class="outcome"><span>✓</span>Identify outliers using quartiles and IQR.</div>
+      <div class="outcome"><span>✓</span>Understand probability and distributions.</div>
+      <div class="outcome"><span>✓</span>Interpret normal distributions and Z-scores.</div>
+      <div class="outcome"><span>✓</span>Understand sampling and confidence intervals.</div>
+      <div class="outcome"><span>✓</span>Perform hypothesis testing.</div>
+      <div class="outcome"><span>✓</span>Understand correlation and regression.</div>
+      <div class="outcome"><span>✓</span>Evaluate A/B testing results.</div>
+      <div class="outcome"><span>✓</span>Apply statistical analysis using Python.</div>
+      <div class="outcome"><span>✓</span>Explain findings using business language.</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Career Opportunities</div>
+      <h2>Career Paths After <span class="gold">Statistics</span></h2>
+      <p>Statistical knowledge strengthens your ability to analyse data and support evidence-based decisions.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Job Role</th>
+            <th>Typical Responsibilities</th>
+            <th>Useful Additional Skills</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Data Analyst</td>
+            <td>Analyse datasets, trends and business performance.</td>
+            <td>SQL, Excel, Python, Power BI</td>
+          </tr>
+          <tr>
+            <td>Business Analyst</td>
+            <td>Use evidence and metrics to understand business problems.</td>
+            <td>SQL, Communication, BI</td>
+          </tr>
+          <tr>
+            <td>Research Analyst</td>
+            <td>Analyse survey data and research findings.</td>
+            <td>Sampling, Statistical Tests</td>
+          </tr>
+          <tr>
+            <td>Product Analyst</td>
+            <td>Study product usage, conversion and user behaviour.</td>
+            <td>A/B Testing, SQL, Python</td>
+          </tr>
+          <tr>
+            <td>Risk Analyst</td>
+            <td>Evaluate uncertainty and risk-related data.</td>
+            <td>Probability, Modelling</td>
+          </tr>
+          <tr>
+            <td>Junior Data Scientist</td>
+            <td>Support statistical modelling and data science work.</td>
+            <td>Python, Machine Learning</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      Statistical knowledge is an important foundation, but job readiness also requires practical data tools, domain knowledge, communication and project experience.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Interview Preparation</div>
+      <h2>Top 25 Statistics <span class="gold">Interview Questions</span></h2>
+      <p>Practise these commonly used statistical concepts for data analyst interviews.</p>
+    </div>
+
+    <div class="qa-list">
+
+      <details class="qa">
+        <summary>1. What is Statistics?</summary>
+        <div class="qa-answer">Statistics is the science of collecting, organising, analysing, interpreting and presenting data.</div>
+      </details>
+
+      <details class="qa">
+        <summary>2. What is the difference between descriptive and inferential statistics?</summary>
+        <div class="qa-answer">Descriptive statistics summarises observed data. Inferential statistics uses sample data to draw conclusions or make estimates about a population.</div>
+      </details>
+
+      <details class="qa">
+        <summary>3. What is the difference between population and sample?</summary>
+        <div class="qa-answer">A population is the complete group being studied. A sample is a subset selected from that population.</div>
+      </details>
+
+      <details class="qa">
+        <summary>4. What is the difference between mean, median and mode?</summary>
+        <div class="qa-answer">Mean is the arithmetic average, median is the middle value after sorting, and mode is the most frequently occurring value.</div>
+      </details>
+
+      <details class="qa">
+        <summary>5. When should you use median instead of mean?</summary>
+        <div class="qa-answer">Median is often more representative when a dataset is highly skewed or contains extreme values because it is less affected by outliers.</div>
+      </details>
+
+      <details class="qa">
+        <summary>6. What is variance?</summary>
+        <div class="qa-answer">Variance measures the average squared deviation from the mean. It indicates how spread out values are.</div>
+      </details>
+
+      <details class="qa">
+        <summary>7. What is standard deviation?</summary>
+        <div class="qa-answer">Standard deviation is the square root of variance. It measures the spread of values in the original unit of measurement.</div>
+      </details>
+
+      <details class="qa">
+        <summary>8. What is the difference between population and sample standard deviation?</summary>
+        <div class="qa-answer">Population standard deviation uses the population size N in its variance calculation. Sample standard deviation typically uses n − 1 to estimate population variance from a sample.</div>
+      </details>
+
+      <details class="qa">
+        <summary>9. What is an outlier?</summary>
+        <div class="qa-answer">An outlier is an observation that is unusually far from the general pattern of other observations.</div>
+      </details>
+
+      <details class="qa">
+        <summary>10. What is IQR?</summary>
+        <div class="qa-answer">Interquartile Range is Q3 minus Q1. It measures the spread of the middle 50% of observations.</div>
+      </details>
+
+      <details class="qa">
+        <summary>11. What is skewness?</summary>
+        <div class="qa-answer">Skewness measures the asymmetry of a distribution. Positive skew has a longer right tail, while negative skew has a longer left tail.</div>
+      </details>
+
+      <details class="qa">
+        <summary>12. What is probability?</summary>
+        <div class="qa-answer">Probability measures how likely an event is to occur. It ranges from 0, meaning impossible, to 1, meaning certain.</div>
+      </details>
+
+      <details class="qa">
+        <summary>13. What is conditional probability?</summary>
+        <div class="qa-answer">Conditional probability is the probability of an event occurring given that another event has already occurred.</div>
+      </details>
+
+      <details class="qa">
+        <summary>14. What is Bayes' Theorem?</summary>
+        <div class="qa-answer">Bayes' Theorem calculates conditional probability by updating prior probability using new evidence.</div>
+      </details>
+
+      <details class="qa">
+        <summary>15. What is a normal distribution?</summary>
+        <div class="qa-answer">A normal distribution is a continuous, symmetric, bell-shaped probability distribution defined by its mean and standard deviation.</div>
+      </details>
+
+      <details class="qa">
+        <summary>16. What is a Z-score?</summary>
+        <div class="qa-answer">A Z-score measures how many standard deviations a value is above or below the mean.</div>
+      </details>
+
+      <details class="qa">
+        <summary>17. What is the Central Limit Theorem?</summary>
+        <div class="qa-answer">Under suitable conditions, the sampling distribution of the sample mean approaches a normal distribution as sample size increases, even when the original population is not normal.</div>
+      </details>
+
+      <details class="qa">
+        <summary>18. What is a confidence interval?</summary>
+        <div class="qa-answer">A confidence interval is a range calculated using a statistical method to estimate an unknown population parameter.</div>
+      </details>
+
+      <details class="qa">
+        <summary>19. What is hypothesis testing?</summary>
+        <div class="qa-answer">Hypothesis testing is a statistical method for evaluating evidence against a specified null hypothesis using sample data.</div>
+      </details>
+
+      <details class="qa">
+        <summary>20. What is a p-value?</summary>
+        <div class="qa-answer">A p-value is the probability, assuming the null hypothesis and test assumptions are true, of observing a test statistic at least as extreme as the one obtained.</div>
+      </details>
+
+      <details class="qa">
+        <summary>21. What are Type I and Type II errors?</summary>
+        <div class="qa-answer">Type I error means rejecting a true null hypothesis. Type II error means failing to reject a false null hypothesis.</div>
+      </details>
+
+      <details class="qa">
+        <summary>22. What is correlation?</summary>
+        <div class="qa-answer">Correlation measures the strength and direction of an association between two variables.</div>
+      </details>
+
+      <details class="qa">
+        <summary>23. What is the difference between correlation and regression?</summary>
+        <div class="qa-answer">Correlation measures association between variables. Regression models a relationship and can be used to estimate or predict an outcome.</div>
+      </details>
+
+      <details class="qa">
+        <summary>24. What is A/B testing?</summary>
+        <div class="qa-answer">A/B testing is an experiment that compares two versions of a product, webpage or process to evaluate which performs better on a defined metric.</div>
+      </details>
+
+      <details class="qa">
+        <summary>25. Does correlation imply causation?</summary>
+        <div class="qa-answer">No. Correlation shows association, but it does not establish that one variable causes changes in another. Confounding factors or coincidence may explain the relationship.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Business Understanding</div>
+      <h2>Real-World <span class="gold">Case Studies</span></h2>
+      <p>Understand how statistics can be used to solve practical business problems.</p>
+    </div>
+
+    <div class="case-grid">
+      <div class="case">
+        <h3>Case Study 01: Employee Salaries</h3>
+        <p><b>Problem:</b> An organisation wants to understand salary distribution and identify unusually high or low salaries.</p>
+        <p><b>Solution:</b> Calculate mean, median, quartiles, standard deviation and investigate outliers.</p>
+        <p><b>Business Value:</b> Supports compensation analysis and reporting.</p>
+      </div>
+
+      <div class="case">
+        <h3>Case Study 02: Marketing Campaign</h3>
+        <p><b>Problem:</b> A business wants to know whether a new marketing campaign improved conversion.</p>
+        <p><b>Solution:</b> Design an A/B experiment and compare conversion rates using an appropriate statistical test.</p>
+        <p><b>Business Value:</b> Helps evaluate marketing effectiveness.</p>
+      </div>
+
+      <div class="case">
+        <h3>Case Study 03: Manufacturing Quality</h3>
+        <p><b>Problem:</b> A factory wants to understand variation in product measurements.</p>
+        <p><b>Solution:</b> Analyse distributions, standard deviation, sampling and unusual measurements.</p>
+        <p><b>Business Value:</b> Supports quality monitoring and process improvement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <div class="eyebrow">Final Capstone Project</div>
+      <h2>Complete a <span class="gold">Statistical Business Analysis</span></h2>
+      <p>
+        Select a real-world dataset, define a business question, calculate
+        descriptive statistics, explore distributions, investigate outliers,
+        conduct an appropriate statistical test, analyse relationships and
+        prepare a clear report explaining your results and limitations.
+      </p>
+      <a href="contact.html" class="btn btn-primary">Start Learning Statistics →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html">KN<span> TECH</span>
+          <small>IT TRAINING & CAREER DEVELOPMENT</small>
+        </a>
+        <p style="margin-top:17px">
+          Practical technology training designed to develop skills,
+          confidence and career opportunities.
+        </p>
+        <p class="gold" style="margin-top:15px;font-weight:800;letter-spacing:2px">
+          LEARN. BUILD. SHARE.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="course.html">All Courses</a>
+        <a href="services.html">Services</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div>
+        <h3>Learning Areas</h3>
+        <a href="python-programming.html">Python Programming</a>
+        <a href="sql-database-development.html">SQL Development</a>
+        <a href="advanced-excel.html">Advanced Excel</a>
+        <a href="power-bi.html">Power BI</a>
+        <a href="python-data-analytics.html">Python Data Analytics</a>
+      </div>
+
+      <div>
+        <h3>Get in Touch</h3>
+        <p>Interested in learning Statistics for Data Analytics?</p>
+        <p style="margin-top:10px">Connect with KN Tech for course details and training enquiries.</p>
+        <a class="gold" href="contact.html" style="margin-top:15px;font-weight:800">Send an Enquiry →</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+      <a href="course.html">← Back to All Courses</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+  backTop.classList.toggle("show", window.scrollY > 400);
+});
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

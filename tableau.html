@@ -1,0 +1,1261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Tableau from beginner to advanced. Master data connections, visualisation, calculated fields, dashboards, LOD expressions and Tableau Cloud.">
+<title>Tableau Data Visualisation | KN Tech</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#06172e;
+  --navy2:#0a2341;
+  --navy3:#102b4b;
+  --gold:#dcb765;
+  --gold2:#f2d58f;
+  --white:#f7f8fb;
+  --muted:#bac7d8;
+  --line:rgba(220,183,101,.28);
+  --cyan:#5dc9e8;
+  --panel:rgba(255,255,255,.045);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+section{padding:75px 0}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
+h2{font-size:clamp(2rem,4vw,2.8rem);margin:10px 0}
+p{color:var(--muted)}
+.gold{color:var(--gold)}
+.eyebrow{
+  color:var(--gold);font-size:.75rem;
+  font-weight:800;letter-spacing:2.5px;text-transform:uppercase
+}
+.section-heading{margin-bottom:30px}
+.section-heading p{max-width:760px}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(6,23,46,.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line)
+}
+.nav{
+  min-height:76px;display:flex;
+  justify-content:space-between;align-items:center;gap:20px
+}
+.logo{font-size:1.45rem;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.logo small{
+  display:block;color:var(--muted);font-size:.58rem;
+  letter-spacing:2px;font-weight:600
+}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{
+  color:var(--muted);font-size:.87rem;
+  font-weight:600;transition:.25s
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{
+  display:none;background:transparent;color:var(--gold);
+  border:1px solid var(--line);padding:8px 12px;
+  border-radius:8px;cursor:pointer;font-size:1.2rem
+}
+.hero{
+  position:relative;overflow:hidden;padding:85px 0 75px;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(220,183,101,.13),transparent 28%),
+    radial-gradient(circle at 10% 90%,rgba(93,201,232,.09),transparent 30%),
+    linear-gradient(135deg,#06172e,#0b2545)
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.3fr .7fr;
+  gap:45px;align-items:center
+}
+.breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:22px}
+.breadcrumb a{color:var(--gold)}
+.hero h1{
+  font-size:clamp(2.6rem,6vw,4.5rem);
+  margin:15px 0 20px;max-width:760px
+}
+.hero h1 span{color:var(--gold)}
+.hero-copy{font-size:1.05rem;max-width:680px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 22px;border-radius:8px;
+  font-weight:800;font-size:.9rem;transition:.25s
+}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:rgba(220,183,101,.1)}
+.hero-panel{
+  padding:28px;border:1px solid var(--line);
+  border-radius:20px;background:rgba(255,255,255,.045);
+  box-shadow:0 18px 50px rgba(0,0,0,.24)
+}
+.tableau-icon{
+  width:90px;height:90px;border-radius:22px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#f4cf63,#d59c2b);
+  color:#17243b;font-size:2.1rem;font-weight:900;
+  margin-bottom:20px
+}
+.hero-panel h3{font-size:1.35rem;margin-bottom:10px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.stat{
+  padding:15px;background:rgba(0,0,0,.18);
+  border:1px solid var(--line);border-radius:12px
+}
+.stat strong{display:block;color:var(--gold);font-size:1.3rem}
+.stat span{font-size:.75rem;color:var(--muted)}
+.info-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:15px;margin-top:28px
+}
+.info-card{
+  padding:20px;border:1px solid var(--line);
+  background:var(--panel);border-radius:14px
+}
+.info-card strong{display:block;color:var(--gold)}
+.info-card span{font-size:.82rem;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:25px
+}
+.panel h3{margin-bottom:12px;font-size:1.2rem}
+.check-list{list-style:none;margin-top:15px}
+.check-list li{padding:7px 0;color:var(--muted)}
+.check-list li::before{
+  content:"✓";color:var(--gold);
+  font-weight:900;margin-right:10px
+}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:25px}
+.roadmap-card{
+  padding:18px;border:1px solid var(--line);
+  background:var(--panel);border-radius:13px
+}
+.roadmap-card b{color:var(--gold);font-size:.8rem}
+.roadmap-card h3{font-size:1rem;margin:9px 0}
+.roadmap-card p{font-size:.82rem}
+.module-list{display:grid;gap:12px;margin-top:25px}
+details.module,details.qa{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden
+}
+details summary{
+  list-style:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;padding:18px 20px;font-weight:700
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:1.4rem;color:var(--gold)}
+details[open] summary::after{content:"−"}
+.module-number{color:var(--gold);margin-right:10px}
+.module-content{padding:0 20px 20px;color:var(--muted)}
+.module-content ul{padding-left:22px;margin-top:8px}
+.module-content li{padding:3px 0}
+.code-example{
+  margin:14px 0;padding:17px;background:#031020;
+  border:1px solid rgba(93,201,232,.2);
+  border-radius:10px;overflow-x:auto
+}
+.code-example pre{
+  white-space:pre;color:#bce8f6;
+  font-family:Consolas,monospace;font-size:.83rem;line-height:1.7
+}
+.note{
+  border-left:3px solid var(--gold);
+  background:rgba(220,183,101,.07);
+  padding:13px 16px;border-radius:0 8px 8px 0;
+  margin:15px 0;color:var(--muted);font-size:.88rem
+}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:25px}
+.project{
+  border:1px solid var(--line);background:var(--panel);
+  border-radius:15px;padding:22px
+}
+.project .number{color:var(--gold);font-size:.8rem;font-weight:800}
+.project h3{font-size:1.08rem;margin:10px 0}
+.project p{font-size:.88rem}
+.project small{display:block;color:var(--cyan);margin-top:12px}
+.outcome-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:25px}
+.outcome{
+  padding:17px;border:1px solid var(--line);
+  border-radius:12px;background:var(--panel);
+  color:var(--muted);font-size:.9rem
+}
+.outcome span{color:var(--gold);font-weight:900;margin-right:8px}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font-size:.83rem}
+td{color:var(--muted);font-size:.88rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.table-wrap table{margin:0;min-width:600px}
+.qa-list{display:grid;gap:10px;margin-top:22px}
+.qa summary{font-size:.92rem}
+.qa-answer{padding:0 20px 18px;color:var(--muted);font-size:.9rem}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.case{
+  padding:22px;border:1px solid var(--line);
+  background:var(--panel);border-radius:14px
+}
+.case h3{color:var(--gold);margin-bottom:10px;font-size:1.05rem}
+.case p{font-size:.88rem}
+.cta{
+  background:linear-gradient(120deg,#102b4b,#0a203c);
+  border:1px solid var(--line);border-radius:20px;
+  padding:45px;text-align:center
+}
+.cta h2{margin-bottom:12px}
+.cta p{max-width:680px;margin:0 auto 25px}
+footer{
+  background:#031020;border-top:1px solid var(--line);
+  padding:55px 0 20px
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:30px;margin-bottom:35px
+}
+.footer-grid h3{font-size:1rem;color:var(--gold);margin-bottom:14px}
+.footer-grid p,.footer-grid a{font-size:.84rem;color:var(--muted)}
+.footer-grid a{display:block;margin:7px 0}
+.footer-grid a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid var(--line);padding-top:18px;
+  display:flex;justify-content:space-between;gap:15px;
+  flex-wrap:wrap;color:var(--muted);font-size:.8rem
+}
+.back-top{
+  position:fixed;right:20px;bottom:20px;
+  width:43px;height:43px;border:0;border-radius:50%;
+  background:var(--gold);color:var(--navy);
+  font-size:1.2rem;font-weight:900;cursor:pointer;
+  display:none;z-index:50
+}
+.back-top.show{display:block}
+@media(max-width:950px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-panel{max-width:550px}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .roadmap{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:76px;left:0;right:0;
+    padding:20px 5%;background:var(--navy2);
+    border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:16px
+  }
+  .nav-links.open{display:flex}
+  .two-col{grid-template-columns:1fr}
+  .project-grid,.case-grid{grid-template-columns:1fr 1fr}
+  .outcome-grid{grid-template-columns:1fr 1fr}
+  section{padding:55px 0}
+}
+@media(max-width:520px){
+  .hero{padding:55px 0}
+  .hero h1{font-size:2.5rem}
+  .info-grid,.roadmap,.project-grid,.case-grid,.outcome-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .cta{padding:30px 20px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">KN<span> TECH</span>
+      <small>IT TRAINING & CAREER DEVELOPMENT</small>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="course.html" class="active">Course</a>
+      <a href="services.html">Services</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="breadcrumb">
+        <a href="course.html">Courses</a> / Tableau Data Visualisation
+      </div>
+      <div class="eyebrow">Course 08 · Business Intelligence & Visualisation</div>
+      <h1>Tableau <span>Data Visualisation</span></h1>
+      <p class="hero-copy">
+        Transform complex data into clear, interactive and meaningful visual stories.
+        Learn Tableau from fundamentals to advanced dashboards, calculated fields,
+        LOD expressions, analytics, publishing and business reporting.
+      </p>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-primary">Enquire About This Course →</a>
+        <a href="#syllabus" class="btn btn-outline">Explore Full Syllabus</a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="tableau-icon">TBL</div>
+      <h3>Become a Tableau Professional</h3>
+      <p>Build professional dashboards and communicate business insights using interactive data visualisation.</p>
+      <div class="hero-stats">
+        <div class="stat"><strong>16</strong><span>Learning Modules</span></div>
+        <div class="stat"><strong>6+</strong><span>Practical Projects</span></div>
+        <div class="stat"><strong>LOD</strong><span>Advanced Calculations</span></div>
+        <div class="stat"><strong>BI</strong><span>Reporting Skills</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Course Overview</div>
+      <h2>Turn Data into <span class="gold">Visual Stories</span></h2>
+      <p>
+        Tableau is a business intelligence and data visualisation platform
+        that allows users to connect to data, explore information, create
+        interactive dashboards and communicate analytical findings.
+      </p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card"><strong>Course Level</strong><span>Beginner to Advanced</span></div>
+      <div class="info-card"><strong>Learning Mode</strong><span>Practical & Project Based</span></div>
+      <div class="info-card"><strong>Primary Tool</strong><span>Tableau</span></div>
+      <div class="info-card"><strong>Core Skills</strong><span>Visualisation, Calculations, Dashboards</span></div>
+    </div>
+
+    <div class="two-col" style="margin-top:30px">
+      <div class="panel">
+        <h3>Who Should Learn This Course?</h3>
+        <ul class="check-list">
+          <li>Freshers and college students</li>
+          <li>Data Analyst aspirants</li>
+          <li>Business Intelligence learners</li>
+          <li>Excel and SQL professionals</li>
+          <li>Reporting and MIS executives</li>
+          <li>Business and finance professionals</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Prerequisites</h3>
+        <ul class="check-list">
+          <li>Basic computer knowledge</li>
+          <li>Understanding of tables and data</li>
+          <li>Basic Excel knowledge is helpful</li>
+          <li>Interest in charts and visualisation</li>
+          <li>Basic analytical thinking</li>
+          <li>No previous Tableau experience required</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Learning Journey</div>
+      <h2>Your Tableau <span class="gold">Learning Roadmap</span></h2>
+      <p>Progress from connecting data to creating professional interactive dashboards.</p>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-card">
+        <b>PHASE 01</b>
+        <h3>Tableau Foundations</h3>
+        <p>Interface, workbooks, data sources and basic visualisations.</p>
+      </div>
+      <div class="roadmap-card">
+        <b>PHASE 02</b>
+        <h3>Data & Calculations</h3>
+        <p>Data preparation, joins, calculations and aggregation.</p>
+      </div>
+      <div class="roadmap-card">
+        <b>PHASE 03</b>
+        <h3>Advanced Analytics</h3>
+        <p>LOD expressions, table calculations and analytics features.</p>
+      </div>
+      <div class="roadmap-card">
+        <b>PHASE 04</b>
+        <h3>Dashboards & Publishing</h3>
+        <p>Interactive reports, storytelling and Tableau Cloud/Server.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="syllabus">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Complete Curriculum</div>
+      <h2>Detailed Tableau <span class="gold">Syllabus</span></h2>
+      <p>Open each module to explore the concepts, practical exercises and professional skills covered.</p>
+    </div>
+
+    <div class="module-list">
+
+      <details class="module" open>
+        <summary><span><span class="module-number">01.</span>Introduction to Tableau & Business Intelligence</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>What is Business Intelligence?</li>
+            <li>What is Tableau?</li>
+            <li>Why organisations use Tableau</li>
+            <li>Tableau product ecosystem</li>
+            <li>Tableau Desktop</li>
+            <li>Tableau Public</li>
+            <li>Tableau Cloud</li>
+            <li>Tableau Server</li>
+            <li>Tableau Prep overview</li>
+            <li>Tableau Reader and product availability overview</li>
+            <li>Tableau workflow: Connect → Analyse → Visualise → Share</li>
+            <li>Tableau compared with Power BI and Excel</li>
+          </ul>
+          <div class="note">
+            Tableau product names, licensing and available features can change. Tableau Public is intended for publicly shared visualisations, so do not publish confidential business data there.
+          </div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">02.</span>Tableau Installation & User Interface</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Installing Tableau Desktop or using an eligible learning environment</li>
+            <li>Starting a Tableau workbook</li>
+            <li>Understanding the start page</li>
+            <li>Data Source tab</li>
+            <li>Worksheet and Dashboard tabs</li>
+            <li>Story tab</li>
+            <li>Rows and Columns shelves</li>
+            <li>Marks card</li>
+            <li>Pages, Filters and Marks</li>
+            <li>Data pane and Analytics pane</li>
+            <li>Dimensions and Measures</li>
+            <li>Discrete and Continuous fields</li>
+            <li>Saving and exporting workbooks</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">03.</span>Connecting to Data Sources</span></summary>
+        <div class="module-content">
+          <p>Learn how to connect Tableau to commonly used business data sources.</p>
+          <ul>
+            <li>Connecting Excel files</li>
+            <li>Connecting CSV and text files</li>
+            <li>Connecting to folders and supported files</li>
+            <li>SQL Server connectivity</li>
+            <li>MySQL and other supported databases</li>
+            <li>Web data connectors where supported</li>
+            <li>Cloud data source connectivity</li>
+            <li>Understanding live connections</li>
+            <li>Extract connections</li>
+            <li>Data source credentials</li>
+            <li>Creating and managing data sources</li>
+            <li>Refreshing data</li>
+          </ul>
+          <div class="note">
+            Connector availability depends on the Tableau product, version, driver installation, permissions and source configuration.
+          </div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">04.</span>Data Preparation & Data Source Management</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Understanding the Data Source page</li>
+            <li>Data preview</li>
+            <li>Changing data types</li>
+            <li>Renaming fields</li>
+            <li>Hiding and showing fields</li>
+            <li>Splitting columns</li>
+            <li>Pivoting data</li>
+            <li>Unions</li>
+            <li>Joins</li>
+            <li>Relationships between logical tables</li>
+            <li>Data source filters</li>
+            <li>Extract filters</li>
+            <li>Extract creation and refresh</li>
+            <li>Understanding data granularity</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">05.</span>Dimensions, Measures & Data Types</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Understanding dimensions</li>
+            <li>Understanding measures</li>
+            <li>Discrete and continuous fields</li>
+            <li>String data types</li>
+            <li>Number and decimal data types</li>
+            <li>Date and date-time data types</li>
+            <li>Geographic data types</li>
+            <li>Converting field types</li>
+            <li>Default properties</li>
+            <li>Default aggregation</li>
+            <li>Aliases and field descriptions</li>
+            <li>Hierarchies and grouping</li>
+            <li>Understanding aggregation behaviour</li>
+          </ul>
+          <div class="note">
+            Dimensions commonly describe categories, while measures commonly represent numeric values that can be aggregated. The actual role depends on how the field is used in analysis.
+          </div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">06.</span>Basic Charts & Visualisations</span></summary>
+        <div class="module-content">
+          <p>Learn to select an appropriate chart for each business question.</p>
+          <ul>
+            <li>Text tables and crosstabs</li>
+            <li>Bar charts</li>
+            <li>Stacked bar charts</li>
+            <li>Line charts</li>
+            <li>Area charts</li>
+            <li>Pie charts</li>
+            <li>Donut chart techniques</li>
+            <li>Scatter plots</li>
+            <li>Histograms</li>
+            <li>Box plots</li>
+            <li>Treemaps</li>
+            <li>Highlight tables</li>
+            <li>Heat maps</li>
+            <li>Show Me panel</li>
+            <li>Chart formatting and labels</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">07.</span>Geographical Maps & Spatial Visualisation</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Geographic roles</li>
+            <li>Country, state and city fields</li>
+            <li>Automatic map generation</li>
+            <li>Symbol maps</li>
+            <li>Filled maps</li>
+            <li>Density maps</li>
+            <li>Map layers</li>
+            <li>Custom geographic roles</li>
+            <li>Latitude and longitude</li>
+            <li>Map formatting</li>
+            <li>Geographic filtering</li>
+            <li>Spatial analysis overview</li>
+          </ul>
+          <div class="note">
+            Map functionality may depend on location services, internet access and geographic data availability.
+          </div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">08.</span>Filters, Sorting & Data Exploration</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Dimension filters</li>
+            <li>Measure filters</li>
+            <li>Date filters</li>
+            <li>Context filters</li>
+            <li>Top N filters</li>
+            <li>Condition filters</li>
+            <li>Wildcard filters</li>
+            <li>Quick filters and filter cards</li>
+            <li>Sorting ascending and descending</li>
+            <li>Manual sorting</li>
+            <li>Nested sorting</li>
+            <li>Filtering across worksheets</li>
+            <li>Filter actions</li>
+            <li>Interactive data exploration</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">09.</span>Calculated Fields & Basic Functions</span></summary>
+        <div class="module-content">
+          <p>Calculated fields allow users to create new analytical values using Tableau formulas.</p>
+          <ul>
+            <li>Creating calculated fields</li>
+            <li>Understanding calculation syntax</li>
+            <li>Arithmetic calculations</li>
+            <li>String functions</li>
+            <li>Number functions</li>
+            <li>Date functions</li>
+            <li>Logical functions</li>
+            <li>IF, ELSEIF and ELSE</li>
+            <li>CASE statements</li>
+            <li>ISNULL() and IFNULL()</li>
+            <li>ZN() and NULL handling</li>
+            <li>CONTAINS() and FIND()</li>
+            <li>LEFT(), RIGHT() and MID()</li>
+            <li>Creating business KPIs</li>
+          </ul>
+          <div class="code-example"><pre>// Profit
+SUM([Sales]) - SUM([Cost])
+
+// Profit Margin
+SUM([Profit]) / SUM([Sales])
+
+// Sales Category
+IF SUM([Sales]) >= 100000 THEN "High"
+ELSEIF SUM([Sales]) >= 50000 THEN "Medium"
+ELSE "Low"
+END
+
+// Year
+YEAR([Order Date])</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">10.</span>Aggregation & Table Calculations</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Understanding aggregation</li>
+            <li>SUM(), AVG(), MIN() and MAX()</li>
+            <li>COUNT() and COUNTD()</li>
+            <li>ATTR() and dimension aggregation</li>
+            <li>Aggregate and non-aggregate expressions</li>
+            <li>Running total</li>
+            <li>Percent of total</li>
+            <li>Difference and percent difference</li>
+            <li>Rank and rank dense</li>
+            <li>Moving average</li>
+            <li>Previous and next values</li>
+            <li>Compute Using</li>
+            <li>Addressing and partitioning</li>
+            <li>Quick table calculations</li>
+          </ul>
+          <div class="code-example"><pre>// Distinct Customers
+COUNTD([Customer ID])
+
+// Running Total
+RUNNING_SUM(SUM([Sales]))
+
+// Percentage of Total
+SUM([Sales]) / TOTAL(SUM([Sales]))
+
+// Rank
+RANK(SUM([Sales]))</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">11.</span>Advanced Calculations & LOD Expressions</span></summary>
+        <div class="module-content">
+          <p>Level of Detail expressions allow calculations at a specified level of granularity, independently of some aspects of the view's level of detail.</p>
+          <ul>
+            <li>Understanding granularity</li>
+            <li>FIXED LOD expression</li>
+            <li>INCLUDE LOD expression</li>
+            <li>EXCLUDE LOD expression</li>
+            <li>Understanding filter order of operations</li>
+            <li>Context filters and FIXED calculations</li>
+            <li>Nested calculations</li>
+            <li>Conditional aggregations</li>
+            <li>Dynamic calculations</li>
+            <li>LOD expressions versus table calculations</li>
+            <li>Practical business scenarios</li>
+          </ul>
+          <div class="code-example"><pre>// FIXED: Sales per customer
+{ FIXED [Customer ID] : SUM([Sales]) }
+
+// INCLUDE: Customer-level average
+{ INCLUDE [Customer ID] : SUM([Sales]) }
+
+// EXCLUDE: Sales without category level
+{ EXCLUDE [Category] : SUM([Sales]) }</pre></div>
+          <div class="note">
+            FIXED, INCLUDE and EXCLUDE operate at different levels of detail. Understand the view's dimensions and Tableau's order of operations before selecting an expression.
+          </div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">12.</span>Date Analysis & Time-Based Calculations</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Understanding date parts and date values</li>
+            <li>YEAR(), QUARTER(), MONTH() and DAY()</li>
+            <li>DATEPART() and DATETRUNC()</li>
+            <li>DATEDIFF()</li>
+            <li>DATEADD()</li>
+            <li>Current date and time functions</li>
+            <li>Monthly and quarterly analysis</li>
+            <li>Year-over-Year comparison</li>
+            <li>Month-over-Month comparison</li>
+            <li>Running totals by date</li>
+            <li>Moving averages</li>
+            <li>Period-to-date analysis</li>
+            <li>Trend analysis</li>
+          </ul>
+          <div class="code-example"><pre>// Year from order date
+YEAR([Order Date])
+
+// Month from order date
+DATETRUNC('month', [Order Date])
+
+// Days between two dates
+DATEDIFF(
+    'day',
+    [Order Date],
+    [Ship Date]
+)
+
+// Date one month earlier
+DATEADD('month', -1, [Order Date])</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">13.</span>Interactive Dashboards & Dashboard Actions</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>What is a Tableau dashboard?</li>
+            <li>Creating dashboard layouts</li>
+            <li>Adding worksheets to dashboards</li>
+            <li>Tiled and floating objects</li>
+            <li>Dashboard sizing</li>
+            <li>Layout containers</li>
+            <li>Adding text, images and web objects</li>
+            <li>Filter actions</li>
+            <li>Highlight actions</li>
+            <li>URL actions</li>
+            <li>Parameter actions</li>
+            <li>Set actions</li>
+            <li>Dashboard navigation</li>
+            <li>Interactive storytelling</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">14.</span>Parameters, Sets & Advanced Interactivity</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>What are parameters?</li>
+            <li>Creating parameters</li>
+            <li>Parameter data types</li>
+            <li>Parameter controls</li>
+            <li>Dynamic measure selection</li>
+            <li>Dynamic dimensions</li>
+            <li>Top N parameter</li>
+            <li>Creating sets</li>
+            <li>Fixed and dynamic sets</li>
+            <li>Combined sets</li>
+            <li>Set actions</li>
+            <li>Parameter actions</li>
+            <li>Dynamic reference lines</li>
+            <li>Interactive analytical experiences</li>
+          </ul>
+          <div class="code-example"><pre>// Example parameter-driven measure
+
+CASE [Select Metric]
+WHEN "Sales" THEN SUM([Sales])
+WHEN "Profit" THEN SUM([Profit])
+WHEN "Quantity" THEN SUM([Quantity])
+END</pre></div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">15.</span>Analytics, Forecasting & Visual Storytelling</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Analytics pane</li>
+            <li>Reference lines</li>
+            <li>Reference bands</li>
+            <li>Average lines</li>
+            <li>Trend lines</li>
+            <li>Forecasting overview</li>
+            <li>Forecast interpretation</li>
+            <li>Clustering overview</li>
+            <li>Distribution bands</li>
+            <li>Reference distributions</li>
+            <li>Annotations</li>
+            <li>Story points</li>
+            <li>Data storytelling principles</li>
+            <li>Communicating insights to stakeholders</li>
+          </ul>
+          <div class="note">
+            Forecasting and clustering are analytical aids. Their results should be validated and interpreted in the context of the data and business problem.
+          </div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary><span><span class="module-number">16.</span>Publishing, Tableau Cloud & Performance</span></summary>
+        <div class="module-content">
+          <ul>
+            <li>Publishing workbooks</li>
+            <li>Tableau Cloud introduction</li>
+            <li>Tableau Server introduction</li>
+            <li>Projects and content organisation</li>
+            <li>Permissions and user access</li>
+            <li>Roles and site management overview</li>
+            <li>Extract refresh schedules</li>
+            <li>Live connection considerations</li>
+            <li>Data source publishing</li>
+            <li>Workbook sharing</li>
+            <li>Subscriptions and alerts where supported</li>
+            <li>Row-level data security concepts</li>
+            <li>Performance optimisation</li>
+            <li>Reducing unnecessary data</li>
+            <li>Efficient calculations and filters</li>
+            <li>Final project presentation</li>
+          </ul>
+          <div class="note">
+            Publishing, permissions, subscriptions, refresh and administration features depend on Tableau product, licence, deployment and administrator settings.
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Practical Training</div>
+      <h2>Tableau <span class="gold">Projects</span></h2>
+      <p>Build a professional portfolio using practical business datasets.</p>
+    </div>
+
+    <div class="project-grid">
+      <div class="project">
+        <div class="number">PROJECT 01</div>
+        <h3>Sales Performance Dashboard</h3>
+        <p>Analyse sales, profit, products, regions and monthly business performance.</p>
+        <small>Skills: Charts · Calculations · Dashboard</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 02</div>
+        <h3>HR Analytics Dashboard</h3>
+        <p>Explore employee distribution, attrition, departments and salary patterns.</p>
+        <small>Skills: Filters · Parameters · KPIs</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 03</div>
+        <h3>Financial Performance Dashboard</h3>
+        <p>Compare actuals, budgets, costs, revenue and profit margins.</p>
+        <small>Skills: LOD · Calculations · Trends</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 04</div>
+        <h3>E-commerce Analytics</h3>
+        <p>Analyse product sales, customer behaviour, categories and order trends.</p>
+        <small>Skills: Data Blending · Joins · Maps</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 05</div>
+        <h3>Student Performance Dashboard</h3>
+        <p>Track student results, attendance, course performance and academic trends.</p>
+        <small>Skills: Filters · Visualisation · KPIs</small>
+      </div>
+
+      <div class="project">
+        <div class="number">PROJECT 06</div>
+        <h3>Executive Business Dashboard</h3>
+        <p>Create a management dashboard with business KPIs, trends and interactive analysis.</p>
+        <small>Skills: Advanced Dashboard · Storytelling</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Learning Outcomes</div>
+      <h2>What Will You <span class="gold">Be Able to Do?</span></h2>
+    </div>
+
+    <div class="outcome-grid">
+      <div class="outcome"><span>✓</span>Connect Tableau to multiple data sources.</div>
+      <div class="outcome"><span>✓</span>Prepare and organise business datasets.</div>
+      <div class="outcome"><span>✓</span>Understand dimensions and measures.</div>
+      <div class="outcome"><span>✓</span>Create different types of charts.</div>
+      <div class="outcome"><span>✓</span>Build calculated fields and KPIs.</div>
+      <div class="outcome"><span>✓</span>Perform table calculations.</div>
+      <div class="outcome"><span>✓</span>Apply advanced LOD expressions.</div>
+      <div class="outcome"><span>✓</span>Create interactive dashboards.</div>
+      <div class="outcome"><span>✓</span>Use parameters, sets and actions.</div>
+      <div class="outcome"><span>✓</span>Perform time-based analysis.</div>
+      <div class="outcome"><span>✓</span>Publish and share visualisations.</div>
+      <div class="outcome"><span>✓</span>Present data-driven business insights.</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Career Opportunities</div>
+      <h2>Career Paths After <span class="gold">Tableau</span></h2>
+      <p>Tableau is a valuable skill for analytics and business intelligence positions.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Job Role</th>
+            <th>Typical Responsibilities</th>
+            <th>Useful Additional Skills</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tableau Developer</td>
+            <td>Create dashboards, visualisations and calculations.</td>
+            <td>SQL, LOD, Tableau Server</td>
+          </tr>
+          <tr>
+            <td>Data Analyst</td>
+            <td>Analyse data and communicate findings.</td>
+            <td>SQL, Excel, Statistics</td>
+          </tr>
+          <tr>
+            <td>BI Analyst</td>
+            <td>Develop business reporting and performance insights.</td>
+            <td>Data Modelling, SQL</td>
+          </tr>
+          <tr>
+            <td>Reporting Analyst</td>
+            <td>Prepare recurring reports and management dashboards.</td>
+            <td>Excel, Tableau, SQL</td>
+          </tr>
+          <tr>
+            <td>Business Analyst</td>
+            <td>Interpret business requirements and support decisions.</td>
+            <td>Communication, Analytics</td>
+          </tr>
+          <tr>
+            <td>BI Consultant</td>
+            <td>Design and implement business intelligence solutions.</td>
+            <td>Tableau Server, Architecture</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      Job opportunities depend on practical skills, analytical thinking, communication, SQL knowledge and experience with business reporting.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Interview Preparation</div>
+      <h2>Top 25 Tableau <span class="gold">Interview Questions</span></h2>
+      <p>Strengthen your Tableau knowledge with these important interview questions and answers.</p>
+    </div>
+
+    <div class="qa-list">
+
+      <details class="qa">
+        <summary>1. What is Tableau?</summary>
+        <div class="qa-answer">Tableau is a business intelligence and data visualisation platform used to connect data, analyse information and build interactive dashboards and reports.</div>
+      </details>
+
+      <details class="qa">
+        <summary>2. What are the main Tableau products?</summary>
+        <div class="qa-answer">The Tableau ecosystem includes Tableau Desktop, Tableau Cloud, Tableau Server, Tableau Public and Tableau Prep, with product availability depending on current offerings and licensing.</div>
+      </details>
+
+      <details class="qa">
+        <summary>3. What is the difference between dimensions and measures?</summary>
+        <div class="qa-answer">Dimensions are commonly categorical fields used to group or segment data. Measures are commonly quantitative fields that can be aggregated, such as Sales or Profit.</div>
+      </details>
+
+      <details class="qa">
+        <summary>4. What is the difference between discrete and continuous fields?</summary>
+        <div class="qa-answer">Discrete fields create separate headers or categories. Continuous fields represent values along a continuous range, often shown using an axis.</div>
+      </details>
+
+      <details class="qa">
+        <summary>5. What is a worksheet?</summary>
+        <div class="qa-answer">A worksheet is an individual workspace used to create a visualisation by placing fields on shelves and the Marks card.</div>
+      </details>
+
+      <details class="qa">
+        <summary>6. What is a dashboard?</summary>
+        <div class="qa-answer">A dashboard combines multiple worksheets and other objects into a single interactive view for analysing business information.</div>
+      </details>
+
+      <details class="qa">
+        <summary>7. What is a Tableau story?</summary>
+        <div class="qa-answer">A story is a sequence of story points used to present findings and guide users through a data narrative.</div>
+      </details>
+
+      <details class="qa">
+        <summary>8. What is the difference between live connection and extract?</summary>
+        <div class="qa-answer">A live connection queries the underlying data source. An extract stores a snapshot of data in Tableau's extract format and can be refreshed when needed.</div>
+      </details>
+
+      <details class="qa">
+        <summary>9. What is a calculated field?</summary>
+        <div class="qa-answer">A calculated field is a field created using a Tableau expression to derive new values from existing data.</div>
+      </details>
+
+      <details class="qa">
+        <summary>10. What is a parameter?</summary>
+        <div class="qa-answer">A parameter is a user-controlled value that can be used in calculations, filters, reference lines and other supported analytical features.</div>
+      </details>
+
+      <details class="qa">
+        <summary>11. What is a set in Tableau?</summary>
+        <div class="qa-answer">A set is a custom subset of data based on selected or rule-based members. Sets can be used in calculations and interactive analysis.</div>
+      </details>
+
+      <details class="qa">
+        <summary>12. What is a context filter?</summary>
+        <div class="qa-answer">A context filter establishes a primary filtered subset of data that can affect the evaluation of other filters and certain calculations.</div>
+      </details>
+
+      <details class="qa">
+        <summary>13. What is the difference between joins and relationships?</summary>
+        <div class="qa-answer">Joins physically combine tables into a row-level table structure. Relationships define logical connections between tables and allow Tableau to query them according to the fields used in the view.</div>
+      </details>
+
+      <details class="qa">
+        <summary>14. What is data blending?</summary>
+        <div class="qa-answer">Data blending combines data from separate data sources in a visualisation using a primary source and one or more secondary sources, based on linking fields.</div>
+      </details>
+
+      <details class="qa">
+        <summary>15. What is a table calculation?</summary>
+        <div class="qa-answer">A table calculation performs computations on the values displayed in a view, such as running totals, rankings and percentage of total.</div>
+      </details>
+
+      <details class="qa">
+        <summary>16. What is an LOD expression?</summary>
+        <div class="qa-answer">A Level of Detail expression controls the granularity at which a calculation is performed. Tableau supports FIXED, INCLUDE and EXCLUDE LOD expressions.</div>
+      </details>
+
+      <details class="qa">
+        <summary>17. What is the difference between FIXED, INCLUDE and EXCLUDE?</summary>
+        <div class="qa-answer">FIXED calculates at specified dimensions regardless of the view's dimensions. INCLUDE adds dimensions to the view's level of detail for a calculation. EXCLUDE removes specified dimensions from the view's level of detail.</div>
+      </details>
+
+      <details class="qa">
+        <summary>18. What is the difference between COUNT and COUNTD?</summary>
+        <div class="qa-answer">COUNT counts non-null values. COUNTD counts distinct non-null values.</div>
+      </details>
+
+      <details class="qa">
+        <summary>19. What is the difference between a filter and a parameter?</summary>
+        <div class="qa-answer">A filter restricts the data included in a view. A parameter is a user-controlled value that can influence calculations and other supported workbook behaviour.</div>
+      </details>
+
+      <details class="qa">
+        <summary>20. What is a dashboard action?</summary>
+        <div class="qa-answer">Dashboard actions allow users to interact with visualisations through filtering, highlighting, navigation, URL links, parameter changes or set changes.</div>
+      </details>
+
+      <details class="qa">
+        <summary>21. What is a dual-axis chart?</summary>
+        <div class="qa-answer">A dual-axis chart displays two measures using separate axes in a single visualisation. It is useful for comparing metrics with different scales.</div>
+      </details>
+
+      <details class="qa">
+        <summary>22. What is a hierarchy?</summary>
+        <div class="qa-answer">A hierarchy organises related dimensions into levels so users can navigate from summary information to more detailed information.</div>
+      </details>
+
+      <details class="qa">
+        <summary>23. What is a union?</summary>
+        <div class="qa-answer">A union combines rows from multiple tables with compatible columns, placing the records together in a single table structure.</div>
+      </details>
+
+      <details class="qa">
+        <summary>24. How can you improve Tableau dashboard performance?</summary>
+        <div class="qa-answer">Reduce unnecessary data, use suitable extracts where appropriate, limit excessive marks and worksheets, optimise calculations, simplify filters and investigate slow queries.</div>
+      </details>
+
+      <details class="qa">
+        <summary>25. What is the difference between Tableau and Power BI?</summary>
+        <div class="qa-answer">Both are business intelligence platforms. Tableau is particularly recognised for flexible visual exploration and storytelling, while Power BI integrates closely with the Microsoft ecosystem. The best choice depends on organisational requirements, data architecture, licensing and user needs.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Business Understanding</div>
+      <h2>Real-World <span class="gold">Case Studies</span></h2>
+      <p>Explore how Tableau dashboards help businesses understand performance.</p>
+    </div>
+
+    <div class="case-grid">
+      <div class="case">
+        <h3>Case Study 01: Retail Business</h3>
+        <p><b>Problem:</b> Management cannot easily identify products and regions contributing to sales.</p>
+        <p><b>Solution:</b> Create an interactive dashboard with sales trends, product rankings and geographic analysis.</p>
+        <p><b>Business Value:</b> Supports product and regional performance decisions.</p>
+      </div>
+
+      <div class="case">
+        <h3>Case Study 02: Human Resources</h3>
+        <p><b>Problem:</b> HR teams need to understand employee distribution and attrition.</p>
+        <p><b>Solution:</b> Build an HR dashboard with employee counts, department comparisons and attrition metrics.</p>
+        <p><b>Business Value:</b> Supports workforce reporting and planning.</p>
+      </div>
+
+      <div class="case">
+        <h3>Case Study 03: Finance</h3>
+        <p><b>Problem:</b> Management needs to compare actual financial performance against targets.</p>
+        <p><b>Solution:</b> Create a financial dashboard with revenue, expenses, profit and variance analysis.</p>
+        <p><b>Business Value:</b> Improves financial performance visibility.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <div class="eyebrow">Final Capstone Project</div>
+      <h2>Build Your Own <span class="gold">Tableau Business Dashboard</span></h2>
+      <p>
+        Select a real-world business dataset, connect it to Tableau,
+        prepare the data, create calculated fields, develop meaningful charts,
+        apply filters and parameters, build an interactive dashboard and
+        present your business findings through data storytelling.
+      </p>
+      <a href="contact.html" class="btn btn-primary">Start Learning Tableau →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html">KN<span> TECH</span>
+          <small>IT TRAINING & CAREER DEVELOPMENT</small>
+        </a>
+        <p style="margin-top:17px">
+          Practical technology training designed to develop skills,
+          confidence and career opportunities.
+        </p>
+        <p class="gold" style="margin-top:15px;font-weight:800;letter-spacing:2px">
+          LEARN. BUILD. SHARE.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="course.html">All Courses</a>
+        <a href="services.html">Services</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div>
+        <h3>Learning Areas</h3>
+        <a href="python-programming.html">Python Programming</a>
+        <a href="sql-database-development.html">SQL Development</a>
+        <a href="advanced-excel.html">Advanced Excel</a>
+        <a href="power-bi.html">Power BI</a>
+        <a href="python-data-analytics.html">Python Data Analytics</a>
+      </div>
+
+      <div>
+        <h3>Get in Touch</h3>
+        <p>Interested in learning Tableau?</p>
+        <p style="margin-top:10px">Connect with KN Tech for course details and training enquiries.</p>
+        <a class="gold" href="contact.html" style="margin-top:15px;font-weight:800">Send an Enquiry →</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+      <a href="course.html">← Back to All Courses</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+  backTop.classList.toggle("show", window.scrollY > 400);
+});
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

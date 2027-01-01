@@ -1,0 +1,1183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Data Science from fundamentals to real-world projects with Python, statistics, machine learning and data visualisation.">
+<title>Data Science Course | KN Tech – IT Training & Career Development</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#06172e;
+  --navy2:#0a2341;
+  --navy3:#102b4b;
+  --gold:#dcb765;
+  --gold2:#f2d58f;
+  --white:#f7f8fb;
+  --muted:#bac7d8;
+  --line:rgba(220,183,101,.28);
+  --cyan:#5dc9e8;
+  --panel:rgba(255,255,255,.045);
+  --shadow:0 18px 55px rgba(0,0,0,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--navy);
+  color:var(--white);
+  line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+.section{padding:85px 0}
+.section-label{
+  color:var(--gold);
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem);
+  line-height:1.2;
+  margin-bottom:16px;
+}
+.section-intro{color:var(--muted);max-width:760px;margin-bottom:35px}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(6,23,46,.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{
+  min-height:76px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;
+}
+.logo{
+  display:flex;align-items:center;gap:12px;
+  font-weight:800;font-size:1.05rem;
+}
+.logo-mark{
+  width:43px;height:43px;border:1px solid var(--gold);
+  display:grid;place-items:center;
+  color:var(--gold);font-size:1.2rem;
+  border-radius:12px;
+}
+.logo small{display:block;color:var(--muted);font-size:.65rem;letter-spacing:1px}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:.86rem;color:var(--muted);transition:.25s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-cta{
+  padding:10px 17px;border:1px solid var(--gold);
+  color:var(--gold)!important;border-radius:7px;
+}
+.menu-btn{
+  display:none;background:none;border:1px solid var(--line);
+  color:var(--white);padding:8px 12px;border-radius:6px;
+  cursor:pointer;font-size:1.2rem;
+}
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  padding:90px 0 80px;
+  background:
+    radial-gradient(circle at 80% 20%,rgba(93,201,232,.12),transparent 28%),
+    radial-gradient(circle at 15% 80%,rgba(220,183,101,.12),transparent 30%),
+    linear-gradient(130deg,#06172e,#0a2341 65%,#102b4b);
+  border-bottom:1px solid var(--line);
+}
+.hero:before{
+  content:"";position:absolute;inset:0;opacity:.12;
+  background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
+  background-size:45px 45px;pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.breadcrumb{color:var(--muted);font-size:.82rem;margin-bottom:25px}
+.breadcrumb a{color:var(--gold)}
+.course-tag{
+  display:inline-block;padding:7px 13px;
+  border:1px solid var(--line);border-radius:30px;
+  color:var(--gold2);font-size:.75rem;
+  font-weight:700;letter-spacing:1px;margin-bottom:20px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,7vw,5rem);
+  line-height:1.08;margin-bottom:22px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:750px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 22px;border-radius:7px;font-weight:700;
+  transition:.25s;border:1px solid var(--gold);
+}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{color:var(--gold);background:transparent}
+.btn-outline:hover{background:rgba(220,183,101,.1)}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:35px;margin-top:45px;
+  padding-top:25px;border-top:1px solid var(--line);
+}
+.stat strong{display:block;color:var(--gold);font-size:1.45rem}
+.stat span{font-size:.8rem;color:var(--muted)}
+/* GENERAL CARDS */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:13px;padding:24px;transition:.25s;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card-icon{font-size:1.65rem;margin-bottom:13px}
+.card h3{font-size:1.05rem;margin-bottom:9px}
+.card p{color:var(--muted);font-size:.88rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+.highlight-box{
+  padding:27px;border:1px solid var(--line);
+  border-radius:13px;background:linear-gradient(135deg,rgba(220,183,101,.09),rgba(93,201,232,.04));
+}
+.highlight-box h3{color:var(--gold);margin-bottom:13px}
+.check-list{list-style:none;display:grid;gap:11px}
+.check-list li{color:var(--muted);padding-left:25px;position:relative}
+.check-list li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+/* ROADMAP */
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.roadmap-item{
+  border:1px solid var(--line);border-radius:10px;
+  padding:19px;background:var(--panel);
+}
+.roadmap-item span{font-size:.72rem;color:var(--gold);font-weight:800;letter-spacing:1px}
+.roadmap-item h3{font-size:.98rem;margin:7px 0}
+.roadmap-item p{font-size:.8rem;color:var(--muted)}
+/* SYLLABUS */
+.module{
+  border:1px solid var(--line);border-radius:10px;
+  margin-bottom:12px;background:rgba(255,255,255,.035);
+  overflow:hidden;
+}
+.module summary{
+  list-style:none;cursor:pointer;padding:18px 20px;
+  display:flex;justify-content:space-between;gap:15px;
+  align-items:center;font-weight:700;
+}
+.module summary::-webkit-details-marker{display:none}
+.module summary:after{content:"+";color:var(--gold);font-size:1.4rem}
+.module[open] summary:after{content:"−"}
+.module summary:hover{color:var(--gold)}
+.module-content{padding:0 22px 22px;color:var(--muted);font-size:.9rem}
+.module-content ul{padding-left:20px;margin:10px 0}
+.module-content li{margin:5px 0}
+.module-content h4{color:var(--gold);margin-top:13px}
+.code-example{
+  background:#020c19;border:1px solid rgba(93,201,232,.2);
+  border-radius:9px;padding:17px;margin-top:12px;
+  overflow-x:auto;
+}
+.code-example pre{
+  color:#b9e9f5;font-family:Consolas,monospace;
+  font-size:.82rem;white-space:pre;
+}
+/* PROJECTS */
+.project-card{display:flex;flex-direction:column;min-height:220px}
+.project-card .level{
+  color:var(--gold);font-size:.7rem;font-weight:800;
+  letter-spacing:1px;margin-bottom:9px;
+}
+.project-card p{margin-bottom:14px}
+.project-card ul{padding-left:18px;color:var(--muted);font-size:.83rem}
+.project-card li{margin:4px 0}
+/* OUTCOMES */
+.outcome-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.outcome{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:15px;background:var(--panel);
+  border:1px solid var(--line);border-radius:9px;
+}
+.outcome span{color:var(--gold);font-size:1.1rem}
+/* TABLE */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:15px;text-align:left;border-bottom:1px solid var(--line);font-size:.87rem}
+th{background:rgba(220,183,101,.1);color:var(--gold)}
+td{color:var(--muted)}
+tr:last-child td{border-bottom:none}
+/* FAQ */
+.faq details{
+  border:1px solid var(--line);border-radius:9px;
+  margin-bottom:10px;background:var(--panel);
+}
+.faq summary{cursor:pointer;padding:16px 18px;font-weight:700}
+.faq summary:hover{color:var(--gold)}
+.faq details p{padding:0 18px 17px;color:var(--muted);font-size:.88rem}
+/* CTA */
+.cta{
+  padding:55px 30px;text-align:center;
+  border:1px solid var(--line);border-radius:16px;
+  background:radial-gradient(circle at 50% 0%,rgba(220,183,101,.14),transparent 60%),var(--navy2);
+}
+.cta h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);margin-bottom:13px}
+.cta p{color:var(--muted);max-width:650px;margin:0 auto 25px}
+/* FOOTER */
+footer{background:#030e1e;border-top:1px solid var(--line);padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+.footer-brand p{color:var(--muted);font-size:.86rem;margin-top:15px;max-width:290px}
+.footer-col h4{color:var(--gold);margin-bottom:14px}
+.footer-col a{display:block;color:var(--muted);font-size:.84rem;margin:8px 0}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid var(--line);margin-top:35px;padding-top:18px;
+  display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+  color:var(--muted);font-size:.78rem;
+}
+.back-top{
+  position:fixed;right:22px;bottom:22px;z-index:100;
+  width:43px;height:43px;border:1px solid var(--gold);
+  border-radius:50%;background:var(--navy2);color:var(--gold);
+  cursor:pointer;display:none;font-size:1.2rem;
+}
+.back-top.show{display:block}
+@media(max-width:950px){
+  .nav-links{
+    display:none;position:absolute;top:76px;left:0;right:0;
+    background:var(--navy2);padding:22px 5%;
+    flex-direction:column;align-items:flex-start;
+    border-bottom:1px solid var(--line);
+  }
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .roadmap{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .section{padding:60px 0}
+  .hero{padding:65px 0}
+  .grid,.two-col,.outcome-list{grid-template-columns:1fr}
+  .roadmap{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:20px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .card{padding:20px}
+}
+@media(max-width:420px){
+  .roadmap,.footer-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.65rem}
+  .hero-actions .btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="../index.html" class="logo">
+      <span class="logo-mark">KN</span>
+      <span>KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About Me</a>
+      <a href="../course.html" class="active">Courses</a>
+      <a href="../services.html">Services</a>
+      <a href="../blogs.html">Blogs</a>
+      <a href="../contact.html" class="nav-cta">Contact</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> / <a href="../course.html">Courses</a> / Data Science
+      </div>
+
+      <span class="course-tag">COURSE 09 · AI & DATA SCIENCE</span>
+
+      <h1>Master the Art of <span>Data Science.</span></h1>
+
+      <p>
+        Learn how to transform raw data into meaningful insights, build predictive
+        models, solve business problems and communicate data-driven decisions.
+        Develop practical skills using Python, statistics, SQL, data visualisation
+        and machine learning through real-world projects.
+      </p>
+
+      <div class="hero-actions">
+        <a href="../contact.html" class="btn btn-primary">Enquire About This Course →</a>
+        <a href="#syllabus" class="btn btn-outline">Explore Complete Syllabus</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><strong>16</strong><span>Learning Modules</span></div>
+        <div class="stat"><strong>6+</strong><span>Practical Projects</span></div>
+        <div class="stat"><strong>25</strong><span>Interview Questions</span></div>
+        <div class="stat"><strong>End-to-End</strong><span>Learning Approach</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">01 · COURSE OVERVIEW</div>
+    <h2 class="section-title">What is <span class="gold">Data Science?</span></h2>
+    <p class="section-intro">
+      Data Science is an interdisciplinary field that combines programming,
+      statistics, mathematics, domain knowledge and analytical thinking to
+      extract useful information from data and support decisions.
+    </p>
+
+    <div class="two-col">
+      <div>
+        <h3 style="margin-bottom:15px">Understand the complete data journey</h3>
+        <p class="muted" style="margin-bottom:15px">
+          Imagine an online shopping company. Every day, customers search for
+          products, purchase items, leave reviews and interact with the website.
+          All these activities generate data.
+        </p>
+        <p class="muted" style="margin-bottom:15px">
+          A Data Scientist studies this information to understand customer
+          behaviour, predict future sales, identify customers who may stop
+          purchasing and discover opportunities for business growth.
+        </p>
+        <p class="muted">
+          The goal is not simply to create charts. The goal is to understand
+          problems, investigate evidence, build useful solutions and explain
+          the results clearly.
+        </p>
+      </div>
+
+      <div class="highlight-box">
+        <h3>Data Science vs Data Analytics vs Machine Learning</h3>
+        <ul class="check-list">
+          <li><strong>Data Analytics:</strong> Examines data to understand what happened and why.</li>
+          <li><strong>Data Science:</strong> Uses programming, statistics and analytical methods to solve broader data problems.</li>
+          <li><strong>Machine Learning:</strong> Develops algorithms that learn patterns from data to make predictions or decisions.</li>
+          <li><strong>Artificial Intelligence:</strong> A broader field focused on systems performing tasks associated with intelligent behaviour.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO SHOULD LEARN -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">02 · WHO SHOULD LEARN</div>
+    <h2 class="section-title">Is This Course <span class="gold">Right for You?</span></h2>
+    <p class="section-intro">This course is suitable for learners who want to understand data and develop practical technical problem-solving skills.</p>
+
+    <div class="grid">
+      <div class="card"><div class="card-icon">🎓</div><h3>Students & Freshers</h3><p>Build a strong foundation in Python, statistics, data analysis and predictive modelling.</p></div>
+      <div class="card"><div class="card-icon">📊</div><h3>Data Analysts</h3><p>Move beyond reporting and learn statistical modelling, feature engineering and machine learning.</p></div>
+      <div class="card"><div class="card-icon">💻</div><h3>Python Developers</h3><p>Apply Python programming to data processing, analysis and intelligent applications.</p></div>
+      <div class="card"><div class="card-icon">🏢</div><h3>Working Professionals</h3><p>Develop data-driven problem-solving skills that can support business and technical roles.</p></div>
+      <div class="card"><div class="card-icon">🔬</div><h3>Researchers</h3><p>Learn methods for exploring datasets, analysing relationships and testing hypotheses.</p></div>
+      <div class="card"><div class="card-icon">🚀</div><h3>Career Switchers</h3><p>Build a portfolio of practical projects to demonstrate your developing capabilities.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREREQUISITES -->
+<section class="section">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="section-label">03 · PREREQUISITES</div>
+        <h2 class="section-title">What Should You <span class="gold">Know First?</span></h2>
+        <p class="section-intro">You do not need to be an expert before starting. The course builds concepts progressively.</p>
+        <ul class="check-list">
+          <li>Basic computer knowledge.</li>
+          <li>Basic mathematics and logical thinking.</li>
+          <li>Interest in solving problems using data.</li>
+          <li>Willingness to practise Python programming.</li>
+          <li>Basic Excel knowledge is helpful but not compulsory.</li>
+        </ul>
+      </div>
+      <div class="highlight-box">
+        <h3>Recommended Learning Foundation</h3>
+        <p class="muted">Before moving into advanced modelling, learners should become comfortable with:</p>
+        <ul class="check-list" style="margin-top:15px">
+          <li>Python variables, conditions and loops.</li>
+          <li>Functions, lists, dictionaries and files.</li>
+          <li>Basic SQL queries.</li>
+          <li>Mean, median, percentage and probability.</li>
+          <li>Reading tables and interpreting charts.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">04 · LEARNING ROADMAP</div>
+    <h2 class="section-title">Your Journey to <span class="gold">Data Science</span></h2>
+    <p class="section-intro">Progress from programming fundamentals to a complete data science project.</p>
+
+    <div class="roadmap">
+      <div class="roadmap-item"><span>PHASE 01</span><h3>Foundations</h3><p>Python, NumPy, Pandas, statistics and SQL.</p></div>
+      <div class="roadmap-item"><span>PHASE 02</span><h3>Data Exploration</h3><p>Data cleaning, EDA, visualisation and feature engineering.</p></div>
+      <div class="roadmap-item"><span>PHASE 03</span><h3>Modelling</h3><p>Regression, classification, clustering and evaluation.</p></div>
+      <div class="roadmap-item"><span>PHASE 04</span><h3>Real-World Practice</h3><p>Deployment, communication and end-to-end projects.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SYLLABUS -->
+<section class="section" id="syllabus">
+  <div class="container">
+    <div class="section-label">05 · COMPLETE CURRICULUM</div>
+    <h2 class="section-title">Detailed Course <span class="gold">Syllabus</span></h2>
+    <p class="section-intro">Open each module to explore the concepts, tools and practical exercises covered.</p>
+
+    <details class="module">
+      <summary>Module 01 – Introduction to Data Science</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Definition and objectives of Data Science.</li>
+          <li>History and evolution of data-driven technologies.</li>
+          <li>Data Science vs Data Analytics vs Business Intelligence.</li>
+          <li>Data Scientist, Data Analyst, ML Engineer and Data Engineer roles.</li>
+          <li>Structured, semi-structured and unstructured data.</li>
+          <li>Data Science lifecycle and CRISP-DM overview.</li>
+          <li>Business understanding and problem definition.</li>
+          <li>Data privacy, responsible AI and ethical considerations.</li>
+        </ul>
+        <h4>Practical Activity</h4>
+        <p>Identify a business problem and explain how data could help solve it.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 02 – Python Environment for Data Science</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Installing and configuring Python.</li>
+          <li>Jupyter Notebook and JupyterLab.</li>
+          <li>Google Colab introduction.</li>
+          <li>Variables, data types, conditions and loops.</li>
+          <li>Functions, modules and exception handling.</li>
+          <li>Lists, tuples, dictionaries and sets.</li>
+          <li>Working with files and CSV data.</li>
+          <li>Installing packages using pip.</li>
+          <li>Virtual environments and project organisation.</li>
+        </ul>
+        <h4>Important Libraries</h4>
+        <p>NumPy, Pandas, Matplotlib, Seaborn, SciPy and Scikit-learn.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 03 – NumPy for Numerical Computing</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Introduction to NumPy and ndarrays.</li>
+          <li>Creating arrays using array(), arange() and linspace().</li>
+          <li>Array dimensions, shape, size and data types.</li>
+          <li>Indexing, slicing and reshaping.</li>
+          <li>Vectorised operations and broadcasting.</li>
+          <li>Mathematical and statistical operations.</li>
+          <li>Random number generation.</li>
+          <li>Handling missing numerical values.</li>
+          <li>Performance advantages of NumPy arrays.</li>
+        </ul>
+        <div class="code-example"><pre>import numpy as np
+
+marks = np.array([75, 82, 90, 68, 85])
+
+print("Average:", np.mean(marks))
+print("Highest:", np.max(marks))
+print("Lowest:", np.min(marks))
+print("Standard Deviation:", np.std(marks))</pre></div>
+        <h4>Practice</h4>
+        <p>Calculate average, maximum, minimum and standard deviation for student marks.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 04 – Pandas for Data Manipulation</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Series and DataFrame.</li>
+          <li>Creating DataFrames from dictionaries and files.</li>
+          <li>Reading CSV, Excel and JSON files.</li>
+          <li>head(), tail(), info() and describe().</li>
+          <li>Selecting rows and columns using loc and iloc.</li>
+          <li>Filtering and sorting records.</li>
+          <li>Adding, updating and deleting columns.</li>
+          <li>Handling duplicates and missing values.</li>
+          <li>GroupBy, aggregation and pivot tables.</li>
+          <li>Merge, join and concatenation.</li>
+          <li>Working with dates and text columns.</li>
+        </ul>
+        <div class="code-example"><pre>import pandas as pd
+
+df = pd.read_csv("sales.csv")
+
+print(df.head())
+print(df.info())
+
+df["Revenue"] = df["Quantity"] * df["Price"]
+
+summary = df.groupby("Category")["Revenue"].sum()
+print(summary)</pre></div>
+        <h4>Practice</h4>
+        <p>Load a sales dataset, clean it and calculate revenue by product category.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 05 – Data Collection and Data Quality</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Understanding data sources.</li>
+          <li>CSV, Excel, databases and APIs.</li>
+          <li>Introduction to web data collection and scraping concepts.</li>
+          <li>Data types and schema understanding.</li>
+          <li>Data accuracy, completeness and consistency.</li>
+          <li>Missing values and duplicate records.</li>
+          <li>Incorrect formats and inconsistent categories.</li>
+          <li>Outlier identification.</li>
+          <li>Data validation and quality checks.</li>
+          <li>Data documentation and provenance.</li>
+        </ul>
+        <h4>Practice</h4>
+        <p>Inspect a customer dataset and prepare a data-quality report.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 06 – Exploratory Data Analysis (EDA)</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>What is EDA and why it is important?</li>
+          <li>Univariate, bivariate and multivariate analysis.</li>
+          <li>Frequency distributions.</li>
+          <li>Histograms and density plots.</li>
+          <li>Bar charts and pie charts.</li>
+          <li>Scatter plots and line charts.</li>
+          <li>Box plots and outlier investigation.</li>
+          <li>Correlation matrices and heatmaps.</li>
+          <li>Identifying trends, patterns and relationships.</li>
+          <li>Writing insights from visual evidence.</li>
+        </ul>
+        <div class="code-example"><pre>import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("sales.csv")
+
+sns.histplot(df["Revenue"], kde=True)
+plt.title("Revenue Distribution")
+plt.show()
+
+sns.heatmap(df.corr(numeric_only=True), annot=True)
+plt.show()</pre></div>
+        <h4>Practice</h4>
+        <p>Explore a retail dataset and identify its most important sales patterns.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 07 – Statistics and Probability Foundations</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Population and sample.</li>
+          <li>Mean, median and mode.</li>
+          <li>Range, variance and standard deviation.</li>
+          <li>Quartiles, percentiles and IQR.</li>
+          <li>Skewness and distributions.</li>
+          <li>Basic probability rules.</li>
+          <li>Conditional probability and Bayes' theorem.</li>
+          <li>Normal and binomial distributions.</li>
+          <li>Sampling and Central Limit Theorem.</li>
+          <li>Confidence intervals and hypothesis testing.</li>
+          <li>Correlation and regression foundations.</li>
+        </ul>
+        <h4>Practice</h4>
+        <p>Analyse examination scores and determine whether two groups have meaningfully different results.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 08 – Data Preprocessing and Feature Engineering</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Why preprocessing is necessary.</li>
+          <li>Handling missing values.</li>
+          <li>Removing duplicates and correcting data types.</li>
+          <li>Outlier treatment and transformations.</li>
+          <li>Label encoding and one-hot encoding.</li>
+          <li>Standardisation and normalisation.</li>
+          <li>Feature creation and feature selection.</li>
+          <li>Date-based and categorical feature engineering.</li>
+          <li>Train-test split.</li>
+          <li>Preventing data leakage.</li>
+          <li>Scikit-learn preprocessing pipelines.</li>
+        </ul>
+        <div class="code-example"><pre>from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+
+scaled_data = scaler.fit_transform(
+    [[20, 3000], [25, 4500], [30, 5000]]
+)
+
+print(scaled_data)</pre></div>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 09 – SQL and Data Integration</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Relational database concepts.</li>
+          <li>SELECT, WHERE, ORDER BY and DISTINCT.</li>
+          <li>GROUP BY and HAVING.</li>
+          <li>Aggregate and conditional functions.</li>
+          <li>INNER, LEFT, RIGHT and FULL JOIN.</li>
+          <li>Subqueries and Common Table Expressions.</li>
+          <li>Connecting Python with databases.</li>
+          <li>Reading SQL query results into Pandas.</li>
+          <li>Combining data from multiple sources.</li>
+        </ul>
+        <div class="code-example"><pre>import pandas as pd
+import sqlite3
+
+connection = sqlite3.connect("company.db")
+
+df = pd.read_sql_query(
+    "SELECT department, AVG(salary) AS avg_salary "
+    "FROM employees GROUP BY department",
+    connection
+)
+
+print(df)</pre></div>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 10 – Supervised Machine Learning Foundations</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Introduction to supervised learning.</li>
+          <li>Features and target variables.</li>
+          <li>Regression vs classification.</li>
+          <li>Linear regression.</li>
+          <li>Multiple linear regression.</li>
+          <li>Logistic regression.</li>
+          <li>Decision trees.</li>
+          <li>Random forest introduction.</li>
+          <li>K-nearest neighbours.</li>
+          <li>Model training and prediction.</li>
+          <li>Overfitting and underfitting.</li>
+        </ul>
+        <div class="code-example"><pre>from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+X = df[["Area", "Bedrooms"]]
+y = df["Price"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)</pre></div>
+        <p>Note: This module introduces supervised modelling. The dedicated Machine Learning course explores algorithms in greater depth.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 11 – Unsupervised Learning and Clustering</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Supervised vs unsupervised learning.</li>
+          <li>Clustering concepts.</li>
+          <li>K-Means clustering.</li>
+          <li>Choosing the number of clusters.</li>
+          <li>Elbow method and silhouette score.</li>
+          <li>Hierarchical clustering overview.</li>
+          <li>Dimensionality reduction.</li>
+          <li>Principal Component Analysis (PCA).</li>
+          <li>Customer segmentation applications.</li>
+        </ul>
+        <h4>Practice</h4>
+        <p>Group customers into segments based on purchase behaviour and spending patterns.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 12 – Model Evaluation and Validation</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Why model evaluation matters.</li>
+          <li>Training, validation and test datasets.</li>
+          <li>Cross-validation.</li>
+          <li>Confusion matrix.</li>
+          <li>Accuracy, precision and recall.</li>
+          <li>F1-score and classification report.</li>
+          <li>ROC curve and AUC.</li>
+          <li>MAE, MSE, RMSE and R-squared.</li>
+          <li>Class imbalance.</li>
+          <li>Threshold selection.</li>
+          <li>Hyperparameter tuning introduction.</li>
+          <li>Data leakage and model generalisation.</li>
+        </ul>
+        <h4>Important Understanding</h4>
+        <p>A model with high accuracy is not automatically a good model. The correct evaluation metric depends on the business problem and the cost of different errors.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 13 – Time Series Analysis Foundations</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Introduction to time series data.</li>
+          <li>DateTime conversion and indexing.</li>
+          <li>Trend and seasonality.</li>
+          <li>Rolling averages and moving windows.</li>
+          <li>Resampling and time-based aggregation.</li>
+          <li>Stationarity concepts.</li>
+          <li>Time-based train-test splitting.</li>
+          <li>Forecasting introduction.</li>
+          <li>Forecast error evaluation.</li>
+        </ul>
+        <h4>Practice</h4>
+        <p>Study monthly sales and identify seasonal trends before creating a basic forecast.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 14 – Natural Language Processing Foundations</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Introduction to text data.</li>
+          <li>Text cleaning and normalisation.</li>
+          <li>Tokenisation.</li>
+          <li>Stop-word removal.</li>
+          <li>Stemming and lemmatisation.</li>
+          <li>Bag of Words.</li>
+          <li>TF-IDF representation.</li>
+          <li>Text classification introduction.</li>
+          <li>Sentiment analysis fundamentals.</li>
+          <li>Introduction to modern language models.</li>
+        </ul>
+        <h4>Practice</h4>
+        <p>Clean customer reviews and classify basic positive and negative sentiment.</p>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 15 – Deployment, APIs and Reproducibility</summary>
+      <div class="module-content">
+        <h4>Concepts Covered</h4>
+        <ul>
+          <li>Saving trained models using joblib or pickle.</li>
+          <li>Loading models for prediction.</li>
+          <li>Introduction to Streamlit applications.</li>
+          <li>Introduction to Flask and FastAPI.</li>
+          <li>Creating prediction endpoints.</li>
+          <li>Input validation and error handling.</li>
+          <li>Requirements and environment management.</li>
+          <li>Version control introduction.</li>
+          <li>Model documentation and reproducibility.</li>
+          <li>Monitoring and model drift concepts.</li>
+          <li>Privacy, security and responsible deployment.</li>
+        </ul>
+        <div class="code-example"><pre>import joblib
+
+joblib.dump(model, "model.pkl")
+
+loaded_model = joblib.load("model.pkl")
+
+prediction = loaded_model.predict([[1500, 3]])
+print(prediction)</pre></div>
+      </div>
+    </details>
+
+    <details class="module">
+      <summary>Module 16 – End-to-End Data Science Workflow</summary>
+      <div class="module-content">
+        <h4>Complete Workflow</h4>
+        <ul>
+          <li>Understand a real business problem.</li>
+          <li>Define measurable objectives.</li>
+          <li>Collect and inspect data.</li>
+          <li>Clean and prepare the dataset.</li>
+          <li>Perform exploratory data analysis.</li>
+          <li>Engineer relevant features.</li>
+          <li>Choose a suitable modelling approach.</li>
+          <li>Train and evaluate the model.</li>
+          <li>Interpret results and limitations.</li>
+          <li>Build a simple demonstration application.</li>
+          <li>Present findings to stakeholders.</li>
+          <li>Prepare project documentation and portfolio.</li>
+        </ul>
+        <h4>Final Deliverable</h4>
+        <p>A complete portfolio-ready Data Science project with code, analysis, model evaluation, visualisations and a clear business explanation.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- PRACTICAL PROJECTS -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">06 · HANDS-ON EXPERIENCE</div>
+    <h2 class="section-title">Build Real-World <span class="gold">Projects</span></h2>
+    <p class="section-intro">Practise the concepts by solving realistic business and analytical problems.</p>
+
+    <div class="grid">
+      <div class="card project-card">
+        <span class="level">PROJECT 01 · BEGINNER</span>
+        <h3>Exploratory Sales Analysis</h3>
+        <p>Analyse a retail sales dataset and discover business patterns.</p>
+        <ul><li>Data cleaning with Pandas</li><li>Sales trends and category analysis</li><li>Visualisations and insights</li></ul>
+      </div>
+      <div class="card project-card">
+        <span class="level">PROJECT 02 · INTERMEDIATE</span>
+        <h3>Customer Segmentation</h3>
+        <p>Identify customer groups using purchase behaviour.</p>
+        <ul><li>RFM feature preparation</li><li>K-Means clustering</li><li>Segment interpretation</li></ul>
+      </div>
+      <div class="card project-card">
+        <span class="level">PROJECT 03 · INTERMEDIATE</span>
+        <h3>House Price Prediction</h3>
+        <p>Estimate property prices from relevant features.</p>
+        <ul><li>EDA and preprocessing</li><li>Regression model training</li><li>RMSE and R-squared evaluation</li></ul>
+      </div>
+      <div class="card project-card">
+        <span class="level">PROJECT 04 · ADVANCED</span>
+        <h3>Customer Churn Prediction</h3>
+        <p>Identify customers who may discontinue a service.</p>
+        <ul><li>Classification modelling</li><li>Precision and recall</li><li>Business retention recommendations</li></ul>
+      </div>
+      <div class="card project-card">
+        <span class="level">PROJECT 05 · ADVANCED</span>
+        <h3>Sales Forecasting</h3>
+        <p>Investigate historical sales and estimate future demand.</p>
+        <ul><li>Date-time analysis</li><li>Trend and seasonality</li><li>Forecast evaluation</li></ul>
+      </div>
+      <div class="card project-card">
+        <span class="level">PROJECT 06 · CAPSTONE</span>
+        <h3>End-to-End Data Science Solution</h3>
+        <p>Develop a complete solution from raw data to a usable demonstration.</p>
+        <ul><li>Data preparation and EDA</li><li>Model development and validation</li><li>Streamlit deployment and documentation</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING OUTCOMES -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">07 · LEARNING OUTCOMES</div>
+    <h2 class="section-title">What Will You <span class="gold">Be Able to Do?</span></h2>
+    <p class="section-intro">By completing the learning path and practical exercises, you should be able to demonstrate these capabilities.</p>
+
+    <div class="outcome-list">
+      <div class="outcome"><span>✓</span><div><strong>Understand Data Science</strong><p class="muted">Explain the lifecycle and select suitable approaches for data problems.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Use Python Libraries</strong><p class="muted">Work with NumPy, Pandas and the scientific Python ecosystem.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Clean and Prepare Data</strong><p class="muted">Identify quality issues and prepare data for analysis and modelling.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Perform EDA</strong><p class="muted">Explore distributions, relationships, trends and unusual observations.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Apply Statistics</strong><p class="muted">Use statistical reasoning to interpret evidence and uncertainty.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Build Basic ML Models</strong><p class="muted">Train and evaluate introductory regression and classification models.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Work with SQL</strong><p class="muted">Retrieve and integrate information from relational databases.</p></div></div>
+      <div class="outcome"><span>✓</span><div><strong>Present Findings</strong><p class="muted">Communicate analytical results and practical recommendations.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">08 · CAREER OPPORTUNITIES</div>
+    <h2 class="section-title">Explore Your <span class="gold">Career Path</span></h2>
+    <p class="section-intro">The following roles use overlapping skills. Actual responsibilities and required experience vary by organisation.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Job Role</th><th>Typical Responsibilities</th><th>Important Skills</th></tr></thead>
+        <tbody>
+          <tr><td>Junior Data Scientist</td><td>Explore data and develop analytical models.</td><td>Python, Pandas, Statistics, ML</td></tr>
+          <tr><td>Data Analyst</td><td>Analyse data and communicate business insights.</td><td>SQL, Excel, Python, Power BI</td></tr>
+          <tr><td>Machine Learning Associate</td><td>Support model development and evaluation.</td><td>Python, Scikit-learn, Statistics</td></tr>
+          <tr><td>Business Intelligence Analyst</td><td>Develop reports and business performance analysis.</td><td>SQL, Power BI, Data Modelling</td></tr>
+          <tr><td>Research Analyst</td><td>Investigate datasets and research questions.</td><td>Statistics, Python, Visualisation</td></tr>
+          <tr><td>Junior Data Engineer</td><td>Support data pipelines and data preparation.</td><td>SQL, Python, ETL, Data Systems</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:.8rem;margin-top:12px">
+      Course completion alone does not guarantee a job. Employers also evaluate practical ability, communication, project quality and relevant experience.
+    </p>
+  </div>
+</section>
+
+<!-- INTERVIEW QUESTIONS -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">09 · INTERVIEW PREPARATION</div>
+    <h2 class="section-title">25 Important Data Science <span class="gold">Interview Questions</span></h2>
+    <p class="section-intro">Practise explaining these concepts in simple language, with examples wherever possible.</p>
+
+    <div class="faq">
+      <details><summary>1. What is Data Science?</summary><p>Data Science is a field that combines programming, statistics, mathematics and domain knowledge to extract insights and solve problems using data.</p></details>
+      <details><summary>2. What are the main stages of a Data Science project?</summary><p>Common stages include business understanding, data collection, data cleaning, exploration, feature engineering, modelling, evaluation, deployment and monitoring.</p></details>
+      <details><summary>3. What is the difference between Data Science and Data Analytics?</summary><p>Data Analytics primarily investigates data to answer questions and support decisions. Data Science includes broader methods such as statistical modelling, predictive analysis and machine learning.</p></details>
+      <details><summary>4. What is structured data?</summary><p>Structured data is organised according to a defined schema, commonly in rows and columns, such as a relational database table.</p></details>
+      <details><summary>5. What is NumPy?</summary><p>NumPy is a Python library for numerical computing. It provides multidimensional arrays and efficient mathematical operations.</p></details>
+      <details><summary>6. What is Pandas?</summary><p>Pandas is a Python library for working with tabular and labelled data using Series and DataFrame objects.</p></details>
+      <details><summary>7. What is EDA?</summary><p>Exploratory Data Analysis is the process of examining data through statistics and visualisations to understand distributions, relationships, patterns and quality issues.</p></details>
+      <details><summary>8. What is the difference between mean and median?</summary><p>Mean is the arithmetic average. Median is the middle value after sorting observations. Median is often less affected by extreme values.</p></details>
+      <details><summary>9. What is standard deviation?</summary><p>Standard deviation measures how spread out observations are around their mean. A larger value indicates greater variability.</p></details>
+      <details><summary>10. What is an outlier?</summary><p>An outlier is an observation that differs substantially from other observations. It may represent an error, a rare event or a valid unusual case.</p></details>
+      <details><summary>11. What is correlation?</summary><p>Correlation measures the strength and direction of association between variables. Correlation alone does not establish causation.</p></details>
+      <details><summary>12. What is data preprocessing?</summary><p>Data preprocessing prepares raw data for analysis or modelling through tasks such as cleaning, encoding, scaling and handling missing values.</p></details>
+      <details><summary>13. What is feature engineering?</summary><p>Feature engineering creates or transforms input variables to help a model represent useful patterns in the data.</p></details>
+      <details><summary>14. What is supervised learning?</summary><p>Supervised learning trains a model using labelled examples, where the target outcome is known during training.</p></details>
+      <details><summary>15. What is unsupervised learning?</summary><p>Unsupervised learning finds patterns or structures in data without using a labelled target, for example clustering.</p></details>
+      <details><summary>16. What is regression?</summary><p>Regression predicts a numerical value, such as house price, sales revenue or delivery time.</p></details>
+      <details><summary>17. What is classification?</summary><p>Classification predicts a category or class, such as spam versus not spam or churn versus no churn.</p></details>
+      <details><summary>18. What is overfitting?</summary><p>Overfitting happens when a model learns training data too closely, including noise, and performs poorly on unseen data.</p></details>
+      <details><summary>19. What is underfitting?</summary><p>Underfitting happens when a model is too simple or insufficiently trained to capture important patterns in the data.</p></details>
+      <details><summary>20. What is a train-test split?</summary><p>It separates data into a training portion used to fit the model and a test portion used to estimate performance on unseen observations.</p></details>
+      <details><summary>21. What is a confusion matrix?</summary><p>A confusion matrix compares actual and predicted classes. It contains true positives, true negatives, false positives and false negatives in binary classification.</p></details>
+      <details><summary>22. What is the difference between precision and recall?</summary><p>Precision measures how many predicted positive cases are actually positive. Recall measures how many actual positive cases the model identifies.</p></details>
+      <details><summary>23. What is clustering?</summary><p>Clustering groups observations based on similarity. K-Means is one commonly used clustering algorithm.</p></details>
+      <details><summary>24. What is data leakage?</summary><p>Data leakage occurs when information unavailable at prediction time influences model training or evaluation, leading to misleading performance estimates.</p></details>
+      <details><summary>25. How do you explain a Data Science project in an interview?</summary><p>Explain the business problem, dataset, data preparation, exploration, features, modelling approach, evaluation metric, results, limitations and business value.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section" style="background:rgba(255,255,255,.018)">
+  <div class="container">
+    <div class="section-label">10 · BUSINESS CASE STUDIES</div>
+    <h2 class="section-title">Learn Through <span class="gold">Real Problems</span></h2>
+    <p class="section-intro">Practise thinking like a Data Scientist by identifying the business problem, selecting the data and explaining a suitable approach.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🛒</div>
+        <h3>Case Study 01 – E-commerce Customer Behaviour</h3>
+        <p><strong>Problem:</strong> An online store wants to understand why some customers purchase frequently while others rarely return.</p>
+        <p style="margin-top:12px"><strong>Approach:</strong> Analyse purchase frequency, recency, monetary value and product categories. Explore customer segments and recommend suitable engagement strategies.</p>
+        <p style="margin-top:12px"><strong>Expected Output:</strong> Customer segments and evidence-based marketing recommendations.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏦</div>
+        <h3>Case Study 02 – Banking Customer Churn</h3>
+        <p><strong>Problem:</strong> A bank wants to identify customers who may close their accounts.</p>
+        <p style="margin-top:12px"><strong>Approach:</strong> Examine customer activity, account history and service usage. Build a classification model and evaluate precision and recall.</p>
+        <p style="margin-top:12px"><strong>Expected Output:</strong> A validated churn prediction model and retention insights.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏥</div>
+        <h3>Case Study 03 – Healthcare Appointment Analysis</h3>
+        <p><strong>Problem:</strong> A healthcare organisation wants to understand missed appointments.</p>
+        <p style="margin-top:12px"><strong>Approach:</strong> Study appointment patterns, scheduling information and other appropriate non-sensitive operational variables. Analyse trends and possible factors.</p>
+        <p style="margin-top:12px"><strong>Expected Output:</strong> Operational insights and recommendations to improve appointment attendance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPSTONE -->
+<section class="section">
+  <div class="container">
+    <div class="highlight-box">
+      <div class="section-label">11 · FINAL CAPSTONE PROJECT</div>
+      <h2 class="section-title">Build Your Own <span class="gold">Data Science Solution</span></h2>
+      <p class="muted" style="margin-bottom:20px">
+        Develop an end-to-end solution that demonstrates your ability to work
+        with data, understand a problem, build a model and communicate findings.
+      </p>
+
+      <h3 style="margin-bottom:12px">Suggested Project: Customer Purchase Prediction System</h3>
+      <ul class="check-list">
+        <li>Collect or select a suitable customer dataset.</li>
+        <li>Understand the business objective and define the target.</li>
+        <li>Clean missing, duplicate and inconsistent records.</li>
+        <li>Perform EDA using Pandas and visualisation libraries.</li>
+        <li>Engineer meaningful features.</li>
+        <li>Train a suitable classification model.</li>
+        <li>Evaluate performance using appropriate metrics.</li>
+        <li>Explain model limitations and potential bias.</li>
+        <li>Build a simple Streamlit demonstration.</li>
+        <li>Prepare a README, project report and presentation.</li>
+      </ul>
+
+      <div class="code-example" style="margin-top:22px">
+        <pre>customer-data-science-project/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── notebooks/
+│   ├── 01_data_understanding.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   ├── 03_exploratory_analysis.ipynb
+│   └── 04_model_development.ipynb
+│
+├── models/
+│   └── model.pkl
+│
+├── app.py
+├── requirements.txt
+├── README.md
+└── project_report.pdf</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <div class="section-label">START YOUR LEARNING JOURNEY</div>
+      <h2>Turn Data into <span class="gold">Meaningful Decisions.</span></h2>
+      <p>
+        Build practical Data Science skills through structured learning,
+        hands-on Python practice, real-world projects and interview preparation.
+      </p>
+      <a href="../contact.html" class="btn btn-primary">Discuss Your Learning Goals →</a>
+      <a href="../course.html" class="btn btn-outline" style="margin-left:8px">Explore Other Courses</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">
+          <span class="logo-mark">KN</span>
+          <span>KN TECH<small>IT TRAINING & CAREER DEVELOPMENT</small></span>
+        </a>
+        <p>
+          Building practical technology skills through structured learning,
+          real-world projects and career-focused training.
+        </p>
+        <p class="gold" style="font-weight:800;letter-spacing:2px;margin-top:16px">
+          LEARN. BUILD. SHARE.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About Me</a>
+        <a href="../course.html">All Courses</a>
+        <a href="../services.html">Services</a>
+        <a href="../blogs.html">Blogs</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Learning Areas</h4>
+        <a href="python-programming.html">Python Programming</a>
+        <a href="sql-database-development.html">SQL Development</a>
+        <a href="power-bi.html">Power BI</a>
+        <a href="python-data-analytics.html">Python Analytics</a>
+        <a href="machine-learning.html">Machine Learning</a>
+        <a href="generative-ai.html">Generative AI</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="../contact.html">Training Enquiry</a>
+        <a href="../contact.html">Online Training</a>
+        <a href="../contact.html">Project Guidance</a>
+        <a href="../contact.html">Career Support</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+      <span>Designed for Learning. Built for Growth.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+  backTop.classList.toggle("show", window.scrollY > 450);
+});
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

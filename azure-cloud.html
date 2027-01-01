@@ -1,0 +1,944 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Microsoft Azure Cloud, cloud computing, virtual machines, storage, networking, databases, security and deployment with KN Tech.">
+<title>Microsoft Azure Cloud | KN Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#06172e;--navy2:#0a2341;--navy3:#102b4b;
+ --gold:#dcb765;--gold2:#f2d58f;--white:#f7f8fb;
+ --muted:#bac7d8;--line:rgba(220,183,101,.25);
+ --cyan:#5dc9e8;--card:rgba(255,255,255,.045)
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+section{padding:76px 0}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}
+h1,h2,h3{line-height:1.2}
+h2{font-family:'Playfair Display',serif;font-size:clamp(29px,4vw,42px);margin:10px 0}
+.section-heading{margin-bottom:30px}
+.section-heading p,.muted{color:var(--muted)}
+header{position:sticky;top:0;z-index:100;background:rgba(6,23,46,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:23px;font-weight:800;color:var(--gold)}
+.logo span{color:white}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:13px;color:var(--muted);font-weight:600}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 12px;border-radius:8px;cursor:pointer}
+.hero{padding:76px 0 70px;background:radial-gradient(circle at 85% 15%,rgba(93,201,232,.12),transparent 27%),radial-gradient(circle at 10% 85%,rgba(220,183,101,.12),transparent 30%),linear-gradient(135deg,var(--navy),var(--navy2));border-bottom:1px solid var(--line)}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:24px}
+.breadcrumb a{color:var(--gold)}
+.hero-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:45px;align-items:center}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,65px);max-width:760px;margin:13px 0 20px}
+.hero h1 span{color:var(--gold)}
+.hero-copy{max-width:700px;color:var(--muted);font-size:16px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:8px;font-weight:800;font-size:13px;transition:.25s;cursor:pointer}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:rgba(220,183,101,.1)}
+.hero-panel,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:25px}
+.hero-panel h3,.panel h3{color:var(--gold2);margin-bottom:12px;font-size:18px}
+.hero-stat{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}
+.hero-stat:last-child{border:0}
+.hero-stat span{color:var(--muted)}
+.hero-stat strong{color:var(--gold);text-align:right}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.tag{border:1px solid var(--line);border-radius:30px;padding:6px 12px;font-size:11px;color:var(--gold2);background:rgba(220,183,101,.06)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel p,.panel li{color:var(--muted);font-size:14px}
+.panel ul{padding-left:20px}
+.panel li{margin:7px 0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:20px}
+.feature .number{color:var(--gold);font-size:25px;font-weight:800}
+.feature h3{font-size:16px;margin:8px 0}
+.feature p{color:var(--muted);font-size:13px}
+.module-list{display:grid;gap:12px}
+details.module{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+details.module summary{cursor:pointer;list-style:none;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-weight:700}
+details.module summary::-webkit-details-marker{display:none}
+.module-title{display:flex;align-items:center;gap:13px}
+.module-no{color:var(--gold);font-size:12px;font-weight:800;min-width:34px}
+.module-content{padding:0 22px 20px 66px;color:var(--muted);font-size:14px}
+.module-content ul{padding-left:18px;margin-top:8px}
+.module-content li{margin:6px 0}
+.module-content strong{color:var(--gold2)}
+.plus{color:var(--gold);font-size:21px}
+details[open] .plus{transform:rotate(45deg)}
+.codebox{background:#031020;border:1px solid rgba(93,201,232,.25);border-radius:12px;padding:18px;margin:15px 0;overflow-x:auto}
+.codebox small{display:block;color:var(--cyan);margin-bottom:9px}
+pre{font-family:Consolas,monospace;color:#d8e8f7;font-size:12px;white-space:pre}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.project{background:var(--card);border:1px solid var(--line);padding:21px;border-radius:13px}
+.project .project-no{color:var(--gold);font-size:12px;font-weight:800}
+.project h3{font-size:16px;margin:8px 0}
+.project p{color:var(--muted);font-size:13px}
+.project small{display:block;color:var(--cyan);margin-top:12px}
+.check-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{padding:13px 15px;background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:13px}
+.check:before{content:"✓";color:var(--gold);font-weight:900;margin-right:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:14px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--gold);background:rgba(220,183,101,.06)}
+td{color:var(--muted)}
+.qa-list{display:grid;gap:10px}
+.qa-list details{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:15px 18px}
+.qa-list summary{cursor:pointer;font-weight:700;font-size:14px}
+.qa-list p{color:var(--muted);font-size:13px;margin-top:10px}
+.case{border-left:3px solid var(--gold);background:var(--card);padding:20px 23px;border-radius:0 12px 12px 0;margin-bottom:15px}
+.case h3{color:var(--gold2);font-size:17px;margin-bottom:8px}
+.case p{color:var(--muted);font-size:13px}
+.cta{text-align:center;background:linear-gradient(135deg,#102b4b,#071a33);border:1px solid var(--line);border-radius:18px;padding:45px 25px}
+.cta h2{max-width:700px;margin:10px auto}
+.cta p{color:var(--muted);max-width:650px;margin:0 auto 22px}
+footer{background:#031020;border-top:1px solid var(--line);padding:48px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h3{color:var(--gold);font-size:15px;margin-bottom:13px}
+footer p,footer a{color:var(--muted);font-size:12px}
+footer a{display:block;margin:7px 0}
+footer a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:30px;padding-top:17px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:11px}
+.top-btn{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border:0;border-radius:50%;background:var(--gold);color:var(--navy);font-size:19px;font-weight:900;cursor:pointer;display:none;z-index:50}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.feature-grid,.project-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.menu-btn{display:block}.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--navy2);padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.nav-links.show{display:flex}.grid-2,.feature-grid,.project-grid,.check-list{grid-template-columns:1fr}section{padding:55px 0}.hero{padding:55px 0}.hero h1{font-size:42px}.module-content{padding-left:22px}.footer-grid{grid-template-columns:1fr 1fr}.footer-bottom{flex-direction:column}}
+@media(max-width:420px){.footer-grid{grid-template-columns:1fr}.hero h1{font-size:35px}.hero-panel{padding:19px}.btn{width:100%}}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="container nav">
+  <a class="logo" href="index.html">KN <span>TECH</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="about.html">About Me</a>
+   <a href="course.html" class="active">Course</a>
+   <a href="services.html">Services</a>
+   <a href="blogs.html">Blogs</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="container">
+  <div class="breadcrumb"><a href="index.html">Home</a> / <a href="course.html">Courses</a> / Microsoft Azure Cloud</div>
+  <div class="hero-grid">
+   <div>
+    <div class="eyebrow">Course 16 · Cloud Computing & Infrastructure</div>
+    <h1>Microsoft <span>Azure Cloud</span></h1>
+    <p class="hero-copy">
+     Learn cloud computing with Microsoft Azure. Understand cloud
+     infrastructure, virtual machines, networking, storage, databases,
+     identity management, security, monitoring and cloud deployment.
+     Build practical cloud solutions and understand how organisations
+     host applications and manage services in the cloud.
+    </p>
+    <div class="hero-actions">
+     <a href="contact.html" class="btn btn-primary">Enquire About This Course →</a>
+     <a href="course.html" class="btn btn-outline">← Back to All Courses</a>
+    </div>
+    <div class="tags">
+     <span class="tag">Azure</span><span class="tag">Cloud Computing</span>
+     <span class="tag">Virtual Machines</span><span class="tag">Azure Storage</span>
+     <span class="tag">Networking</span><span class="tag">Azure SQL</span>
+     <span class="tag">Security</span><span class="tag">Deployment</span>
+    </div>
+   </div>
+   <div class="hero-panel">
+    <h3>Course Overview</h3>
+    <div class="hero-stat"><span>Course Level</span><strong>Beginner to Intermediate</strong></div>
+    <div class="hero-stat"><span>Learning Modules</span><strong>16 Modules</strong></div>
+    <div class="hero-stat"><span>Platform</span><strong>Microsoft Azure</strong></div>
+    <div class="hero-stat"><span>Learning Approach</span><strong>Practical</strong></div>
+    <div class="hero-stat"><span>Core Focus</span><strong>Cloud Solutions</strong></div>
+    <div class="hero-stat"><span>Final Outcome</span><strong>Azure Project</strong></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">01 · Understand the subject</div>
+   <h2>What Is Cloud Computing?</h2>
+   <p>Understand how computing resources can be delivered over the internet instead of being managed entirely on local infrastructure.</p>
+  </div>
+  <div class="grid-2">
+   <div class="panel">
+    <h3>Simple Definition</h3>
+    <p>
+     Cloud computing is the delivery of computing services such as servers,
+     storage, databases, networking and software over the internet.
+     Organisations can use these resources without owning and maintaining
+     all the physical infrastructure themselves.
+    </p>
+    <br>
+    <p>
+     Example: A business can host its website on an Azure virtual machine,
+     store uploaded files in Azure Blob Storage and manage application
+     data using a cloud database.
+    </p>
+   </div>
+   <div class="panel">
+    <h3>What Is Microsoft Azure?</h3>
+    <p>
+     Microsoft Azure is Microsoft's cloud computing platform. It provides
+     a collection of cloud services that organisations use to build,
+     deploy, manage and scale applications and infrastructure.
+    </p>
+    <br>
+    <ul>
+     <li>Host websites and applications.</li>
+     <li>Create virtual machines.</li>
+     <li>Store files and backups.</li>
+     <li>Manage cloud databases.</li>
+     <li>Build data engineering solutions.</li>
+     <li>Manage identities and access.</li>
+     <li>Monitor application performance.</li>
+     <li>Deploy cloud-based services.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">02 · Cloud foundations</div>
+   <h2>Cloud Computing Service Models</h2>
+   <p>Understand the three major cloud service models.</p>
+  </div>
+  <div class="feature-grid">
+   <div class="feature"><div class="number">01</div><h3>IaaS</h3><p>Infrastructure as a Service provides resources such as virtual machines, storage and networking. The customer manages more of the operating system and application stack.</p></div>
+   <div class="feature"><div class="number">02</div><h3>PaaS</h3><p>Platform as a Service provides a managed platform for developing and deploying applications without managing all underlying infrastructure.</p></div>
+   <div class="feature"><div class="number">03</div><h3>SaaS</h3><p>Software as a Service provides ready-to-use applications over the internet, generally managed by the service provider.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">03 · Technology stack</div>
+   <h2>Azure Services You Will Learn</h2>
+   <p>Understand the purpose of key cloud services and how they work together.</p>
+  </div>
+  <div class="feature-grid">
+   <div class="feature"><div class="number">01</div><h3>Azure Virtual Machines</h3><p>Run Windows and Linux workloads using cloud-based virtual servers.</p></div>
+   <div class="feature"><div class="number">02</div><h3>Azure Storage</h3><p>Store files, objects, queues and other types of application data.</p></div>
+   <div class="feature"><div class="number">03</div><h3>Azure Virtual Network</h3><p>Connect cloud resources using private network infrastructure.</p></div>
+   <div class="feature"><div class="number">04</div><h3>Azure SQL Database</h3><p>Use a managed relational database service for application data.</p></div>
+   <div class="feature"><div class="number">05</div><h3>Microsoft Entra ID</h3><p>Manage identities, authentication and access to cloud resources.</p></div>
+   <div class="feature"><div class="number">06</div><h3>Azure App Service</h3><p>Host web applications and APIs on a managed application platform.</p></div>
+   <div class="feature"><div class="number">07</div><h3>Azure Functions</h3><p>Run event-driven code using a serverless computing model.</p></div>
+   <div class="feature"><div class="number">08</div><h3>Azure Monitor</h3><p>Collect and analyse monitoring information from applications and infrastructure.</p></div>
+   <div class="feature"><div class="number">09</div><h3>Azure Key Vault</h3><p>Manage secrets, keys and certificates securely.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">04 · Complete learning roadmap</div>
+   <h2>16-Module Azure Cloud Syllabus</h2>
+   <p>Expand each module to explore the concepts and practical activities.</p>
+  </div>
+  <div class="module-list">
+
+   <details class="module" open>
+    <summary><span class="module-title"><span class="module-no">01</span> Introduction to Cloud Computing and Azure</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <p><strong>Goal:</strong> Understand cloud computing fundamentals and Azure's role.</p>
+     <ul>
+      <li>What is cloud computing?</li>
+      <li>Traditional infrastructure versus cloud infrastructure</li>
+      <li>Benefits and limitations of cloud computing</li>
+      <li>Public, private and hybrid cloud</li>
+      <li>IaaS, PaaS and SaaS</li>
+      <li>Introduction to Microsoft Azure</li>
+      <li>Azure regions and availability zones</li>
+      <li>Azure subscriptions and resource groups</li>
+      <li>Azure portal overview</li>
+     </ul>
+     <p><strong>Practical:</strong> Explore the Azure portal and identify the main service categories.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">02</span> Azure Account, Portal and Resource Management</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Understanding Azure accounts and subscriptions</li>
+      <li>Azure portal navigation</li>
+      <li>Resource groups</li>
+      <li>Creating and managing resources</li>
+      <li>Azure Marketplace</li>
+      <li>Resource naming conventions</li>
+      <li>Tags and resource organisation</li>
+      <li>Azure Resource Manager fundamentals</li>
+      <li>Azure CLI introduction</li>
+      <li>Cost estimates and budgets</li>
+     </ul>
+     <p><strong>Practical:</strong> Create a resource group and explore resource deployment options. Review the pricing estimate before creating billable services.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">03</span> Azure Virtual Machines</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>What is a virtual machine?</li>
+      <li>VM size and configuration concepts</li>
+      <li>Windows and Linux virtual machines</li>
+      <li>CPU, memory and disk options</li>
+      <li>Virtual machine images</li>
+      <li>Creating a virtual machine</li>
+      <li>Remote Desktop and SSH access</li>
+      <li>VM availability and scaling concepts</li>
+      <li>VM disks and snapshots</li>
+      <li>Starting, stopping and deleting VMs</li>
+     </ul>
+     <p><strong>Practical:</strong> Create a small test virtual machine, connect securely and inspect its operating system.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">04</span> Azure Storage Services</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Introduction to Azure Storage</li>
+      <li>Storage accounts</li>
+      <li>Blob Storage</li>
+      <li>Containers and blobs</li>
+      <li>File shares</li>
+      <li>Queue Storage</li>
+      <li>Table Storage concepts</li>
+      <li>Storage redundancy options</li>
+      <li>Access tiers and lifecycle management</li>
+      <li>Storage security and access keys</li>
+     </ul>
+     <p><strong>Practical:</strong> Create a storage account and upload files into a Blob Storage container.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">05</span> Azure Networking Fundamentals</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Cloud networking fundamentals</li>
+      <li>Virtual Network (VNet)</li>
+      <li>Subnets</li>
+      <li>Private and public IP addresses</li>
+      <li>Network Security Groups</li>
+      <li>Network interfaces</li>
+      <li>Routing and route tables</li>
+      <li>VPN Gateway concepts</li>
+      <li>Private endpoints</li>
+      <li>Network troubleshooting fundamentals</li>
+     </ul>
+     <p><strong>Practical:</strong> Design a VNet with separate subnets for application and database resources.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">06</span> Identity and Access Management</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Authentication and authorisation</li>
+      <li>Microsoft Entra ID fundamentals</li>
+      <li>Users and groups</li>
+      <li>Role-Based Access Control (RBAC)</li>
+      <li>Built-in and custom roles</li>
+      <li>Managed identities</li>
+      <li>Multi-factor authentication concepts</li>
+      <li>Conditional Access fundamentals</li>
+      <li>Least privilege principle</li>
+      <li>Identity security best practices</li>
+     </ul>
+     <p><strong>Practical:</strong> Assign a suitable role to a test identity and understand resource access permissions.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">07</span> Azure Database Services</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Cloud database concepts</li>
+      <li>Azure SQL Database</li>
+      <li>Azure SQL Managed Instance overview</li>
+      <li>Azure Database for PostgreSQL overview</li>
+      <li>Azure Cosmos DB fundamentals</li>
+      <li>Relational versus NoSQL databases</li>
+      <li>Database connectivity</li>
+      <li>Backup and restore concepts</li>
+      <li>Database security and access</li>
+      <li>Performance and monitoring basics</li>
+     </ul>
+     <p><strong>Practical:</strong> Design a cloud database for a small student management application.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">08</span> Azure App Service and Web Hosting</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Introduction to Azure App Service</li>
+      <li>Web Apps and API Apps</li>
+      <li>App Service plans</li>
+      <li>Deploying Python applications</li>
+      <li>Application configuration</li>
+      <li>Environment variables</li>
+      <li>Deployment slots</li>
+      <li>Custom domains and HTTPS</li>
+      <li>Application logs</li>
+      <li>Scaling and availability fundamentals</li>
+     </ul>
+     <p><strong>Practical:</strong> Deploy a simple Python web application to an appropriate App Service plan.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">09</span> Azure Functions and Serverless Computing</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>What is serverless computing?</li>
+      <li>Azure Functions fundamentals</li>
+      <li>Function triggers</li>
+      <li>HTTP triggers</li>
+      <li>Timer triggers</li>
+      <li>Blob triggers</li>
+      <li>Input and output bindings</li>
+      <li>Function application configuration</li>
+      <li>Monitoring function execution</li>
+      <li>Serverless use cases</li>
+     </ul>
+     <p><strong>Practical:</strong> Create a simple HTTP-triggered function that accepts a request and returns a response.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">10</span> Azure Data and Analytics Services</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Introduction to Azure data services</li>
+      <li>Azure Data Factory fundamentals</li>
+      <li>Linked services and datasets</li>
+      <li>Pipelines and activities</li>
+      <li>Copy Data activity</li>
+      <li>Data integration concepts</li>
+      <li>Azure Data Lake Storage Gen2</li>
+      <li>Azure Databricks overview</li>
+      <li>Microsoft Fabric and Azure ecosystem overview</li>
+      <li>Cloud analytics architecture</li>
+     </ul>
+     <p><strong>Practical:</strong> Design a data pipeline that copies source files into a cloud storage destination and prepares them for analytics.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">11</span> Azure Security and Key Management</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Cloud security fundamentals</li>
+      <li>Shared responsibility model</li>
+      <li>Azure Key Vault</li>
+      <li>Secrets and certificate management</li>
+      <li>Managed identities</li>
+      <li>RBAC security principles</li>
+      <li>Storage access controls</li>
+      <li>Network security fundamentals</li>
+      <li>Encryption at rest and in transit</li>
+      <li>Security monitoring and governance</li>
+     </ul>
+     <p><strong>Practical:</strong> Design an application that accesses a secret securely without placing credentials in source code.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">12</span> Azure Monitoring and Cost Management</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Introduction to Azure Monitor</li>
+      <li>Metrics and logs</li>
+      <li>Log Analytics workspace</li>
+      <li>Application Insights overview</li>
+      <li>Alerts and action groups</li>
+      <li>Resource health</li>
+      <li>Cost Management tools</li>
+      <li>Budgets and cost alerts</li>
+      <li>Resource tagging and cost allocation</li>
+      <li>Monitoring best practices</li>
+     </ul>
+     <p><strong>Practical:</strong> Configure a monitoring plan for a test application and review its resource costs.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">13</span> Azure Backup, Availability and Disaster Recovery</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Backup fundamentals</li>
+      <li>Azure Backup overview</li>
+      <li>Recovery Services vault concepts</li>
+      <li>VM backup and restore concepts</li>
+      <li>Business continuity fundamentals</li>
+      <li>Availability sets and availability zones</li>
+      <li>Recovery Point Objective (RPO)</li>
+      <li>Recovery Time Objective (RTO)</li>
+      <li>Azure Site Recovery overview</li>
+      <li>Disaster recovery planning</li>
+     </ul>
+     <p><strong>Practical:</strong> Prepare a backup and recovery plan for a small business application.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">14</span> Infrastructure as Code and Azure Automation</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>What is Infrastructure as Code?</li>
+      <li>Manual versus automated deployment</li>
+      <li>Azure Resource Manager templates</li>
+      <li>Bicep fundamentals</li>
+      <li>Azure CLI commands</li>
+      <li>PowerShell introduction</li>
+      <li>Deployment parameters</li>
+      <li>Reusable infrastructure templates</li>
+      <li>Version control for infrastructure</li>
+      <li>Automation use cases</li>
+     </ul>
+     <p><strong>Practical:</strong> Create a basic Bicep template to deploy a resource group-level cloud resource.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">15</span> Cloud Application Deployment and DevOps</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Cloud application lifecycle</li>
+      <li>Git and GitHub fundamentals</li>
+      <li>Continuous Integration and Continuous Deployment</li>
+      <li>Azure DevOps overview</li>
+      <li>GitHub Actions overview</li>
+      <li>Build and release pipeline concepts</li>
+      <li>Application configuration by environment</li>
+      <li>Deployment verification</li>
+      <li>Rollback strategies</li>
+      <li>Production monitoring</li>
+     </ul>
+     <p><strong>Practical:</strong> Design an automated deployment workflow for a Python application.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">16</span> End-to-End Azure Cloud Project</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Understanding project requirements</li>
+      <li>Cloud architecture design</li>
+      <li>Resource group and network setup</li>
+      <li>Application deployment</li>
+      <li>Database and storage integration</li>
+      <li>Identity and access configuration</li>
+      <li>Secrets management</li>
+      <li>Monitoring and logging</li>
+      <li>Cost and resource review</li>
+      <li>Final project documentation and demonstration</li>
+     </ul>
+     <p><strong>Final practical:</strong> Deploy a secure Python web application using Azure application hosting, a database and cloud storage.</p>
+    </div>
+   </details>
+
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">05 · Practical development</div>
+   <h2>Azure Architecture Example</h2>
+   <p>Understand how cloud services connect to host a business application.</p>
+  </div>
+  <div class="panel">
+   <h3>Example: Student Management Application</h3>
+   <div class="feature-grid">
+    <div class="feature"><div class="number">01</div><h3>Users</h3><p>Students and administrators access the application.</p></div>
+    <div class="feature"><div class="number">02</div><h3>App Service</h3><p>Hosts the Python application and API.</p></div>
+    <div class="feature"><div class="number">03</div><h3>Azure SQL</h3><p>Stores student and course records.</p></div>
+    <div class="feature"><div class="number">04</div><h3>Blob Storage</h3><p>Stores uploaded documents and images.</p></div>
+    <div class="feature"><div class="number">05</div><h3>Entra ID</h3><p>Provides identity and access management.</p></div>
+    <div class="feature"><div class="number">06</div><h3>Azure Monitor</h3><p>Collects logs and monitors application health.</p></div>
+   </div>
+  </div>
+  <div class="codebox">
+   <small>Illustrative Azure architecture</small>
+<pre>
+           USERS
+             |
+             v
+       INTERNET / HTTPS
+             |
+             v
+       AZURE APP SERVICE
+       (Python Application)
+             |
+      +------+------+
+      |             |
+      v             v
+  AZURE SQL     BLOB STORAGE
+  DATABASE      DOCUMENTS
+      |
+      v
+  APPLICATION DATA
+
+   ENTRA ID  --> IDENTITY
+   KEY VAULT --> SECRETS
+   MONITOR   --> OBSERVABILITY
+</pre>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">06 · Practical commands</div>
+   <h2>Azure CLI Examples</h2>
+   <p>Learn how cloud resources can be managed through command-line tools.</p>
+  </div>
+  <div class="panel">
+   <h3>Example 01 — Sign in to Azure</h3>
+   <div class="codebox">
+    <small>Azure CLI</small>
+<pre>az login</pre>
+   </div>
+   <p>Authenticates the user with Azure using the configured sign-in method.</p>
+
+   <h3 style="margin-top:25px">Example 02 — Create a Resource Group</h3>
+   <div class="codebox">
+    <small>Azure CLI</small>
+<pre>az group create \
+  --name KNTechResourceGroup \
+  --location centralindia</pre>
+   </div>
+   <p>Creates a resource group in the specified Azure region. Availability and policy restrictions may affect the location you can use.</p>
+
+   <h3 style="margin-top:25px">Example 03 — List Resource Groups</h3>
+   <div class="codebox">
+    <small>Azure CLI</small>
+<pre>az group list \
+  --output table</pre>
+   </div>
+   <p>Displays resource groups accessible to the signed-in account.</p>
+
+   <h3 style="margin-top:25px">Example 04 — View Subscription</h3>
+   <div class="codebox">
+    <small>Azure CLI</small>
+<pre>az account show \
+  --output table</pre>
+   </div>
+   <p>Displays information about the active Azure subscription.</p>
+   <p class="muted" style="margin-top:15px;font-size:12px">Cloud services may create charges. Check pricing, quotas, permissions and free-service eligibility before deployment. Delete test resources when they are no longer required.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">07 · Hands-on projects</div>
+   <h2>Six Real-World Azure Projects</h2>
+   <p>Build practical projects that demonstrate cloud computing skills.</p>
+  </div>
+  <div class="project-grid">
+   <div class="project"><div class="project-no">PROJECT 01</div><h3>Azure Virtual Machine Lab</h3><p>Create a VM, configure secure access and understand cloud compute resources.</p><small>Azure VM · Networking</small></div>
+   <div class="project"><div class="project-no">PROJECT 02</div><h3>Cloud File Storage System</h3><p>Build a file upload and download workflow using Azure Blob Storage.</p><small>Python · Blob Storage</small></div>
+   <div class="project"><div class="project-no">PROJECT 03</div><h3>Azure SQL Student Database</h3><p>Design a cloud database and connect a Python application to it.</p><small>Azure SQL · Python</small></div>
+   <div class="project"><div class="project-no">PROJECT 04</div><h3>Python Web Application Hosting</h3><p>Deploy a Python web application and configure its environment.</p><small>App Service · Python</small></div>
+   <div class="project"><div class="project-no">PROJECT 05</div><h3>Serverless File Processor</h3><p>Design an event-driven function that processes newly uploaded files.</p><small>Azure Functions · Storage</small></div>
+   <div class="project"><div class="project-no">PROJECT 06</div><h3>Complete Cloud Application</h3><p>Deploy a secure business application with database, storage and monitoring.</p><small>Azure · Security · Deployment</small></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">08 · Learning outcomes</div>
+   <h2>What Will You Be Able to Do?</h2>
+   <p>After completing the course, learners should be able to:</p>
+  </div>
+  <div class="check-list">
+   <div class="check">Explain cloud computing and service models.</div>
+   <div class="check">Navigate the Azure portal.</div>
+   <div class="check">Understand Azure subscriptions and resources.</div>
+   <div class="check">Create and manage virtual machines.</div>
+   <div class="check">Work with Azure storage services.</div>
+   <div class="check">Understand virtual networks and subnets.</div>
+   <div class="check">Explain identity and access management.</div>
+   <div class="check">Understand cloud database services.</div>
+   <div class="check">Deploy a Python web application.</div>
+   <div class="check">Understand serverless computing.</div>
+   <div class="check">Configure basic monitoring and cost controls.</div>
+   <div class="check">Design a practical cloud application.</div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">09 · Career direction</div>
+   <h2>Career Opportunities</h2>
+   <p>Potential career paths after building the necessary practical experience.</p>
+  </div>
+  <div class="panel" style="overflow-x:auto">
+   <table>
+    <thead><tr><th>Job Role</th><th>Typical Responsibilities</th><th>Important Skills</th></tr></thead>
+    <tbody>
+     <tr><td>Azure Cloud Engineer</td><td>Build and manage Azure infrastructure.</td><td>Azure, networking, compute</td></tr>
+     <tr><td>Cloud Administrator</td><td>Manage subscriptions, resources and access.</td><td>Azure portal, RBAC, monitoring</td></tr>
+     <tr><td>Azure Developer</td><td>Build and deploy cloud-based applications.</td><td>Python, APIs, App Service</td></tr>
+     <tr><td>Cloud Support Engineer</td><td>Troubleshoot cloud services and incidents.</td><td>Networking, Azure services</td></tr>
+     <tr><td>Cloud Data Engineer</td><td>Build cloud-based data pipelines.</td><td>SQL, Python, Azure data services</td></tr>
+     <tr><td>DevOps Engineer</td><td>Automate deployment and infrastructure workflows.</td><td>Git, CI/CD, Azure DevOps</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="muted" style="font-size:12px;margin-top:13px">Career outcomes depend on practical experience, technical skills, certifications and employer requirements. Completing this course does not guarantee employment.</p>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">10 · Interview preparation</div>
+   <h2>25 Important Azure Interview Questions</h2>
+   <p>Practise explaining cloud and Azure concepts with practical examples.</p>
+  </div>
+  <div class="qa-list">
+   <details><summary>1. What is cloud computing?</summary><p>Cloud computing is the delivery of computing resources such as servers, storage, databases and networking over the internet.</p></details>
+   <details><summary>2. What is Microsoft Azure?</summary><p>Microsoft Azure is a cloud computing platform that provides services for infrastructure, application development, data storage, networking and more.</p></details>
+   <details><summary>3. What are IaaS, PaaS and SaaS?</summary><p>IaaS provides infrastructure resources, PaaS provides managed application platforms, and SaaS provides ready-to-use software applications.</p></details>
+   <details><summary>4. What is a region in Azure?</summary><p>A region is a geographical area containing one or more Azure datacentres connected through a network.</p></details>
+   <details><summary>5. What is an availability zone?</summary><p>An availability zone is a physically separate location within a supported Azure region, designed to improve workload resilience.</p></details>
+   <details><summary>6. What is an Azure resource group?</summary><p>A resource group is a logical container used to organise and manage related Azure resources.</p></details>
+   <details><summary>7. What is an Azure subscription?</summary><p>An Azure subscription is a logical management and billing boundary for Azure resources.</p></details>
+   <details><summary>8. What is an Azure Virtual Machine?</summary><p>An Azure VM is a cloud-based virtual server that can run supported operating systems and applications.</p></details>
+   <details><summary>9. What is Azure Blob Storage?</summary><p>Blob Storage is an object storage service designed to store large amounts of unstructured data.</p></details>
+   <details><summary>10. What is an Azure Storage Account?</summary><p>A storage account provides a namespace and management boundary for supported Azure Storage services and data objects.</p></details>
+   <details><summary>11. What is an Azure Virtual Network?</summary><p>A VNet is a logically isolated network in Azure that allows resources to communicate securely.</p></details>
+   <details><summary>12. What is a Network Security Group?</summary><p>An NSG contains security rules that allow or deny network traffic to associated network interfaces or subnets.</p></details>
+   <details><summary>13. What is Microsoft Entra ID?</summary><p>Microsoft Entra ID is Microsoft's cloud identity and access management service.</p></details>
+   <details><summary>14. What is RBAC?</summary><p>Role-Based Access Control assigns permissions to users, groups or other identities at defined scopes.</p></details>
+   <details><summary>15. What is Azure SQL Database?</summary><p>Azure SQL Database is a managed relational database service based on Microsoft SQL Server technology.</p></details>
+   <details><summary>16. What is Azure App Service?</summary><p>App Service is a managed platform for hosting web applications, APIs and supported application workloads.</p></details>
+   <details><summary>17. What are Azure Functions?</summary><p>Azure Functions is a serverless compute service that executes code in response to events or triggers.</p></details>
+   <details><summary>18. What is Azure Key Vault?</summary><p>Key Vault helps securely store and manage secrets, cryptographic keys and certificates.</p></details>
+   <details><summary>19. What is Azure Monitor?</summary><p>Azure Monitor collects and analyses monitoring data from Azure resources and supported applications.</p></details>
+   <details><summary>20. What is Azure Data Factory?</summary><p>Azure Data Factory is a managed cloud data integration service used to create and orchestrate data movement and transformation workflows.</p></details>
+   <details><summary>21. What is Infrastructure as Code?</summary><p>Infrastructure as Code manages infrastructure using machine-readable configuration files instead of relying only on manual configuration.</p></details>
+   <details><summary>22. What is Azure Resource Manager?</summary><p>Azure Resource Manager is the management layer used to deploy, manage and organise Azure resources.</p></details>
+   <details><summary>23. What is the shared responsibility model?</summary><p>It explains how security and operational responsibilities are divided between the cloud provider and the customer depending on the service model.</p></details>
+   <details><summary>24. How can you control Azure costs?</summary><p>Use cost estimates, budgets, alerts, resource tagging, right-sized services and remove unused resources.</p></details>
+   <details><summary>25. What is the difference between Azure Backup and disaster recovery?</summary><p>Backup provides recoverable copies of data or systems. Disaster recovery focuses on restoring service operations after a major disruption. They complement each other.</p></details>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">11 · Business problem solving</div>
+   <h2>Three Practical Case Studies</h2>
+   <p>Understand how Azure services can support common business requirements.</p>
+  </div>
+  <div class="case">
+   <h3>Case Study 01 — Small Business Website Hosting</h3>
+   <p><strong>Problem:</strong> A business wants to host its website without managing a physical server.</p>
+   <p><strong>Solution:</strong> Deploy the application using an appropriate Azure hosting service, configure a domain and HTTPS, and monitor application health.</p>
+   <p><strong>Expected result:</strong> A managed hosting environment with monitoring and a clear deployment process.</p>
+  </div>
+  <div class="case">
+   <h3>Case Study 02 — Secure Company File Storage</h3>
+   <p><strong>Problem:</strong> A company needs centralised storage for documents with controlled access.</p>
+   <p><strong>Solution:</strong> Use Azure Blob Storage with identity-based access, suitable permissions and appropriate retention policies.</p>
+   <p><strong>Expected result:</strong> Centralised cloud storage with controlled access and lifecycle management.</p>
+  </div>
+  <div class="case">
+   <h3>Case Study 03 — Student Management Application</h3>
+   <p><strong>Problem:</strong> An educational organisation needs an online system for student records.</p>
+   <p><strong>Solution:</strong> Host a web application, connect it to a managed database and use cloud monitoring and identity controls.</p>
+   <p><strong>Expected result:</strong> A cloud-hosted application architecture with separate application, data and security components.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">12 · Final assessment</div>
+   <h2>Capstone Project: Cloud-Based Student Management System</h2>
+   <p>Bring together Azure infrastructure, hosting, databases, storage and security.</p>
+  </div>
+  <div class="panel">
+   <h3>Project Objective</h3>
+   <p>Design and deploy a student management application on Azure. The system should support student records, course information, document uploads and authorised access.</p>
+   <br>
+   <h3>Required Features</h3>
+   <ul>
+    <li>Python-based web application.</li>
+    <li>Azure application hosting.</li>
+    <li>Cloud relational database.</li>
+    <li>Cloud file storage.</li>
+    <li>Secure configuration and secret management.</li>
+    <li>Role-based access concepts.</li>
+    <li>Application logging and monitoring.</li>
+    <li>Backup and recovery plan.</li>
+    <li>Cost review and resource cleanup.</li>
+    <li>Deployment and project documentation.</li>
+   </ul>
+   <br>
+   <h3>Suggested Architecture</h3>
+   <div class="codebox">
+    <small>Azure capstone architecture</small>
+<pre>
+              USERS
+                |
+                v
+           HTTPS DOMAIN
+                |
+                v
+         AZURE APP SERVICE
+          (Python Backend)
+                |
+       +--------+--------+
+       |                 |
+       v                 v
+    AZURE SQL        AZURE BLOB
+    DATABASE          STORAGE
+       |
+       v
+   STUDENT RECORDS
+
+   ENTRA ID  --> ACCESS CONTROL
+   KEY VAULT --> APPLICATION SECRETS
+   MONITOR   --> LOGS & ALERTS
+</pre>
+   </div>
+   <h3>Final Submission Requirements</h3>
+   <ul>
+    <li>Cloud architecture diagram.</li>
+    <li>Working application demonstration.</li>
+    <li>Database and storage configuration.</li>
+    <li>Security and access explanation.</li>
+    <li>Monitoring and cost review.</li>
+    <li>Project report and deployment instructions.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="cta">
+   <div class="eyebrow">Build your cloud computing skills</div>
+   <h2>Learn to Build and Deploy on Microsoft Azure</h2>
+   <p>Understand cloud infrastructure, application hosting, networking, storage, databases and security through practical learning.</p>
+   <a href="contact.html" class="btn btn-primary">Start Learning with KN Tech →</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <a class="logo" href="index.html">KN <span>TECH</span></a>
+    <p style="margin-top:13px">Practical IT training and career development. Learn technology through concepts, hands-on exercises and real-world projects.</p>
+    <p style="color:var(--gold);margin-top:14px;font-weight:800;letter-spacing:2px">LEARN. BUILD. SHARE.</p>
+   </div>
+   <div>
+    <h3>Quick Links</h3>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="course.html">All Courses</a>
+    <a href="services.html">Services</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+   </div>
+   <div>
+    <h3>Related Courses</h3>
+    <a href="python-programming.html">Python Programming</a>
+    <a href="data-engineering.html">Data Engineering</a>
+    <a href="pyspark.html">PySpark & Big Data</a>
+    <a href="python-backend-development.html">Python Backend Development</a>
+    <a href="ai-application-development.html">AI Application Development</a>
+   </div>
+   <div>
+    <h3>Learning Areas</h3>
+    <a href="course.html">Programming</a>
+    <a href="course.html">Data Analytics</a>
+    <a href="course.html">Cloud Technologies</a>
+    <a href="course.html">Artificial Intelligence</a>
+    <a href="course.html">Cybersecurity</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+   <span>Designed for learning, innovation and career development.</span>
+  </div>
+ </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+ navLinks.classList.toggle("show");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.classList.remove("show");
+ });
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const topBtn=document.getElementById("topBtn");
+
+window.addEventListener("scroll",()=>{
+ topBtn.style.display=window.scrollY>450?"block":"none";
+});
+
+topBtn.addEventListener("click",()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>

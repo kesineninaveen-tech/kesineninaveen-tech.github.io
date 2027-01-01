@@ -1,0 +1,1144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn AI Application Development with Python, LLM APIs, RAG, FastAPI, databases and deployment. Practical AI development course by KN Tech.">
+<title>AI Application Development | KN Tech</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#06172e;
+ --navy2:#0a2341;
+ --navy3:#102b4b;
+ --gold:#dcb765;
+ --gold2:#f2d58f;
+ --white:#f7f8fb;
+ --muted:#bac7d8;
+ --line:rgba(220,183,101,.25);
+ --cyan:#5dc9e8;
+ --card:rgba(255,255,255,.045);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:'DM Sans',sans-serif;
+ background:var(--navy);
+ color:var(--white);
+ line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+section{padding:76px 0}
+.section-heading{margin-bottom:30px}
+.eyebrow{
+ color:var(--gold);
+ text-transform:uppercase;
+ letter-spacing:2px;
+ font-size:12px;
+ font-weight:800;
+}
+h1,h2,h3{line-height:1.2}
+h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(29px,4vw,42px);
+ margin:10px 0;
+}
+.section-heading p,.muted{color:var(--muted)}
+header{
+ position:sticky;top:0;z-index:100;
+ background:rgba(6,23,46,.94);
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--line);
+}
+.nav{
+ min-height:76px;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.logo{font-size:23px;font-weight:800;color:var(--gold)}
+.logo span{color:white}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:13px;color:var(--muted);font-weight:600}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{
+ display:none;background:none;border:1px solid var(--line);
+ color:white;padding:8px 12px;border-radius:8px;cursor:pointer;
+}
+.hero{
+ padding:76px 0 70px;
+ background:
+ radial-gradient(circle at 85% 15%,rgba(93,201,232,.12),transparent 27%),
+ radial-gradient(circle at 10% 85%,rgba(220,183,101,.12),transparent 30%),
+ linear-gradient(135deg,var(--navy),var(--navy2));
+ border-bottom:1px solid var(--line);
+}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:24px}
+.breadcrumb a{color:var(--gold)}
+.hero-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:45px;align-items:center}
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(38px,6vw,65px);
+ max-width:760px;margin:13px 0 20px;
+}
+.hero h1 span{color:var(--gold)}
+.hero-copy{max-width:700px;color:var(--muted);font-size:16px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:12px 20px;border-radius:8px;font-weight:800;font-size:13px;
+ transition:.25s;cursor:pointer;
+}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:rgba(220,183,101,.1)}
+.hero-panel{
+ background:rgba(255,255,255,.055);
+ border:1px solid var(--line);
+ border-radius:18px;padding:26px;
+}
+.hero-panel h3{font-size:18px;margin-bottom:15px}
+.hero-stat{
+ display:flex;justify-content:space-between;gap:15px;
+ padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);
+ font-size:13px;
+}
+.hero-stat:last-child{border:0}
+.hero-stat span{color:var(--muted)}
+.hero-stat strong{color:var(--gold);text-align:right}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.tag{
+ border:1px solid var(--line);border-radius:30px;
+ padding:6px 12px;font-size:11px;color:var(--gold2);
+ background:rgba(220,183,101,.06);
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:15px;padding:25px;
+}
+.panel h3{color:var(--gold2);margin-bottom:12px;font-size:18px}
+.panel p,.panel li{color:var(--muted);font-size:14px}
+.panel ul{padding-left:20px}
+.panel li{margin:7px 0}
+.feature-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+}
+.feature{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:20px;
+}
+.feature .number{color:var(--gold);font-size:25px;font-weight:800}
+.feature h3{font-size:16px;margin:8px 0}
+.feature p{color:var(--muted);font-size:13px}
+.module-list{display:grid;gap:12px}
+details.module{
+ border:1px solid var(--line);border-radius:12px;
+ background:var(--card);overflow:hidden;
+}
+details.module summary{
+ cursor:pointer;list-style:none;
+ padding:18px 20px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;font-weight:700;
+}
+details.module summary::-webkit-details-marker{display:none}
+.module-title{display:flex;align-items:center;gap:13px}
+.module-no{
+ color:var(--gold);font-size:12px;font-weight:800;
+ min-width:34px;
+}
+.module-content{padding:0 22px 20px 66px;color:var(--muted);font-size:14px}
+.module-content ul{padding-left:18px;margin-top:8px}
+.module-content li{margin:6px 0}
+.module-content strong{color:var(--gold2)}
+.plus{color:var(--gold);font-size:21px}
+details[open] .plus{transform:rotate(45deg)}
+.codebox{
+ background:#031020;border:1px solid rgba(93,201,232,.25);
+ border-radius:12px;padding:18px;margin:15px 0;overflow-x:auto;
+}
+.codebox small{display:block;color:var(--cyan);margin-bottom:9px}
+pre{font-family:Consolas,monospace;color:#d8e8f7;font-size:12px;white-space:pre}
+.project-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.project{
+ background:var(--card);border:1px solid var(--line);
+ padding:21px;border-radius:13px;
+}
+.project .project-no{color:var(--gold);font-size:12px;font-weight:800}
+.project h3{font-size:16px;margin:8px 0}
+.project p{color:var(--muted);font-size:13px}
+.project small{display:block;color:var(--cyan);margin-top:12px}
+.check-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{
+ padding:13px 15px;background:var(--card);
+ border:1px solid var(--line);border-radius:9px;
+ color:var(--muted);font-size:13px;
+}
+.check:before{content:"✓";color:var(--gold);font-weight:900;margin-right:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:14px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--gold);background:rgba(220,183,101,.06)}
+td{color:var(--muted)}
+.qa-list{display:grid;gap:10px}
+.qa-list details{
+ border:1px solid var(--line);border-radius:10px;
+ background:var(--card);padding:15px 18px;
+}
+.qa-list summary{cursor:pointer;font-weight:700;font-size:14px}
+.qa-list p{color:var(--muted);font-size:13px;margin-top:10px}
+.case{
+ border-left:3px solid var(--gold);
+ background:var(--card);padding:20px 23px;
+ border-radius:0 12px 12px 0;margin-bottom:15px;
+}
+.case h3{color:var(--gold2);font-size:17px;margin-bottom:8px}
+.case p{color:var(--muted);font-size:13px}
+.cta{
+ text-align:center;
+ background:linear-gradient(135deg,#102b4b,#071a33);
+ border:1px solid var(--line);border-radius:18px;
+ padding:45px 25px;
+}
+.cta h2{max-width:700px;margin:10px auto}
+.cta p{color:var(--muted);max-width:650px;margin:0 auto 22px}
+footer{
+ background:#031020;border-top:1px solid var(--line);
+ padding:48px 0 20px;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h3{color:var(--gold);font-size:15px;margin-bottom:13px}
+footer p,footer a{color:var(--muted);font-size:12px}
+footer a{display:block;margin:7px 0}
+footer a:hover{color:var(--gold)}
+.footer-bottom{
+ border-top:1px solid var(--line);margin-top:30px;
+ padding-top:17px;display:flex;justify-content:space-between;
+ gap:15px;color:var(--muted);font-size:11px;
+}
+.top-btn{
+ position:fixed;right:20px;bottom:20px;
+ width:42px;height:42px;border:0;border-radius:50%;
+ background:var(--gold);color:var(--navy);
+ font-size:19px;font-weight:900;cursor:pointer;
+ display:none;z-index:50;
+}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr}
+ .feature-grid,.project-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;position:absolute;top:76px;left:0;right:0;
+  background:var(--navy2);padding:20px;
+  flex-direction:column;align-items:flex-start;
+  border-bottom:1px solid var(--line);
+ }
+ .nav-links.show{display:flex}
+ .grid-2,.feature-grid,.project-grid,.check-list{grid-template-columns:1fr}
+ section{padding:55px 0}
+ .hero{padding:55px 0}
+ .hero h1{font-size:42px}
+ .module-content{padding-left:22px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .footer-bottom{flex-direction:column}
+}
+@media(max-width:420px){
+ .footer-grid{grid-template-columns:1fr}
+ .hero h1{font-size:35px}
+ .hero-panel{padding:19px}
+ .btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a class="logo" href="index.html">KN <span>TECH</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="about.html">About Me</a>
+   <a href="course.html" class="active">Course</a>
+   <a href="services.html">Services</a>
+   <a href="blogs.html">Blogs</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="container">
+  <div class="breadcrumb">
+   <a href="index.html">Home</a> /
+   <a href="course.html">Courses</a> /
+   AI Application Development
+  </div>
+
+  <div class="hero-grid">
+   <div>
+    <div class="eyebrow">Course 13 · Practical AI Engineering</div>
+    <h1>AI Application <span>Development</span></h1>
+    <p class="hero-copy">
+     Learn how to build real-world AI-powered applications using Python,
+     Large Language Models, APIs, databases, Retrieval-Augmented Generation,
+     intelligent workflows and modern deployment techniques.
+     Move beyond simply using AI tools and learn to develop applications
+     that solve practical business problems.
+    </p>
+
+    <div class="hero-actions">
+     <a href="contact.html" class="btn btn-primary">Enquire About This Course →</a>
+     <a href="course.html" class="btn btn-outline">← Back to All Courses</a>
+    </div>
+
+    <div class="tags">
+     <span class="tag">Python</span>
+     <span class="tag">LLM APIs</span>
+     <span class="tag">FastAPI</span>
+     <span class="tag">RAG</span>
+     <span class="tag">Vector Databases</span>
+     <span class="tag">AI Agents</span>
+     <span class="tag">Deployment</span>
+    </div>
+   </div>
+
+   <div class="hero-panel">
+    <h3>Course Overview</h3>
+    <div class="hero-stat"><span>Course Level</span><strong>Intermediate</strong></div>
+    <div class="hero-stat"><span>Learning Modules</span><strong>16 Modules</strong></div>
+    <div class="hero-stat"><span>Learning Approach</span><strong>Practical</strong></div>
+    <div class="hero-stat"><span>Primary Language</span><strong>Python</strong></div>
+    <div class="hero-stat"><span>Final Outcome</span><strong>AI Applications</strong></div>
+    <div class="hero-stat"><span>Learning Mode</span><strong>Project-Based</strong></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">01 · Understand the course</div>
+   <h2>What Is AI Application Development?</h2>
+   <p>Understand the difference between using an AI tool and building an AI-powered software application.</p>
+  </div>
+
+  <div class="grid-2">
+   <div class="panel">
+    <h3>Simple Definition</h3>
+    <p>
+     AI Application Development is the process of designing, building,
+     testing and deploying software applications that use artificial
+     intelligence to perform tasks such as answering questions,
+     analysing documents, generating content, understanding data
+     and assisting users.
+    </p>
+    <br>
+    <p>
+     Example: Instead of manually reading hundreds of PDF documents,
+     a user uploads a document and asks questions. The AI application
+     retrieves relevant information and generates an answer.
+    </p>
+   </div>
+   <div class="panel">
+    <h3>What Will You Build?</h3>
+    <ul>
+     <li>AI-powered chatbots</li>
+     <li>PDF question-answering applications</li>
+     <li>AI data analysis assistants</li>
+     <li>Intelligent customer support systems</li>
+     <li>AI applications connected to databases</li>
+     <li>Business knowledge assistants</li>
+     <li>Applications using AI agents and tools</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">02 · Technology stack</div>
+   <h2>Technologies You Will Learn</h2>
+   <p>Understand the role of each technology in a complete AI application.</p>
+  </div>
+
+  <div class="feature-grid">
+   <div class="feature"><div class="number">01</div><h3>Python</h3><p>Core programming language for application logic, data processing and AI integration.</p></div>
+   <div class="feature"><div class="number">02</div><h3>LLM APIs</h3><p>Connect applications to language models through provider APIs.</p></div>
+   <div class="feature"><div class="number">03</div><h3>FastAPI / Flask</h3><p>Create backend services and API endpoints for AI applications.</p></div>
+   <div class="feature"><div class="number">04</div><h3>Streamlit</h3><p>Build interactive interfaces and AI application prototypes.</p></div>
+   <div class="feature"><div class="number">05</div><h3>Vector Databases</h3><p>Store and retrieve vector representations for semantic search.</p></div>
+   <div class="feature"><div class="number">06</div><h3>SQL Databases</h3><p>Store users, conversations, application records and business data.</p></div>
+   <div class="feature"><div class="number">07</div><h3>RAG</h3><p>Connect language models with external knowledge and documents.</p></div>
+   <div class="feature"><div class="number">08</div><h3>AI Agents</h3><p>Build workflows where models can select and use approved tools.</p></div>
+   <div class="feature"><div class="number">09</div><h3>Deployment</h3><p>Prepare applications for hosting, monitoring and production usage.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">03 · Learning roadmap</div>
+   <h2>Complete 16-Module Syllabus</h2>
+   <p>Expand every module to explore the topics, concepts and practical activities.</p>
+  </div>
+
+  <div class="module-list">
+
+   <details class="module" open>
+    <summary><span class="module-title"><span class="module-no">01</span> Introduction to AI Application Architecture</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <p><strong>Goal:</strong> Understand how a complete AI application works.</p>
+     <ul>
+      <li>What is an AI application?</li>
+      <li>Difference between AI tools, AI models and AI applications</li>
+      <li>Traditional software versus AI-powered software</li>
+      <li>Understanding frontend, backend and database layers</li>
+      <li>Role of an LLM in an application</li>
+      <li>AI application lifecycle: idea, design, development, testing and deployment</li>
+      <li>Client-server architecture and request-response flow</li>
+      <li>Understanding synchronous and asynchronous operations</li>
+     </ul>
+     <p><strong>Practical:</strong> Draw the architecture of an AI chatbot and explain how a user's question reaches the AI model.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">02</span> Python Development Foundations</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <p><strong>Goal:</strong> Prepare Python for professional AI application development.</p>
+     <ul>
+      <li>Python functions, classes and modules</li>
+      <li>Object-oriented programming fundamentals</li>
+      <li>Exception handling and logging</li>
+      <li>Working with JSON and dictionaries</li>
+      <li>File handling and data processing</li>
+      <li>Virtual environments and package management</li>
+      <li>Requirements.txt and dependency management</li>
+      <li>Environment variables and configuration files</li>
+      <li>Project structure and reusable components</li>
+     </ul>
+     <p><strong>Practical:</strong> Create a reusable Python project with configuration, services and utility modules.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">03</span> LLM Providers and Model Selection</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>What is a Large Language Model?</li>
+      <li>Hosted models and locally running models</li>
+      <li>Understanding model capabilities and limitations</li>
+      <li>Model context windows and token limits</li>
+      <li>Input and output token usage</li>
+      <li>Latency, quality and cost considerations</li>
+      <li>Choosing models for different business use cases</li>
+      <li>Provider SDKs and API documentation</li>
+     </ul>
+     <p><strong>Practical:</strong> Compare different model options for a chatbot, document assistant and data-analysis application.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">04</span> AI API Integration with Python</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Understanding REST APIs</li>
+      <li>HTTP methods and status codes</li>
+      <li>API keys and authentication</li>
+      <li>Request headers and JSON payloads</li>
+      <li>Connecting Python to an AI provider</li>
+      <li>Sending prompts and receiving model responses</li>
+      <li>Handling API errors and timeouts</li>
+      <li>Retries, rate limits and usage management</li>
+      <li>Secure configuration using environment variables</li>
+     </ul>
+     <p><strong>Example: Basic Python API integration</strong></p>
+     <div class="codebox">
+      <small>Python · Illustrative provider SDK pattern</small>
+<pre>import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["OPENAI_API_KEY"]
+)
+
+response = client.responses.create(
+    model=os.environ["OPENAI_MODEL"],
+    input="Explain AI application development simply."
+)
+
+print(response.output_text)</pre>
+     </div>
+     <p>Install the SDK using <strong>pip install openai</strong>. Configure the API key and model in your environment. Check the provider's current documentation for supported models and API features.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">05</span> Conversation Management and Chat Interfaces</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Designing chatbot conversation flow</li>
+      <li>System instructions and user messages</li>
+      <li>Maintaining conversation history</li>
+      <li>Multi-turn conversations</li>
+      <li>Session IDs and user-specific conversations</li>
+      <li>Conversation summarisation</li>
+      <li>Context management and token limits</li>
+      <li>Chat UI design principles</li>
+      <li>Streaming responses and loading states</li>
+     </ul>
+     <p><strong>Practical:</strong> Create a chatbot that remembers earlier messages within a conversation session.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">06</span> Prompt Templates and Structured AI Output</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Reusable prompt templates</li>
+      <li>System, developer and user instruction roles</li>
+      <li>Dynamic prompt variables</li>
+      <li>Prompt version management</li>
+      <li>JSON output generation</li>
+      <li>Structured output schemas</li>
+      <li>Validating AI-generated responses</li>
+      <li>Handling missing or invalid fields</li>
+      <li>Separating application instructions from user data</li>
+     </ul>
+     <p><strong>Practical:</strong> Generate a structured JSON response containing a candidate's skills, experience summary and suggested job roles.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">07</span> Backend Development with FastAPI and Flask</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Introduction to backend development</li>
+      <li>Flask application structure</li>
+      <li>FastAPI application structure</li>
+      <li>GET, POST, PUT and DELETE endpoints</li>
+      <li>Request body and response models</li>
+      <li>Input validation using Pydantic</li>
+      <li>Async and await fundamentals</li>
+      <li>Connecting backend routes to AI services</li>
+      <li>API documentation and testing</li>
+      <li>Middleware and error handling</li>
+     </ul>
+     <p><strong>Example: FastAPI endpoint</strong></p>
+     <div class="codebox">
+      <small>Python · FastAPI</small>
+<pre>from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Question(BaseModel):
+    message: str
+
+@app.post("/ask")
+async def ask_ai(question: Question):
+    return {
+        "question": question.message,
+        "status": "received"
+    }</pre>
+     </div>
+     <p><strong>Practical:</strong> Create an API endpoint that accepts a question and passes it to an AI service layer.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">08</span> Frontend Development for AI Applications</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Understanding frontend and backend communication</li>
+      <li>Streamlit application fundamentals</li>
+      <li>Building chat interfaces</li>
+      <li>Forms, buttons and file upload components</li>
+      <li>Displaying tables, charts and generated responses</li>
+      <li>Connecting HTML, CSS and JavaScript to backend APIs</li>
+      <li>Loading indicators and error messages</li>
+      <li>Responsive interface design</li>
+      <li>Basic accessibility and usability</li>
+     </ul>
+     <p><strong>Practical:</strong> Build an AI assistant interface with a question box, response panel and conversation history.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">09</span> Document and Data Processing</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>File upload and validation</li>
+      <li>Working with PDF documents</li>
+      <li>Extracting text from documents</li>
+      <li>CSV and Excel processing with pandas</li>
+      <li>Text cleaning and preprocessing</li>
+      <li>Document splitting and chunking</li>
+      <li>Metadata extraction</li>
+      <li>Handling large files and file-size limits</li>
+      <li>Temporary file management</li>
+     </ul>
+     <p><strong>Practical:</strong> Upload a PDF or CSV file, extract its contents and prepare the information for AI processing.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">10</span> Embeddings and Vector Databases</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>What are embeddings?</li>
+      <li>Text-to-vector conversion</li>
+      <li>Semantic similarity</li>
+      <li>Cosine similarity fundamentals</li>
+      <li>Vector indexing and retrieval</li>
+      <li>Vector database concepts</li>
+      <li>Metadata filtering</li>
+      <li>Chunk size and overlap</li>
+      <li>Similarity search and retrieval quality</li>
+     </ul>
+     <p><strong>Practical:</strong> Convert document text into embeddings and retrieve relevant text for a user's question.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">11</span> Retrieval-Augmented Generation (RAG)</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <p><strong>Understand the complete RAG pipeline:</strong></p>
+     <ul>
+      <li>What is Retrieval-Augmented Generation?</li>
+      <li>Why use RAG instead of relying only on model knowledge?</li>
+      <li>Document ingestion pipelines</li>
+      <li>Text splitting and embedding generation</li>
+      <li>Vector storage and retrieval</li>
+      <li>Top-K similarity search</li>
+      <li>Context construction</li>
+      <li>Grounded response generation</li>
+      <li>Source references and citations</li>
+      <li>Retrieval evaluation and hallucination reduction</li>
+     </ul>
+     <p><strong>Practical:</strong> Develop a PDF chatbot that answers questions using the uploaded document and displays supporting source passages.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">12</span> Tool Calling and AI Agent Workflows</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>What is an AI agent?</li>
+      <li>Difference between chatbot and agent</li>
+      <li>Tool and function calling</li>
+      <li>Defining tool schemas</li>
+      <li>Executing approved application functions</li>
+      <li>Agent planning and task execution</li>
+      <li>Multi-step workflows</li>
+      <li>Tool result handling</li>
+      <li>Human approval and permission controls</li>
+      <li>Agent failure handling and execution limits</li>
+     </ul>
+     <p><strong>Practical:</strong> Build an assistant that can call an approved calculator or database lookup function.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">13</span> Database Integration and User Management</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>SQL database fundamentals for AI applications</li>
+      <li>SQLite and MySQL integration</li>
+      <li>SQLAlchemy ORM fundamentals</li>
+      <li>Designing users and conversations tables</li>
+      <li>Saving chat history</li>
+      <li>Document metadata storage</li>
+      <li>User registration and login concepts</li>
+      <li>Session management</li>
+      <li>Database transactions and error handling</li>
+      <li>Database backups and migrations</li>
+     </ul>
+     <p><strong>Practical:</strong> Store user accounts, conversation history and uploaded document information in a relational database.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">14</span> AI Application Security and Privacy</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>API key protection</li>
+      <li>Authentication and authorisation</li>
+      <li>Input validation and sanitisation</li>
+      <li>Prompt injection risks</li>
+      <li>Untrusted document and user input handling</li>
+      <li>Rate limiting and abuse prevention</li>
+      <li>Secure file upload handling</li>
+      <li>Personal and confidential data protection</li>
+      <li>Logging without exposing secrets</li>
+      <li>Access control for AI tools</li>
+     </ul>
+     <p><strong>Practical:</strong> Secure an AI application so that users cannot access another user's private documents or conversation history.</p>
+     <p><strong>Important:</strong> Never expose private API keys in browser-side JavaScript or public repositories.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">15</span> Testing, Evaluation and Performance</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Unit testing and integration testing</li>
+      <li>Testing backend API endpoints</li>
+      <li>Mocking external AI services</li>
+      <li>Evaluating answer relevance and correctness</li>
+      <li>Testing RAG retrieval quality</li>
+      <li>Handling hallucinations and unsupported answers</li>
+      <li>Latency and token usage monitoring</li>
+      <li>Cost estimation and usage limits</li>
+      <li>Structured application logging</li>
+      <li>Production error monitoring</li>
+     </ul>
+     <p><strong>Practical:</strong> Prepare a test dataset of questions and evaluate the AI application's response quality.</p>
+    </div>
+   </details>
+
+   <details class="module">
+    <summary><span class="module-title"><span class="module-no">16</span> Deployment and End-to-End AI Project</span><span class="plus">+</span></summary>
+    <div class="module-content">
+     <ul>
+      <li>Development versus production environments</li>
+      <li>Environment variable configuration</li>
+      <li>Git and version control</li>
+      <li>Application deployment fundamentals</li>
+      <li>Docker introduction</li>
+      <li>Backend and frontend deployment</li>
+      <li>Database deployment and configuration</li>
+      <li>HTTPS and domain configuration</li>
+      <li>Production monitoring and maintenance</li>
+      <li>Final project documentation and demonstration</li>
+     </ul>
+     <p><strong>Final practical:</strong> Build and deploy a complete AI knowledge assistant with login, document upload, semantic search, AI responses and conversation history.</p>
+    </div>
+   </details>
+
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">04 · Practical development</div>
+   <h2>Understand the AI Application Flow</h2>
+   <p>Learn how different components work together to answer a user's question.</p>
+  </div>
+
+  <div class="panel">
+   <h3>Example: AI Document Assistant</h3>
+   <div class="feature-grid">
+    <div class="feature"><div class="number">01</div><h3>User Interface</h3><p>User uploads a PDF and enters a question.</p></div>
+    <div class="feature"><div class="number">02</div><h3>Backend API</h3><p>Backend validates the request and file.</p></div>
+    <div class="feature"><div class="number">03</div><h3>Document Processor</h3><p>Extracts text and splits it into chunks.</p></div>
+    <div class="feature"><div class="number">04</div><h3>Vector Search</h3><p>Retrieves relevant document sections.</p></div>
+    <div class="feature"><div class="number">05</div><h3>AI Model</h3><p>Uses retrieved context to generate an answer.</p></div>
+    <div class="feature"><div class="number">06</div><h3>Final Response</h3><p>Displays the answer with supporting references.</p></div>
+   </div>
+  </div>
+
+  <div class="codebox">
+   <small>Illustrative application architecture</small>
+<pre>
+             USER
+              |
+              v
+       FRONTEND INTERFACE
+        (Streamlit / Web)
+              |
+              v
+          BACKEND API
+        (FastAPI / Flask)
+              |
+       +------+------+
+       |             |
+       v             v
+  DOCUMENT       DATABASE
+  PROCESSOR      (SQL)
+       |
+       v
+   EMBEDDINGS
+       |
+       v
+  VECTOR DATABASE
+       |
+       v
+   RETRIEVAL
+       |
+       v
+    LLM API
+       |
+       v
+  AI GENERATED ANSWER
+       |
+       v
+   USER INTERFACE
+</pre>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">05 · Hands-on projects</div>
+   <h2>Six Real-World Projects</h2>
+   <p>Build practical applications to understand how AI technology solves real problems.</p>
+  </div>
+
+  <div class="project-grid">
+   <div class="project">
+    <div class="project-no">PROJECT 01</div>
+    <h3>AI Chatbot Application</h3>
+    <p>Create a conversational chatbot with an AI API, message history and a responsive interface.</p>
+    <small>Python · LLM API · Streamlit</small>
+   </div>
+   <div class="project">
+    <div class="project-no">PROJECT 02</div>
+    <h3>PDF Question-Answering Assistant</h3>
+    <p>Upload documents, extract content and answer user questions based on document information.</p>
+    <small>Python · PDF · Embeddings · RAG</small>
+   </div>
+   <div class="project">
+    <div class="project-no">PROJECT 03</div>
+    <h3>AI CSV Data Analyst</h3>
+    <p>Upload a CSV file and ask questions about columns, summaries, trends and data insights.</p>
+    <small>Pandas · Python · LLM API</small>
+   </div>
+   <div class="project">
+    <div class="project-no">PROJECT 04</div>
+    <h3>AI SQL Assistant</h3>
+    <p>Convert natural-language questions into SQL queries, validate them and show database results safely.</p>
+    <small>Python · SQL · FastAPI</small>
+   </div>
+   <div class="project">
+    <div class="project-no">PROJECT 05</div>
+    <h3>Customer Support AI Assistant</h3>
+    <p>Build an assistant that answers common customer questions using an approved knowledge base.</p>
+    <small>RAG · Database · AI API</small>
+   </div>
+   <div class="project">
+    <div class="project-no">PROJECT 06</div>
+    <h3>AI Knowledge Management Platform</h3>
+    <p>Create a complete application with users, documents, semantic search and conversation history.</p>
+    <small>Full Stack · RAG · SQL · Deployment</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">06 · Learning outcomes</div>
+   <h2>What Will You Be Able to Do?</h2>
+   <p>By the end of this course, learners should be able to:</p>
+  </div>
+  <div class="check-list">
+   <div class="check">Explain AI application architecture.</div>
+   <div class="check">Integrate language model APIs using Python.</div>
+   <div class="check">Build AI-powered chat interfaces.</div>
+   <div class="check">Create backend services using FastAPI or Flask.</div>
+   <div class="check">Process PDF, CSV and Excel files.</div>
+   <div class="check">Understand embeddings and semantic search.</div>
+   <div class="check">Develop RAG-based applications.</div>
+   <div class="check">Connect applications to SQL databases.</div>
+   <div class="check">Implement controlled tool-calling workflows.</div>
+   <div class="check">Protect API keys and user information.</div>
+   <div class="check">Test and evaluate AI application quality.</div>
+   <div class="check">Deploy and document an end-to-end AI project.</div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">07 · Career direction</div>
+   <h2>Career Opportunities</h2>
+   <p>Possible roles after building the required programming and project experience.</p>
+  </div>
+  <div class="panel" style="overflow-x:auto">
+   <table>
+    <thead><tr><th>Job Role</th><th>Typical Work</th><th>Important Skills</th></tr></thead>
+    <tbody>
+     <tr><td>AI Application Developer</td><td>Build AI-powered software products.</td><td>Python, APIs, LLMs</td></tr>
+     <tr><td>Python AI Developer</td><td>Develop Python services integrating AI models.</td><td>Python, FastAPI, SQL</td></tr>
+     <tr><td>LLM Application Developer</td><td>Develop applications using language models.</td><td>LLM APIs, prompts, evaluation</td></tr>
+     <tr><td>RAG Developer</td><td>Build document retrieval and answer systems.</td><td>Embeddings, vector search, RAG</td></tr>
+     <tr><td>AI Backend Developer</td><td>Develop backend services for AI products.</td><td>FastAPI, databases, security</td></tr>
+     <tr><td>AI Solutions Developer</td><td>Build AI workflows for business use cases.</td><td>Python, APIs, integrations</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="muted" style="font-size:12px;margin-top:13px">
+   Career outcomes depend on individual experience, project quality, communication skills and employer requirements. Completing a course alone does not guarantee employment.
+  </p>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">08 · Interview preparation</div>
+   <h2>25 Important Interview Questions</h2>
+   <p>Practise explaining the concepts clearly and with practical examples.</p>
+  </div>
+
+  <div class="qa-list">
+   <details><summary>1. What is AI Application Development?</summary><p>It is the process of creating software that integrates AI models and techniques to perform tasks such as text generation, document analysis, recommendations and intelligent assistance.</p></details>
+   <details><summary>2. What is the difference between an AI model and an AI application?</summary><p>An AI model performs a specific intelligent task, while an AI application combines a model with user interfaces, backend logic, databases, security and other software components to solve a complete problem.</p></details>
+   <details><summary>3. What is an LLM?</summary><p>A Large Language Model is a machine learning model trained on large amounts of text data to understand and generate language-based responses.</p></details>
+   <details><summary>4. What is an API?</summary><p>An Application Programming Interface allows different software systems to communicate through defined requests and responses.</p></details>
+   <details><summary>5. Why use Python for AI application development?</summary><p>Python offers readable syntax and a large ecosystem of libraries for AI integration, data processing, backend development and testing.</p></details>
+   <details><summary>6. What is FastAPI?</summary><p>FastAPI is a Python framework used to build APIs with request validation, automatic API documentation and support for asynchronous programming.</p></details>
+   <details><summary>7. What is Flask?</summary><p>Flask is a lightweight Python web framework used to build web applications and backend APIs.</p></details>
+   <details><summary>8. What is a system instruction?</summary><p>It provides high-level behavioural guidance to an AI model, such as its role, task boundaries and response expectations.</p></details>
+   <details><summary>9. What is conversation history?</summary><p>It is the stored sequence of previous messages used to maintain context across multiple turns of a conversation.</p></details>
+   <details><summary>10. What is structured output?</summary><p>Structured output is a response formatted according to a defined schema, such as JSON with specified fields and data types.</p></details>
+   <details><summary>11. What is a token?</summary><p>A token is a unit of text processed by a language model. It may represent a word, part of a word or punctuation.</p></details>
+   <details><summary>12. What is an embedding?</summary><p>An embedding is a numerical vector representation of information, often used to compare semantic similarity between text items.</p></details>
+   <details><summary>13. What is a vector database?</summary><p>A vector database stores and retrieves vector representations, often supporting similarity search and metadata filtering.</p></details>
+   <details><summary>14. What is semantic search?</summary><p>Semantic search retrieves information based on meaning and context rather than depending only on exact keyword matches.</p></details>
+   <details><summary>15. What is RAG?</summary><p>Retrieval-Augmented Generation retrieves relevant external information and provides it as context to a language model when generating an answer.</p></details>
+   <details><summary>16. What is document chunking?</summary><p>Chunking divides long documents into smaller sections to make indexing, retrieval and context management more practical.</p></details>
+   <details><summary>17. What is an AI agent?</summary><p>An AI agent is a system that uses a model and defined tools or actions to work through a task. Its permissions and execution should be controlled by the application.</p></details>
+   <details><summary>18. What is function calling?</summary><p>Function calling allows a model to request a predefined function with structured arguments. The application validates and executes the function.</p></details>
+   <details><summary>19. Why is a database needed in an AI application?</summary><p>A database can store users, conversations, application settings, document metadata and other information needed by the application.</p></details>
+   <details><summary>20. How do you protect an API key?</summary><p>Store it in a secure server-side environment variable or secrets manager. Do not expose it in browser code, public repositories or client responses.</p></details>
+   <details><summary>21. What is prompt injection?</summary><p>Prompt injection is an attack where untrusted input attempts to override or manipulate the instructions or behaviour of an AI system.</p></details>
+   <details><summary>22. What is hallucination?</summary><p>Hallucination is when a model generates information that may sound convincing but is incorrect, unsupported or fabricated.</p></details>
+   <details><summary>23. How can you evaluate an AI application's quality?</summary><p>Use representative test cases and assess correctness, relevance, groundedness, safety, latency, reliability and cost.</p></details>
+   <details><summary>24. What is rate limiting?</summary><p>Rate limiting restricts how frequently users or clients can make requests within a defined period to protect services and manage usage.</p></details>
+   <details><summary>25. What is the difference between development and production?</summary><p>Development is used to build and test software. Production is the live environment where the application must meet operational, security, reliability and performance requirements.</p></details>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">09 · Business problem solving</div>
+   <h2>Three Practical Case Studies</h2>
+   <p>Understand how AI applications can solve real organisational challenges.</p>
+  </div>
+
+  <div class="case">
+   <h3>Case Study 01 — Company Document Assistant</h3>
+   <p><strong>Problem:</strong> Employees spend significant time searching through internal policy documents.</p>
+   <p><strong>Solution:</strong> Develop a secure document assistant using PDF processing, embeddings, vector search and RAG.</p>
+   <p><strong>Expected result:</strong> Employees can ask natural-language questions and receive answers with supporting document references, subject to access permissions.</p>
+  </div>
+
+  <div class="case">
+   <h3>Case Study 02 — AI Sales Data Analyst</h3>
+   <p><strong>Problem:</strong> Business users need help understanding sales data without writing Python or SQL manually.</p>
+   <p><strong>Solution:</strong> Build a CSV assistant that profiles data, generates approved analytical operations and presents summaries and charts.</p>
+   <p><strong>Expected result:</strong> Faster exploration of sales trends, products and regional performance with validation of generated calculations.</p>
+  </div>
+
+  <div class="case">
+   <h3>Case Study 03 — Customer Support Assistant</h3>
+   <p><strong>Problem:</strong> Support teams repeatedly answer similar product and service questions.</p>
+   <p><strong>Solution:</strong> Create a knowledge-base assistant with retrieval, conversation history and a controlled escalation process.</p>
+   <p><strong>Expected result:</strong> Consistent answers to supported questions and a clear route to a human support agent when needed.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">10 · Final assessment</div>
+   <h2>Capstone Project: AI Knowledge Assistant</h2>
+   <p>Combine the major course concepts into one complete application.</p>
+  </div>
+
+  <div class="panel">
+   <h3>Project Objective</h3>
+   <p>Develop an AI-powered knowledge assistant where authorised users can upload documents, ask questions and retrieve relevant information from their own knowledge base.</p>
+   <br>
+   <h3>Required Features</h3>
+   <ul>
+    <li>User registration and login.</li>
+    <li>Document upload and validation.</li>
+    <li>PDF text extraction and processing.</li>
+    <li>Document chunking and embeddings.</li>
+    <li>Vector-based semantic retrieval.</li>
+    <li>AI-generated answers using retrieved context.</li>
+    <li>Conversation history stored in a database.</li>
+    <li>Source references for retrieved information.</li>
+    <li>Secure API key management and user-level access control.</li>
+    <li>Testing, documentation and deployment.</li>
+   </ul>
+
+   <br>
+   <h3>Suggested Project Structure</h3>
+   <div class="codebox">
+    <small>Example Python project organisation</small>
+<pre>
+ai_knowledge_assistant/
+│
+├── backend/
+│   ├── main.py
+│   ├── routes/
+│   │   ├── auth.py
+│   │   ├── chat.py
+│   │   └── documents.py
+│   │
+│   ├── services/
+│   │   ├── ai_service.py
+│   │   ├── embedding_service.py
+│   │   ├── retrieval_service.py
+│   │   └── document_service.py
+│   │
+│   ├── models/
+│   │   ├── user.py
+│   │   └── conversation.py
+│   │
+│   └── database/
+│       └── connection.py
+│
+├── frontend/
+│   └── app.py
+│
+├── uploads/
+├── tests/
+├── .env.example
+├── requirements.txt
+├── README.md
+└── .gitignore
+</pre>
+   </div>
+
+   <h3>Final Submission Requirements</h3>
+   <ul>
+    <li>Working application demonstration.</li>
+    <li>Source code with clear folder organisation.</li>
+    <li>Database schema and setup instructions.</li>
+    <li>API documentation.</li>
+    <li>Testing evidence and known limitations.</li>
+    <li>Project report and presentation.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="cta">
+   <div class="eyebrow">Build the next generation of applications</div>
+   <h2>Turn Your Python Skills into Real AI Applications</h2>
+   <p>
+    Learn to connect AI models, develop backend services, build intelligent
+    interfaces and create practical applications that solve real-world problems.
+   </p>
+   <a href="contact.html" class="btn btn-primary">Start Learning with KN Tech →</a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <a class="logo" href="index.html">KN <span>TECH</span></a>
+    <p style="margin-top:13px">
+     Practical IT training and career development.
+     Learn technology through concepts, hands-on exercises and real-world projects.
+    </p>
+    <p style="color:var(--gold);margin-top:14px;font-weight:800;letter-spacing:2px">
+     LEARN. BUILD. SHARE.
+    </p>
+   </div>
+
+   <div>
+    <h3>Quick Links</h3>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="course.html">All Courses</a>
+    <a href="services.html">Services</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+   </div>
+
+   <div>
+    <h3>Related Courses</h3>
+    <a href="python-programming.html">Python Programming</a>
+    <a href="generative-ai.html">Generative AI</a>
+    <a href="prompt-engineering.html">Prompt Engineering</a>
+    <a href="machine-learning.html">Machine Learning</a>
+    <a href="data-science.html">Data Science</a>
+   </div>
+
+   <div>
+    <h3>Learning Areas</h3>
+    <a href="course.html">Programming</a>
+    <a href="course.html">Data Analytics</a>
+    <a href="course.html">Artificial Intelligence</a>
+    <a href="course.html">Cloud & Engineering</a>
+    <a href="course.html">Cybersecurity</a>
+   </div>
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> KN Tech. All Rights Reserved.</span>
+   <span>Designed for learning, innovation and career development.</span>
+  </div>
+ </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+ navLinks.classList.toggle("show");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+ link.addEventListener("click", () => {
+  navLinks.classList.remove("show");
+ });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+ topBtn.style.display = window.scrollY > 450 ? "block" : "none";
+});
+
+topBtn.addEventListener("click", () => {
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>
