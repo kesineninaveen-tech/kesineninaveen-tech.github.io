@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06172e">
+<meta name="description" content="KN Tech by Kesineni Naveen offers online IT training, career support, graduate project mentoring, freelance IT solutions and job application assistance.">
+<title>KN Tech | IT Training & Career Development</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#06172e;
+ --navy2:#0a2341;
+ --navy3:#102b4b;
+ --gold:#dcb765;
+ --gold2:#f2d58f;
+ --white:#f7f8fb;
+ --muted:#bac7d8;
+ --cyan:#5dc9e8;
+ --line:rgba(220,183,101,.23);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{
+ background:var(--navy);
+ color:var(--white);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.7;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1180px,91%);margin:auto}
+.gold{color:var(--gold)}
+.eyebrow{
+ font-size:11px;font-weight:800;letter-spacing:3px;
+ color:var(--gold);text-transform:uppercase;
+}
+.heading{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(31px,4vw,48px);
+ line-height:1.2;margin:12px 0 16px;
+}
+.subheading{color:var(--muted);font-size:14px;max-width:700px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:10px;padding:13px 22px;border-radius:6px;
+ font-size:12px;font-weight:800;letter-spacing:.5px;
+ transition:.3s;border:1px solid transparent;
+}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-3px)}
+.btn-secondary{border-color:var(--line);color:var(--gold)}
+.btn-secondary:hover{background:rgba(220,183,101,.1)}
+section{position:relative}
+
+/* NAVIGATION */
+header{
+ position:sticky;top:0;z-index:1000;
+ background:rgba(6,23,46,.96);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+}
+.nav{
+ min-height:76px;display:flex;
+ justify-content:space-between;align-items:center;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{
+ width:44px;height:44px;border:1px solid var(--gold);
+ display:grid;place-items:center;color:var(--gold);
+ font-family:'Playfair Display',serif;font-weight:800;
+ border-radius:8px;font-size:19px;
+}
+.brand-title{font-weight:900;letter-spacing:1px}
+.brand-title small{
+ display:block;color:var(--gold);font-size:9px;letter-spacing:2px;
+}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{font-size:11px;color:var(--muted);font-weight:800}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{
+ display:none;color:var(--gold);background:none;
+ border:1px solid var(--line);padding:8px 12px;border-radius:6px;
+}
+
+/* HERO */
+.hero{
+ min-height:690px;display:flex;align-items:center;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 85% 20%,rgba(93,201,232,.12),transparent 35%),
+ radial-gradient(ellipse at 10% 90%,rgba(220,183,101,.11),transparent 32%),
+ linear-gradient(125deg,#06172e,#0a2341);
+ border-bottom:1px solid var(--line);
+}
+.hero-grid{
+ display:grid;grid-template-columns:1.15fr .85fr;
+ gap:55px;align-items:center;padding:95px 0;
+}
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(46px,6.4vw,76px);
+ line-height:1.08;margin:20px 0;
+}
+.hero-description{color:var(--muted);font-size:16px;max-width:620px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.hero-note{font-size:10px;color:#8ea2ba;margin-top:22px;letter-spacing:1px}
+.hero-panel{
+ padding:30px;border:1px solid var(--line);
+ border-radius:18px;background:rgba(255,255,255,.035);
+ box-shadow:0 30px 90px rgba(0,0,0,.2);
+}
+.panel-top{display:flex;justify-content:space-between;align-items:center}
+.panel-label{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:900}
+.panel-status{font-size:10px;color:var(--muted)}
+.panel-heading{
+ font-family:'Playfair Display',serif;font-size:29px;
+ line-height:1.25;margin:25px 0 20px;
+}
+.panel-service{
+ display:flex;align-items:center;gap:13px;
+ padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.panel-service:last-child{border:0}
+.panel-icon{
+ width:38px;height:38px;display:grid;place-items:center;
+ background:rgba(220,183,101,.1);color:var(--gold);
+ border-radius:8px;font-size:18px;flex-shrink:0;
+}
+.panel-service strong{display:block;color:var(--gold);font-size:10px}
+.panel-service span{display:block;color:var(--muted);font-size:12px}
+
+/* STATS */
+.stats{background:#081c35;border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:27px 12px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{
+ display:block;font-family:'Playfair Display',serif;
+ color:var(--gold);font-size:28px;
+}
+.stat span{font-size:11px;color:var(--muted)}
+
+/* ABOUT INTRO */
+.about{padding:100px 0}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:center}
+.profile-card{
+ min-height:390px;border:1px solid var(--line);
+ border-radius:16px;padding:35px;
+ background:
+ radial-gradient(circle at 80% 15%,rgba(93,201,232,.14),transparent 35%),
+ linear-gradient(145deg,#102b4b,#07182f);
+ display:flex;flex-direction:column;justify-content:space-between;
+}
+.profile-monogram{
+ width:110px;height:110px;border:1px solid var(--gold);
+ border-radius:50%;display:grid;place-items:center;
+ color:var(--gold);font-family:'Playfair Display',serif;
+ font-size:45px;font-weight:800;
+}
+.profile-card h3{font-family:'Playfair Display',serif;font-size:29px}
+.profile-card p{font-size:12px;color:var(--muted)}
+.profile-line{height:1px;background:var(--line);margin:15px 0}
+.about-copy p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
+.about-point{
+ border:1px solid var(--line);padding:13px;
+ border-radius:7px;background:rgba(255,255,255,.025);
+ font-size:11px;color:var(--muted);
+}
+.about-point b{color:var(--gold);display:block;margin-bottom:3px}
+
+/* SERVICES */
+.services{padding:90px 0;background:#081c35;border-top:1px solid var(--line)}
+.section-top{
+ display:flex;justify-content:space-between;
+ align-items:end;gap:30px;margin-bottom:35px;
+}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service-card{
+ background:linear-gradient(145deg,var(--navy2),#091d36);
+ border:1px solid var(--line);border-radius:12px;
+ padding:25px;transition:.3s;
+}
+.service-card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.service-number{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:2px}
+.service-icon{
+ width:47px;height:47px;display:grid;place-items:center;
+ background:rgba(220,183,101,.1);border-radius:9px;
+ color:var(--gold);font-size:22px;margin:18px 0;
+}
+.service-card h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:10px}
+.service-card p{font-size:12px;color:var(--muted);min-height:75px}
+.service-link{display:inline-block;color:var(--gold);font-size:11px;font-weight:900;margin-top:17px}
+
+/* COURSES */
+.courses{padding:100px 0}
+.course-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:35px}
+.course-card{
+ padding:20px;border:1px solid var(--line);
+ background:var(--navy2);border-radius:9px;transition:.3s;
+}
+.course-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.course-index{font-size:10px;color:var(--gold);font-weight:900}
+.course-card h3{font-size:13px;margin:12px 0 8px}
+.course-card p{font-size:11px;color:var(--muted)}
+.course-link{display:inline-block;font-size:10px;color:var(--gold);font-weight:900;margin-top:15px}
+
+/* LEARNING AREAS */
+.areas{padding:85px 0;background:#081c35;border-top:1px solid var(--line)}
+.area-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:35px}
+.area-card{
+ border:1px solid var(--line);border-radius:9px;
+ padding:20px;background:var(--navy2);
+}
+.area-card span{font-size:20px;color:var(--gold)}
+.area-card h3{font-size:13px;margin:10px 0 5px}
+.area-card p{font-size:11px;color:var(--muted)}
+
+/* PROCESS */
+.process{padding:95px 0}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:40px}
+.process-card{
+ padding:22px;border:1px solid var(--line);
+ border-radius:10px;background:var(--navy2);
+}
+.process-number{font-family:'Playfair Display',serif;font-size:30px;color:var(--gold)}
+.process-card h3{font-size:14px;margin:10px 0 7px}
+.process-card p{font-size:11px;color:var(--muted)}
+
+/* WHY KN TECH */
+.why{padding:85px 0;background:#081c35;border-top:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}
+.why-card{padding:23px;border:1px solid var(--line);border-radius:10px;background:var(--navy2)}
+.why-card h3{font-size:14px;color:var(--gold);margin-bottom:8px}
+.why-card p{font-size:12px;color:var(--muted)}
+
+/* CTA */
+.cta{padding:90px 0}
+.cta-box{
+ padding:60px 30px;text-align:center;border:1px solid var(--line);
+ border-radius:16px;
+ background:radial-gradient(circle at 50% 0,rgba(220,183,101,.13),transparent 65%),var(--navy2);
+}
+.cta-box h2{font-family:'Playfair Display',serif;font-size:clamp(31px,4vw,47px);margin:14px 0}
+.cta-box p{font-size:13px;color:var(--muted);max-width:650px;margin:0 auto 25px}
+
+/* FOOTER */
+footer{background:#041124;border-top:1px solid var(--line);padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:35px}
+.footer-logo{font-family:'Playfair Display',serif;font-size:26px;color:var(--gold)}
+.footer-grid h4{font-size:11px;color:var(--gold);letter-spacing:1px;margin-bottom:16px}
+.footer-grid p,.footer-grid a{font-size:11px;color:var(--muted)}
+.footer-links{display:grid;gap:9px}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{
+ margin-top:35px;padding-top:18px;
+ border-top:1px solid rgba(255,255,255,.08);
+ display:flex;justify-content:space-between;gap:15px;
+ font-size:10px;color:#8294aa;
+}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:950px){
+ .hero-grid{grid-template-columns:1fr 1fr;gap:25px}
+ .about-grid{grid-template-columns:1fr 1fr;gap:30px}
+ .service-grid{grid-template-columns:repeat(2,1fr)}
+ .course-grid{grid-template-columns:repeat(3,1fr)}
+ .area-grid{grid-template-columns:repeat(2,1fr)}
+ .process-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;position:absolute;top:76px;left:0;right:0;
+  padding:22px 5%;background:var(--navy2);
+  flex-direction:column;align-items:flex-start;
+  border-bottom:1px solid var(--line);
+ }
+ .nav-links.show{display:flex}
+ .hero{min-height:auto}
+ .hero-grid{grid-template-columns:1fr;padding:70px 0;gap:35px}
+ .hero h1{font-size:48px}
+ .stats-grid{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(2){border-right:0}
+ .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .about-grid{grid-template-columns:1fr}
+ .profile-card{min-height:300px}
+ .section-top{display:block}
+ .section-top .btn{margin-top:18px}
+ .service-grid,.course-grid,.area-grid,.process-grid,.why-grid{grid-template-columns:1fr}
+ .service-card p{min-height:0}
+ .about-points{grid-template-columns:1fr 1fr}
+ .footer-grid{grid-template-columns:1fr}
+ .footer-bottom{flex-direction:column}
+ .cta-box{padding:40px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a class="brand" href="index.html">
+   <div class="brand-logo">KN</div>
+   <div class="brand-title">KN TECH
+    <small>IT TRAINING & CAREER DEVELOPMENT</small>
+   </div>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a class="active" href="index.html">HOME</a>
+   <a href="about.html">ABOUT ME</a>
+   <a href="course.html">COURSES</a>
+   <a href="services.html">SERVICES</a>
+   <a href="blogs.html">BLOGS</a>
+   <a href="contact.html">CONTACT</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="container hero-grid">
+  <div class="reveal">
+   <div class="eyebrow">WELCOME TO KN TECH</div>
+   <h1>Learn Skills.<br>Build Solutions.<br><span class="gold">Grow Your Future.</span></h1>
+   <p class="hero-description">
+    A professional platform for IT training, career development,
+    academic project mentoring and real-world technology solutions.
+    Learn with purpose. Build with confidence.
+   </p>
+   <div class="hero-actions">
+    <a class="btn btn-primary" href="course.html">EXPLORE COURSES ↗</a>
+    <a class="btn btn-secondary" href="services.html">DISCOVER SERVICES</a>
+   </div>
+   <div class="hero-note">LEARN. BUILD. SHARE. &nbsp; | &nbsp; TECHNOLOGY FOR REAL-WORLD GROWTH</div>
+  </div>
+
+  <div class="hero-panel reveal">
+   <div class="panel-top">
+    <div class="panel-label">KN TECH SERVICE PORTFOLIO</div>
+    <div class="panel-status">01 — 05</div>
+   </div>
+   <h2 class="panel-heading">More Than Training.<br><span class="gold">A Complete IT Journey.</span></h2>
+   <div class="panel-service"><div class="panel-icon">▣</div><div><strong>01 / LEARN</strong><span>Online IT Classes</span></div></div>
+   <div class="panel-service"><div class="panel-icon">↗</div><div><strong>02 / GROW</strong><span>Job & Career Support</span></div></div>
+   <div class="panel-service"><div class="panel-icon">⌘</div><div><strong>03 / CREATE</strong><span>Graduate Project Support</span></div></div>
+   <div class="panel-service"><div class="panel-icon">⚙</div><div><strong>04 / BUILD</strong><span>Freelance IT Solutions</span></div></div>
+   <div class="panel-service"><div class="panel-icon">◎</div><div><strong>05 / APPLY</strong><span>Job Application Service</span></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+ <div class="container stats-grid">
+  <div class="stat"><strong>20</strong><span>Listed Learning Programmes</span></div>
+  <div class="stat"><strong>05</strong><span>Professional Service Divisions</span></div>
+  <div class="stat"><strong>15</strong><span>Technical Knowledge Areas</span></div>
+  <div class="stat"><strong>ONLINE</strong><span>Training Delivery Model</span></div>
+ </div>
+</section>
+
+<!-- ABOUT INTRO -->
+<section class="about">
+ <div class="container about-grid">
+  <div class="profile-card reveal">
+   <div class="profile-monogram">KN</div>
+   <div>
+    <div class="eyebrow">FOUNDER & IT TRAINER</div>
+    <h3>Kesineni Naveen</h3>
+    <p>IT Trainer & Technical Educator</p>
+    <div class="profile-line"></div>
+    <p>KN Tech — IT Training & Career Development</p>
+   </div>
+  </div>
+
+  <div class="about-copy reveal">
+   <div class="eyebrow">ABOUT KN TECH</div>
+   <h2 class="heading">Making Technology <span class="gold">Understandable, Practical & Useful.</span></h2>
+   <p>
+    KN Tech is a learning and technology service platform focused on
+    helping people understand technical concepts, develop practical
+    capabilities and explore solutions to real-world problems.
+   </p>
+   <p>
+    Founded by Kesineni Naveen, the platform brings together online IT
+    education, career support, graduate project mentoring, freelance
+    technology development and job application assistance.
+   </p>
+   <div class="about-points">
+    <div class="about-point"><b>Practical Learning</b>Learn through examples and exercises.</div>
+    <div class="about-point"><b>Clear Explanations</b>Understand concepts step by step.</div>
+    <div class="about-point"><b>Project Focus</b>Connect learning with application.</div>
+    <div class="about-point"><b>Career Direction</b>Develop skills with clear goals.</div>
+   </div>
+   <a class="btn btn-primary" href="about.html">GET TO KNOW ME ↗</a>
+  </div>
+ </div>
+</section>
+
+<!-- FIVE SERVICES -->
+<section class="services">
+ <div class="container">
+  <div class="section-top">
+   <div>
+    <div class="eyebrow">WHAT WE OFFER</div>
+    <h2 class="heading">Our Five <span class="gold">Service Divisions.</span></h2>
+    <p class="subheading">From your first technical lesson to practical project development and career support, explore the service that matches your objective.</p>
+   </div>
+   <a href="services.html" class="btn btn-secondary">VIEW ALL SERVICES ↗</a>
+  </div>
+
+  <div class="service-grid">
+   <article class="service-card reveal">
+    <div class="service-number">SERVICE 01</div>
+    <div class="service-icon">▣</div>
+    <h3>Online IT Classes</h3>
+    <p>Structured online training in Python, SQL, Excel, Power BI, Data Analytics, AI, web development and more.</p>
+    <a class="service-link" href="services.html#online">EXPLORE SERVICE →</a>
+   </article>
+
+   <article class="service-card reveal">
+    <div class="service-number">SERVICE 02</div>
+    <div class="service-icon">↗</div>
+    <h3>Job & Career Support</h3>
+    <p>Technical preparation, skill development, resume guidance, interview practice and career direction.</p>
+    <a class="service-link" href="services.html#career">EXPLORE SERVICE →</a>
+   </article>
+
+   <article class="service-card reveal">
+    <div class="service-number">SERVICE 03</div>
+    <div class="service-icon">⌘</div>
+    <h3>Graduate Project Support</h3>
+    <p>Academic project mentoring covering planning, technology selection, development guidance, testing and presentation.</p>
+    <a class="service-link" href="services.html#projects">EXPLORE SERVICE →</a>
+   </article>
+
+   <article class="service-card reveal">
+    <div class="service-number">SERVICE 04</div>
+    <div class="service-icon">⚙</div>
+    <h3>Freelance IT Solutions</h3>
+    <p>Websites, applications, custom tools, automation, monitoring solutions and authorised cybersecurity improvements.</p>
+    <a class="service-link" href="services.html#freelance">EXPLORE SERVICE →</a>
+   </article>
+
+   <article class="service-card reveal">
+    <div class="service-number">SERVICE 05</div>
+    <div class="service-icon">◎</div>
+    <h3>Job Application Service</h3>
+    <p>Job discovery, application assistance, role matching guidance and organised application tracking.</p>
+    <a class="service-link" href="services.html#applications">EXPLORE SERVICE →</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses">
+ <div class="container">
+  <div class="eyebrow">LEARN IN-DEMAND TECHNOLOGIES</div>
+  <h2 class="heading">Explore Our <span class="gold">Learning Programmes.</span></h2>
+  <p class="subheading">
+   Explore technical programmes across programming, data analytics,
+   artificial intelligence, cloud, software development and cybersecurity.
+  </p>
+
+  <div class="course-grid">
+   <article class="course-card reveal"><div class="course-index">01 / PROGRAMMING</div><h3>Python Programming</h3><p>Build a strong programming foundation.</p><a class="course-link" href="courses/python-programming.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">02 / PROGRAMMING</div><h3>Advanced Python & OOP</h3><p>Develop advanced Python applications.</p><a class="course-link" href="courses/advanced-python-oop.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">03 / DATABASE</div><h3>SQL & Database Development</h3><p>Query, manage and analyse databases.</p><a class="course-link" href="courses/sql-database-development.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">04 / PRODUCTIVITY</div><h3>Advanced Microsoft Excel</h3><p>Formulas, analysis and reporting.</p><a class="course-link" href="courses/advanced-excel.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">05 / VISUALISATION</div><h3>Microsoft Power BI</h3><p>Build interactive business dashboards.</p><a class="course-link" href="courses/power-bi.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">06 / ANALYTICS</div><h3>Python for Data Analytics</h3><p>Analyse data with Python tools.</p><a class="course-link" href="courses/python-data-analytics.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">07 / ANALYTICS</div><h3>Statistics for Data Analytics</h3><p>Understand data and statistical methods.</p><a class="course-link" href="courses/statistics-for-data-analytics.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">08 / VISUALISATION</div><h3>Tableau Data Visualisation</h3><p>Present insights through visual analytics.</p><a class="course-link" href="courses/tableau.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">09 / DATA SCIENCE</div><h3>Data Science</h3><p>Explore data science methods and workflows.</p><a class="course-link" href="courses/data-science.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">10 / AI</div><h3>Machine Learning</h3><p>Learn predictive modelling fundamentals.</p><a class="course-link" href="courses/machine-learning.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">11 / AI</div><h3>Generative AI & LLM</h3><p>Understand modern generative AI systems.</p><a class="course-link" href="courses/generative-ai.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">12 / AI</div><h3>Prompt Engineering</h3><p>Design useful and effective AI prompts.</p><a class="course-link" href="courses/prompt-engineering.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">13 / AI</div><h3>AI Application Development</h3><p>Build applications using AI capabilities.</p><a class="course-link" href="courses/ai-application-development.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">14 / DATA ENGINEERING</div><h3>Data Engineering</h3><p>Understand data pipelines and platforms.</p><a class="course-link" href="courses/data-engineering.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">15 / BIG DATA</div><h3>PySpark & Big Data</h3><p>Work with distributed data processing.</p><a class="course-link" href="courses/pyspark.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">16 / CLOUD</div><h3>Microsoft Azure Cloud</h3><p>Explore cloud infrastructure and services.</p><a class="course-link" href="courses/azure-cloud.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">17 / DEVELOPMENT</div><h3>Frontend Web Development</h3><p>Create responsive web experiences.</p><a class="course-link" href="courses/frontend-development.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">18 / DEVELOPMENT</div><h3>Python Backend Development</h3><p>Develop backend applications and APIs.</p><a class="course-link" href="courses/python-backend-development.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">19 / SECURITY</div><h3>Cybersecurity Fundamentals</h3><p>Understand security and defence concepts.</p><a class="course-link" href="courses/cybersecurity.html">EXPLORE COURSE →</a></article>
+   <article class="course-card reveal"><div class="course-index">20 / SECURITY</div><h3>Ethical Hacking</h3><p>Study authorised security assessment.</p><a class="course-link" href="courses/ethical-hacking.html">EXPLORE COURSE →</a></article>
+  </div>
+
+  <div style="text-align:center;margin-top:35px">
+   <a class="btn btn-primary" href="course.html">VIEW ALL 20 PROGRAMMES ↗</a>
+  </div>
+ </div>
+</section>
+
+<!-- TECHNICAL AREAS -->
+<section class="areas">
+ <div class="container">
+  <div class="eyebrow">TECHNICAL KNOWLEDGE AREAS</div>
+  <h2 class="heading">Technology Across <span class="gold">Multiple Domains.</span></h2>
+  <p class="subheading">Explore the technology areas represented across the KN Tech learning programmes and project work.</p>
+
+  <div class="area-grid">
+   <div class="area-card reveal"><span>01</span><h3>Programming</h3><p>Python, OOP, application development and problem solving.</p></div>
+   <div class="area-card reveal"><span>02</span><h3>Databases</h3><p>SQL, MySQL, SQLite and SQL Server concepts.</p></div>
+   <div class="area-card reveal"><span>03</span><h3>Data Analytics</h3><p>Excel, Pandas, NumPy and analytical thinking.</p></div>
+   <div class="area-card reveal"><span>04</span><h3>Business Intelligence</h3><p>Power BI, DAX, Power Query and Tableau.</p></div>
+   <div class="area-card reveal"><span>05</span><h3>Artificial Intelligence</h3><p>Machine learning, generative AI and prompt engineering.</p></div>
+   <div class="area-card reveal"><span>06</span><h3>Web Development</h3><p>HTML, CSS, JavaScript, Flask and FastAPI.</p></div>
+   <div class="area-card reveal"><span>07</span><h3>Data Engineering</h3><p>Data pipelines, PySpark and cloud concepts.</p></div>
+   <div class="area-card reveal"><span>08</span><h3>Cybersecurity</h3><p>Security fundamentals, ethical testing and protection.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+ <div class="container">
+  <div style="text-align:center">
+   <div class="eyebrow">OUR APPROACH</div>
+   <h2 class="heading">A Clear Path From <span class="gold">Idea to Action.</span></h2>
+   <p class="subheading" style="margin:auto">We believe every learning or technology requirement deserves a clear and practical approach.</p>
+  </div>
+  <div class="process-grid">
+   <div class="process-card reveal"><div class="process-number">01</div><h3>Understand</h3><p>Understand your objective, current knowledge and requirements.</p></div>
+   <div class="process-card reveal"><div class="process-number">02</div><h3>Plan</h3><p>Identify the appropriate service, scope and approach.</p></div>
+   <div class="process-card reveal"><div class="process-number">03</div><h3>Execute</h3><p>Proceed with the agreed learning, guidance or development work.</p></div>
+   <div class="process-card reveal"><div class="process-number">04</div><h3>Review</h3><p>Review progress, discuss outcomes and identify next steps.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- WHY KN TECH -->
+<section class="why">
+ <div class="container">
+  <div class="eyebrow">THE KN TECH APPROACH</div>
+  <h2 class="heading">What Guides <span class="gold">Our Work?</span></h2>
+  <p class="subheading">A professional approach built around clarity, practical thinking and responsible execution.</p>
+  <div class="why-grid">
+   <div class="why-card reveal"><h3>Clarity Before Complexity</h3><p>Technical concepts are explained in a structured and understandable way.</p></div>
+   <div class="why-card reveal"><h3>Practice With Purpose</h3><p>Connect theory with exercises, scenarios and practical application.</p></div>
+   <div class="why-card reveal"><h3>Learning That Builds Confidence</h3><p>Develop understanding and the ability to work through problems independently.</p></div>
+   <div class="why-card reveal"><h3>Real-World Thinking</h3><p>Consider practical needs when planning projects and technology solutions.</p></div>
+   <div class="why-card reveal"><h3>Responsible Technology</h3><p>Approach development, security and project work with appropriate responsibility.</p></div>
+   <div class="why-card reveal"><h3>Continuous Improvement</h3><p>Keep learning, reviewing and improving technical knowledge and solutions.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta">
+ <div class="container">
+  <div class="cta-box reveal">
+   <div class="eyebrow">YOUR NEXT STEP STARTS HERE</div>
+   <h2>Have a Goal?<br><span class="gold">Let's Work Towards It.</span></h2>
+   <p>
+    Whether you want to learn a new skill, prepare for a job, get academic
+    project guidance or build a technology solution, KN Tech is ready
+    to discuss your requirement.
+   </p>
+   <a class="btn btn-primary" href="https://wa.me/916303076905?text=Hello%20KN%20Tech%2C%20I%20would%20like%20to%20discuss%20your%20services." target="_blank" rel="noopener">CONNECT ON WHATSAPP ↗</a>
+   <a class="btn btn-secondary" href="contact.html" style="margin-left:8px">SEND AN ENQUIRY</a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <div class="footer-logo">KN TECH</div>
+    <p style="color:var(--gold);font-size:10px;letter-spacing:2px;margin:5px 0 15px">LEARN. BUILD. SHARE.</p>
+    <p>IT Training & Career Development. Practical learning, career guidance and professional technology solutions.</p>
+   </div>
+   <div>
+    <h4>QUICK LINKS</h4>
+    <div class="footer-links">
+     <a href="index.html">Home</a>
+     <a href="about.html">About Me</a>
+     <a href="course.html">Courses</a>
+     <a href="services.html">Services</a>
+     <a href="blogs.html">Blogs</a>
+     <a href="contact.html">Contact</a>
+    </div>
+   </div>
+   <div>
+    <h4>OUR SERVICES</h4>
+    <div class="footer-links">
+     <a href="services.html#online">Online Classes</a>
+     <a href="services.html#career">Job Support</a>
+     <a href="services.html#projects">Project Support</a>
+     <a href="services.html#freelance">IT Solutions</a>
+     <a href="services.html#applications">Job Applications</a>
+    </div>
+   </div>
+   <div>
+    <h4>CONTACT</h4>
+    <div class="footer-links">
+     <a href="tel:+916303076905">+91 63030 76905</a>
+     <a href="mailto:kesinenin1908@gmail.com">kesinenin1908@gmail.com</a>
+     <a href="https://kesineninaveen-tech.github.io/" target="_blank" rel="noopener">Official Website</a>
+     <a href="https://wa.me/916303076905" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> KN TECH. All Rights Reserved.</span>
+   <span>LEARN. BUILD. SHARE.</span>
+  </div>
+ </div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+
+menuBtn.addEventListener('click',()=>{
+ navLinks.classList.toggle('show');
+ menuBtn.textContent=navLinks.classList.contains('show')?'✕':'☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  navLinks.classList.remove('show');
+  menuBtn.textContent='☰';
+ });
+});
+
+// Scroll reveal animation
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Dynamic copyright year
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
